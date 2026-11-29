@@ -1,0 +1,69 @@
+# tcb-http · HTTP（Web）云函数：AI 代理流式（SSE）
+
+## 定位
+
+- 与上一级 `tcb/index.js`（事件函数，整段兜底）配套：事件函数网关缓冲完整 body，不支持 SSE；函数类型创建后不可与事件函数互转，所以流式另起这个 HTTP 函数，**不改旧函数**。
+- 本包是 Web 函数形态：Node 原生 `http` 服务监听平台固定的 `0.0.0.0:9000`，向上游发 `stream:true`，`res.write` 分块回 `text/event-stream`。
+- 额度池、冷却 20 分钟、Origin 放行、每日 40 次限额、单条 400 字、强度三档等口径与旧事件函数完全一致；Key 只留在服务器环境变量。
+
+## 文件清单
+
+| 文件 | 说明 |
+| --- | --- |
+| `index.js` | 服务入口：`GET /pool` 池状态自查；`POST /chat` SSE 流式对话 |
+| `package.json` | 包描述，CommonJS 入口 `index.js` |
+| `scf_bootstrap` | 启动脚本，无扩展名、LF 换行，内容 `#!/bin/bash` + `node index.js`，需可执行权限 |
+
+## 路由契约
+
+### `GET /pool`（JSON，非流式）
+
+返回 `{ "pool": [ { name, model, hasKey, usable, cooledUntil, why, fails }, … ] }`，不暴露 key；与旧事件函数 `/proxy/pool` 同口径。
+
+### `POST /chat`（SSE）
+
+入参 JSON：
+
+```json
+{
+  "messages": [{ "role": "system|user|assistant", "content": "…" }],
+  "prefer": "硅基",          // 可选，厂商名包含匹配排前
+  "effort": "low|medium|high" // 可选，映射 temperature
+}
+```
+
+响应 `content-type: text/event-stream; charset=utf-8`，每帧一行 `data: <json>` 后空行：
+
+| 帧 | 含义 |
+| --- | --- |
+| `{"p":"硅基流动","prefer":…,"effort":…}` | 首帧，标注本次是哪家额度答的（厂商名） |
+| `{"t":"文本片段"}` | 增量文本，多条陆续到达，前端拼接 |
+| `{"done":true}` | 上游结束，流收尾 |
+| `{"e":"…"}` | 流中途出错；此前未写 SSE 头的错误直接回 JSON 错误体（4xx/5xx） |
+
+## 本地自测
+
+```powershell
+# 注入本机被 gitignore 的 Key（不要把明文写进仓库）
+$cfg = Get-Content ..\tcb\config.json -Raw | ConvertFrom-Json
+$env:SF_KEY = $cfg.envVariables.SF_KEY
+node index.js
+```
+
+- `GET http://127.0.0.1:9000/pool` 看池状态。
+- `POST http://127.0.0.1:9000/chat`，请求头 `Origin: https://medianigray.github.io`，看 `data:` 分块陆续到达而非整段一次性返回。
+- 2026-11-29 本机自测：硅基流式多帧增量 + `done:true` 正常；非本站 Origin 403；OPTIONS 预检 204；其余四家本机未配 Key，`hasKey:false` 属预期。
+
+## 部署到 CloudBase（控制台，本人操作）
+
+1. 云开发控制台 → 云函数 → 新建云函数 → 类型选 **HTTP 云函数**。
+2. 名称另起（如 `classCloudHttp`），运行时 **Node.js 18.x**，本地上传 zip。
+3. 打包内容：`index.js`、`package.json`、`scf_bootstrap`（**打包文件本身，不要打包外层文件夹**）；确保 `scf_bootstrap` 是 LF 换行、有可执行权限。
+4. 函数配置 → 环境变量，配与旧 `proxy` 相同的六组：`SF_KEY` / `BL_KEY` / `QF_KEY` / `MS_KEY` / `AI_KEY` / `AI_POOL`；`AI_POOL` 一旦存在即整体覆盖默认池。
+5. HTTP 访问服务给新函数配挂载路径（如 `/proxy2`），拿到完整访问地址。
+6. 前端再接增量 reader（fetch 流式 reader 读 SSE 帧）；旧事件函数 `/proxy` 保留作整段兜底，不删。
+
+## 边界与未做
+
+- 前端 reader 适配、线上网关挂载路径、新函数环境变量配齐，待函数部署拿到线上地址后再接；在此之前主站仍走旧事件函数整段返回。
+- 数据库台账写回（#189）不在本包；本包只做 AI 代理流式与池状态。
