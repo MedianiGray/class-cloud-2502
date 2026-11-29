@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ai-lab · 两个对话实验</title>
+<title>ai-lab · 本地实验</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='7' height='7' rx='1.5' fill='%232E5348'/%3E%3Crect x='14' y='3' width='7' height='7' rx='1.5' fill='%233E7D5F'/%3E%3Crect x='3' y='14' width='7' height='7' rx='1.5' fill='%233E7D5F'/%3E%3Crect x='14' y='14' width='7' height='7' rx='1.5' fill='%232E5348'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -45,8 +45,8 @@ body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMac
   <a class="back" href="../index.html">← 回到班级云库</a>
   <div class="head">
     <div class="kicker">AI-LAB · 静态页实验</div>
-    <h1>两个对话实验</h1>
-    <p>这里的页面都是纯静态 HTML，跑不了模型本身：一个把界面接到外部接口的算力，一个把模型下载到本机浏览器里跑。两者互不依赖，是收在主站「更多 → 高级功能」里的旁路实验，不承担班级办事责任。</p>
+    <h1>本地实验</h1>
+    <p>这里的页面都是纯静态 HTML，跑不了模型本身：两个把界面接到外部接口或本机浏览器推理的对话实验，一个把文字合成语音的本地 TTS；两者互不依赖，是收在主站「更多 → 高级功能」里的旁路实验，不承担班级办事责任。</p>
   </div>
 
   <div class="grid">
@@ -72,6 +72,18 @@ body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMac
         <li>吃硬件：建议 Chrome / Edge，独显或较强核显</li>
       </ul>
       <span class="go">打开本地推理 →</span>
+    </a>
+
+    <a class="card" href="tts.html">
+      <span class="tag">浏览器本地 TTS</span>
+      <h2>语音合成实验</h2>
+      <p>文字转语音：Kokoro 开源模型下载到本机浏览器推理，另附系统内置语音作零下载兜底。合成不上传，模型首用下载后缓存本地。</p>
+      <ul>
+        <li>多音色：中文女声 / 中文男声 / 英文，语速可调</li>
+        <li>WebGPU 优先，不支持时自动退回 WASM</li>
+        <li>系统语音走本机语音包，离线即可用</li>
+      </ul>
+      <span class="go">打开语音合成 →</span>
     </a>
 
     <a class="card wide" href="https://unkernel.dev" target="_blank" rel="noopener noreferrer">

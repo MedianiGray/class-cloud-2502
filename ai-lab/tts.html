@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>语音合成实验 · ai-lab</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='7' height='7' rx='1.5' fill='%232E5348'/%3E%3Crect x='14' y='3' width='7' height='7' rx='1.5' fill='%233E7D5F'/%3E%3Crect x='3' y='14' width='7' height='7' rx='1.5' fill='%233E7D5F'/%3E%3Crect x='14' y='14' width='7' height='7' rx='1.5' fill='%232E5348'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#F2F1EC; --paper2:#E6E7DF; --card:#FBFAF5; --line:#CDD2C9; --line2:#B9C0B5;
+  --ink:#1F2A26; --ink2:#46544E; --ink3:#5A675D;
+  --green:#2E5348; --green2:#3E7D5F; --green-d:#263F36; --good:#2F7D5B; --bad:#9C4E52;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --r-md:14px; --r-sm:9px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:15px; line-height:1.65; display:flex; flex-direction:column;
+}
+button{font:inherit;cursor:pointer}
+
+.top{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--card)}
+.top .mark{width:26px;height:26px;flex:none}
+.top h1{font-size:16px;font-weight:700;letter-spacing:-.01em}
+.top .sub{font-size:12.5px;color:var(--ink3)}
+.top .spacer{flex:1}
+.status{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink2)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--line2)}
+.dot.on{background:var(--good);box-shadow:0 0 0 4px rgba(47,125,91,.15)}
+.dot.err{background:var(--bad);box-shadow:0 0 0 4px rgba(156,78,82,.15)}
+.dot.load{background:var(--green2);box-shadow:0 0 0 4px rgba(62,125,95,.15)}
+.icon-btn{border:1px solid var(--line);background:var(--paper);color:var(--ink2);border-radius:var(--r-sm);padding:7px 11px;display:inline-flex;align-items:center;gap:6px;font-size:13px;text-decoration:none;flex:none}
+.icon-btn:hover{background:var(--card);border-color:var(--line2)}
+
+.wrap{flex:1;display:flex;flex-direction:column;max-width:880px;width:100%;margin:0 auto;padding:18px 16px 30px;min-height:0}
+
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 16px}
+.seg button{border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:8px 14px;font-size:13px;color:var(--ink2)}
+.seg button.on{background:var(--green);border-color:var(--green);color:#F3F7F4}
+.seg button:disabled{opacity:.5;cursor:not-allowed}
+.seg button .tag{font-family:var(--mono);font-size:11px;opacity:.75;margin-left:5px}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:20px;display:grid;gap:16px}
+.field{display:grid;gap:6px}
+.field label{font-size:12.5px;color:var(--ink2);font-weight:600}
+.field .hint{font-size:12px;color:var(--ink3);line-height:1.55}
+.field select,.field input[type=text]{border:1px solid var(--line2);background:var(--paper);color:var(--ink);border-radius:var(--r-sm);padding:9px 11px;font:inherit;font-size:14px;min-width:0}
+textarea#text{width:100%;resize:vertical;min-height:96px;border:1px solid var(--line2);background:var(--paper);color:var(--ink);border-radius:var(--r-md);padding:11px 13px;font:inherit;line-height:1.6}
+textarea#text:focus{outline:none;border-color:var(--green2)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:600px){.row{grid-template-columns:1fr}}
+.range-row{display:grid;gap:6px}
+.range-row .val{font-family:var(--mono);font-size:12px;color:var(--ink3)}
+input[type=range]{width:100%}
+
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line2);background:var(--card);border-radius:var(--r-sm);padding:10px 16px;font-size:13.5px;color:var(--ink2)}
+.btn:hover{border-color:var(--green2);color:var(--green2)}
+.btn.primary{background:var(--green);color:#F3F7F4;border-color:var(--green);font-weight:600}
+.btn.primary:disabled{opacity:.5;cursor:not-allowed}
+.btn.ghost{border:none;background:none;color:var(--ink3);font-size:12.5px}
+.btn.ghost:hover{color:var(--green2)}
+
+.playback{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:16px}
+.playback audio{width:100%;height:40px}
+.playback .meta{font-size:12.5px;color:var(--ink3);font-family:var(--mono)}
+.hidden{display:none}
+
+.note{margin-top:18px;background:var(--paper2);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;font-size:13px;color:var(--ink2);line-height:1.7;display:grid;gap:8px}
+.note b{color:var(--ink)}
+.note ul{padding-left:18px;display:grid;gap:5px}
+
+/* 加载遮罩 */
+.overlay{position:fixed;inset:0;background:rgba(31,42,38,.28);display:flex;align-items:center;justify-content:center;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.overlay.show{opacity:1;pointer-events:auto}
+.ov-box{width:min(420px,88vw);background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:22px;display:grid;gap:12px}
+.ov-box h3{font-size:15px}
+.ov-line{font-size:13px;color:var(--ink2)}
+.ov-file{font-family:var(--mono);font-size:11.5px;color:var(--ink3);word-break:break-all}
+.bar{height:8px;border-radius:999px;background:var(--paper2);overflow:hidden}
+.bar-fill{height:100%;width:0;background:var(--green2);border-radius:999px;transition:width .2s}
+.ov-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--ink3)}
+
+@media (max-width:560px){
+  .top{padding:12px 14px}
+  .wrap{padding:14px 12px 24px}
+  .panel{padding:16px}
+}
+html[data-theme="dark"] *{scrollbar-color:rgba(160,170,160,.35) transparent}
+html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.30)}
+html[data-theme="dark"] input[type=range]{background:transparent}
+</style>
+<script>
+/* 外观开机即套：读本地推理页留存的底色 / 强调色 / 字号 / 密度，避免刷新跳变 */
+(function(){
+  var ACCENTS = [
+    {id:"green", base:"#2E5348", light:"#3E7D5F", dark:"#263F36"},
+    {id:"blue",  base:"#2F4A6E", light:"#4A6E96", dark:"#243B58"},
+    {id:"teal",  base:"#35656B", light:"#558A90", dark:"#284E53"},
+    {id:"navy",  base:"#27384C", light:"#43587A", dark:"#1D2B3B"},
+    {id:"clay",  base:"#A87050", light:"#C0845F", dark:"#8A5638"},
+    {id:"orange",base:"#B06A35", light:"#CB8450", dark:"#8E5227"},
+    {id:"rose",  base:"#9C4E52", light:"#B8686C", dark:"#7D3E42"},
+    {id:"plum",  base:"#5B4A7A", light:"#7A6899", dark:"#473A5E"},
+    {id:"sage",  base:"#6E8A5E", light:"#88A476", dark:"#566D49"}
+  ];
+  var BGTONES = [
+    {id:"cream", paper:"#F2F1EC", paper2:"#E6E7DF", card:"#FBFAF5", line:"#CDD2C9", line2:"#B9C0B5", ink:"#1F2A26", ink2:"#46544E", ink3:"#5A675D"},
+    {id:"white", paper:"#F6F5F1", paper2:"#EBEAE3", card:"#FFFFFF", line:"#D8D9D2", line2:"#C2C4BC", ink:"#1F2A26", ink2:"#46544E", ink3:"#5A675D"},
+    {id:"gray",  paper:"#ECEDEB", paper2:"#E0E2DF", card:"#F4F5F3", line:"#C9CCC6", line2:"#B4B8B1", ink:"#1F2A26", ink2:"#46544E", ink3:"#5A675D"},
+    {id:"dark",  paper:"#1A201D", paper2:"#222925", card:"#252D28", line:"#38423B", line2:"#4A554D", ink:"#E8EBE5", ink2:"#B6BFB5", ink3:"#8F9991"}
+  ];
+  function systemDark(){ try { return window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches; } catch(e){ return false; } }
+  function resolveBg(v){ for(var i=0;i<BGTONES.length;i++) if(BGTONES[i].id===v) return BGTONES[i]; return BGTONES[0]; }
+  function resolveBgReal(v){ if (v === "auto") return systemDark() ? resolveBg("dark") : resolveBg("cream"); return resolveBg(v); }
+  function shade(hex, f){ var n=parseInt(hex.slice(1),16), r=n>>16&255, g=n>>8&255, b=n&255, t=f>0?255:0, p=Math.abs(f); r=Math.round(r+(t-r)*p); g=Math.round(g+(t-g)*p); b=Math.round(b+(t-b)*p); return "#"+[r,g,b].map(function(x){return x.toString(16).padStart(2,"0");}).join(""); }
+  function resolveAccent(v){ if(!v) return ACCENTS[0]; for(var i=0;i<ACCENTS.length;i++) if(ACCENTS[i].id===v) return ACCENTS[i]; if(/^#[0-9a-fA-F]{6}$/.test(v)) return {id:"custom", base:v, light:shade(v,.18), dark:shade(v,-.16)}; return ACCENTS[0]; }
+  try {
+    var c = JSON.parse(localStorage.getItem("lab_local_v1") || "{}") || {};
+    var FS = { small:"0.92", normal:"1", large:"1.09" };
+    var bg = resolveBgReal(c.bgTone), ac = resolveAccent(c.accent), r = document.documentElement.style;
+    r.setProperty("--paper", bg.paper); r.setProperty("--paper2", bg.paper2); r.setProperty("--card", bg.card);
+    r.setProperty("--line", bg.line); r.setProperty("--line2", bg.line2); r.setProperty("--ink", bg.ink);
+    r.setProperty("--ink2", bg.ink2); r.setProperty("--ink3", bg.ink3);
+    r.setProperty("--green", ac.base); r.setProperty("--green2", ac.light); r.setProperty("--green-d", ac.dark);
+    r.zoom = FS[c.fontScale] || "1";
+    document.documentElement.dataset.theme = bg.id === "dark" ? "dark" : "light";
+  } catch(e){}
+})();
+</script>
+<!-- 未打包 ESM 依赖映射：与本地推理页同一 transformers 4.3.1；path / fs/promises 浏览器空桩 -->
+<script type="importmap">
+{
+  "imports": {
+    "@huggingface/transformers": "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.1",
+    "phonemizer": "https://fastly.jsdelivr.net/npm/phonemizer@1.2.1/dist/phonemizer.js",
+    "pinyin-pro": "https://fastly.jsdelivr.net/npm/pinyin-pro@3.29.5/dist/esm/index.mjs",
+    "path": "data:text/javascript,export default {};",
+    "fs/promises": "data:text/javascript,export default {};"
+  }
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <svg class="mark" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" fill="#2E5348"/><rect x="14" y="3" width="7" height="7" rx="1.5" fill="#3E7D5F"/><rect x="3" y="14" width="7" height="7" rx="1.5" fill="#3E7D5F"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="#2E5348"/></svg>
+  <div>
+    <h1>语音合成实验</h1>
+    <div class="sub">文字转语音，推理在本机浏览器完成；开源模型首用下载后缓存，不调用云端语音接口。</div>
+  </div>
+  <div class="spacer"></div>
+  <div class="status"><span class="dot" id="led"></span><span id="statusText">未加载</span></div>
+  <a class="icon-btn" href="index.html" title="返回实验目录">目录</a>
+</header>
+
+<main class="wrap">
+
+  <div class="seg" id="engineSeg" role="tablist" aria-label="合成引擎">
+    <button type="button" data-engine="kokoro" class="on">Kokoro 本地模型<span class="tag">开源 · 下载缓存</span></button>
+    <button type="button" data-engine="system">系统内置语音<span class="tag">零下载</span></button>
+    <button type="button" data-engine="piper" disabled title="第二开源引擎备选，待后续接入">Piper 本地模型<span class="tag">备选 · 未接入</span></button>
+  </div>
+
+  <section class="panel">
+    <div class="field">
+      <label for="text">待合成文本</label>
+      <textarea id="text" maxlength="800" placeholder="输入要朗读的文字，支持普通话与中英混读。">你好，欢迎试用浏览器本地语音合成。这段文字在你的设备上生成，不会上传到服务器。</textarea>
+    </div>
+
+    <!-- ===== Kokoro 本地模型控件 ===== -->
+    <div id="panel-kokoro" class="kokoro-panel">
+      <div class="row">
+        <div class="field">
+          <label for="voiceSel">音色</label>
+          <select id="voiceSel"></select>
+          <div class="hint">zf 为女声、zm 为男声；af / bf 为英文音色。</div>
+        </div>
+        <div class="field range-row">
+          <label for="speedRange">语速 <span class="val" id="speedVal">1.00</span></label>
+          <input type="range" id="speedRange" min="0.6" max="1.6" step="0.05" value="1">
+          <div class="hint">数值越小语速越慢，1.0 为正常语速。</div>
+        </div>
+      </div>
+      <div class="field" style="margin-top:14px">
+        <label for="hostSel">模型下载源</label>
+        <select id="hostSel">
+          <option value="https://hf-mirror.com">国内镜像 hf-mirror.com</option>
+          <option value="https://huggingface.co/">Hugging Face 官方</option>
+        </select>
+        <div class="hint">模型与音色首次从所选源下载，之后缓存到浏览器；切换下载源需重新加载。</div>
+      </div>
+    </div>
+
+    <!-- ===== 系统内置语音控件 ===== -->
+    <div id="panel-system" class="hidden">
+      <div class="row">
+        <div class="field">
+          <label for="sysVoiceSel">本机中文音色</label>
+          <select id="sysVoiceSel"></select>
+          <div class="hint">取自浏览器本机语音包，离线可用；可选音色数量取决于系统。</div>
+        </div>
+        <div class="field range-row">
+          <label for="sysRate">语速 <span class="val" id="sysRateVal">1.00</span></label>
+          <input type="range" id="sysRate" min="0.6" max="1.6" step="0.05" value="1">
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" id="speakBtn" type="button">合成并朗读</button>
+      <button class="btn ghost" id="stopBtn" type="button">停止</button>
+      <button class="btn ghost hidden" id="downloadBtn" type="button">下载 WAV</button>
+    </div>
+
+    <div class="playback hidden" id="playback">
+      <audio id="player" controls></audio>
+      <div class="meta" id="playMeta"></div>
+    </div>
+  </section>
+
+  <div class="note">
+    <div><b>本地模型约束</b>：Kokoro 约 80–320 MB（按量化档），首次加载需下载权重，建议 Chrome / Edge 且有独显或较强核显；浏览器不支持 WebGPU 时自动退回 WASM（CPU），速度明显变慢。模型权重不进仓库，首用从下载源拉取并缓存本机，清浏览器数据会一并删掉。</div>
+    <div><b>能力边界</b>：本地模型为开源小模型，中文合成带有合成感，长尾多音字、数字归一化可能不准；正式通知、播报仍以人工复核为准。系统内置语音走浏览器本机语音合成，不经过网络。</div>
+    <ul>
+      <li>开源引擎：Kokoro-82M v1.1 中文 ONNX（Apache-2.0），经 Transformers.js 在浏览器推理。</li>
+      <li>备选引擎 Piper-plus（MIT，多语 VITS）依赖链在纯静态页尚未接通，先留入口位，后续在可联网环境补齐。</li>
+    </ul>
+  </div>
+</main>
+
+<!-- 模型加载遮罩 -->
+<div class="overlay" id="overlay" aria-hidden="true">
+  <div class="ov-box">
+    <h3 id="ovTitle">加载模型…</h3>
+    <div class="ov-line" id="ovLine">准备中</div>
+    <div class="ov-file" id="ovFile">—</div>
+    <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+    <div class="ov-meta"><span id="ovPct">0%</span><span id="ovBytes">—</span></div>
+  </div>
+</div>
+
+<script>
+/* ===================== 配置与工具 ===================== */
+var LS = "lab_tts_v1";
+var $ = function(id){ return document.getElementById(id); };
+
+var DEFAULTS = {
+  engine: "kokoro",
+  voice: "zf_001",
+  speed: 1.0,
+  host: "https://hf-mirror.com",
+  sysVoice: "",
+  sysRate: 1.0,
+  text: ""
+};
+
+function loadCfg(){
+  var cfg = {};
+  try { cfg = JSON.parse(localStorage.getItem(LS) || "{}") || {}; } catch(e){}
+  return Object.assign({}, DEFAULTS, cfg);
+}
+function saveCfg(){ try { localStorage.setItem(LS, JSON.stringify(cfg)); } catch(e){} }
+
+var cfg = loadCfg();
+
+/* Kokoro 音色清单（README 注册集，分组展示；运行时以包内 voices 为准） */
+var KOKORO_VOICES = [
+  { group: "中文女声", list: ["zf_001","zf_002","zf_003","zf_004","zf_005","zf_006","zf_007","zf_008"] },
+  { group: "中文男声", list: ["zm_009","zm_010","zm_011","zm_012","zm_013","zm_014","zm_015","zm_016"] },
+  { group: "英文", list: ["af_maple","af_sol","bf_vale"] }
+];
+
+var REPO = "onnx-community/Kokoro-82M-v1.1-zh-ONNX";
+var TRANSFORMERS_URL = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.1";
+var KOKORO_CDN = "https://fastly.jsdelivr.net/npm/@uzen/kokoro-js@1.2.4/dist/kokoro.js";
+
+/* 状态 */
+var tts = null;            // KokoroTTS 实例
+var loadingPromise = null;
+var busy = false;
+var currentEngine = cfg.engine === "system" ? "system" : "kokoro";
+var lastBlob = null;       // 最近一次合成音频 Blob
+var lastUrl = null;
+
+var led = $("led"), statusText = $("statusText");
+function setStatus(text, state){
+  statusText.textContent = text;
+  led.className = "dot" + (state ? " " + state : "");
+}
+
+/* ---- 跨域 fetch 包装：剥离非 CORS 安全请求头，避免镜像预检被拒 ----
+   transformers 内部默认带自定义头，跨域请求会触发 OPTIONS 预检；hf-mirror 不回预检，
+   故在此把请求头清成空，GET 直拉为简单请求。原始引用先绑定，避免循环替换。 */
+var _origFetch = (typeof globalThis.fetch === "function") ? globalThis.fetch.bind(globalThis) : null;
+function safeFetch(input, init){
+  init = Object.assign({}, init || {});
+  init.headers = {};
+  var url = typeof input === "string" ? input : (input && input.url);
+  return _origFetch(url, init);
+}
+
+/* ===================== 进度遮罩 ===================== */
+var overlay = $("overlay"), fileMap = new Map();
+function fmtBytes(n){
+  if (!Number.isFinite(n) || n <= 0) return "0 B";
+  var u = ["B","KB","MB","GB"], i = 0, v = n;
+  while (v >= 1024 && i < u.length - 1){ v /= 1024; i++; }
+  return v.toFixed(v >= 10 || i === 0 ? 0 : 1) + " " + u[i];
+}
+function overallPct(){
+  var loaded = 0, total = 0;
+  fileMap.forEach(function(v){ loaded += v.loaded || 0; total += v.total || 0; });
+  if (!total) return 0;
+  return Math.min(100, Math.round(loaded / total * 100));
+}
+function onProgress(info){
+  var st = info && info.status, file = (info && info.file) || "";
+  if (st === "initiate"){
+    $("ovTitle").textContent = "下载模型…";
+    $("ovLine").textContent = "开始 " + (file || "下载");
+    $("ovFile").textContent = file || "—";
+  } else if (st === "download" || st === "progress"){
+    if (file) fileMap.set(file, { loaded: info.loaded || 0, total: info.total || 0 });
+    var pct = overallPct();
+    $("barFill").style.width = pct + "%";
+    $("ovPct").textContent = pct + "%";
+    $("ovLine").textContent = "下载 " + (file || "文件");
+    $("ovFile").textContent = file || "—";
+    if (info.total) $("ovBytes").textContent = fmtBytes(info.loaded) + " / " + fmtBytes(info.total);
+  } else if (st === "done"){
+    if (file && fileMap.has(file)){ var v = fileMap.get(file); fileMap.set(file, { loaded: v.total || v.loaded, total: v.total || v.loaded }); }
+    $("barFill").style.width = overallPct() + "%";
+    $("ovLine").textContent = "整理 " + (file || "文件");
+  } else if (st === "ready"){
+    $("barFill").style.width = "100%"; $("ovPct").textContent = "100%";
+    $("ovLine").textContent = "就绪";
+  }
+}
+function showOverlay(on){
+  overlay.classList.toggle("show", !!on);
+  overlay.setAttribute("aria-hidden", on ? "false" : "true");
+}
+
+/* ===================== WAV 编码 ===================== */
+function encodeWav(samples, sampleRate){
+  var n = samples.length, buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+  function str(off, s){ for (var i = 0; i < s.length; i++) v.setUint8(off + i, s.charCodeAt(i)); }
+  str(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); str(8, "WAVE");
+  str(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, sampleRate, true); v.setUint32(28, sampleRate * 2, true);
+  v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  str(36, "data"); v.setUint32(40, n * 2, true);
+  var off = 44;
+  for (var i = 0; i < n; i++){
+    var s = Math.max(-1, Math.min(1, samples[i]));
+    v.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7FFF, true); off += 2;
+  }
+  return buf;
+}
+function rawToBlob(audio){
+  var pcm = audio.audio || audio.waveform || audio.data;
+  var sr = audio.samplingRate || audio.sampleRate || 24000;
+  if (!pcm) throw new Error("音频数据为空");
+  return { blob: new Blob([encodeWav(pcm, sr)], { type: "audio/wav" }), sampleRate: sr, length: pcm.length };
+}
+
+/* ===================== Kokoro 引擎 ===================== */
+function voicePath(){ return cfg.host.replace(/\/$/, "") + "/" + REPO + "/resolve/main/voices"; }
+
+async function ensureKokoro(){
+  if (tts) return tts;
+  if (loadingPromise) return loadingPromise;
+  fileMap.clear();
+  $("barFill").style.width = "0%"; $("ovPct").textContent = "0%"; $("ovBytes").textContent = "—";
+  setStatus("加载模型…", "load"); showOverlay(true);
+
+  loadingPromise = (async function(){
+    var tf = await import(TRANSFORMERS_URL);
+    tf.env.remoteHost = cfg.host.replace(/\/$/, "") + "/";
+    if (_origFetch){ tf.env.fetch = safeFetch; globalThis.fetch = safeFetch; }
+    var mod = await import(KOKORO_CDN);
+    var KokoroTTS = mod.KokoroTTS;
+    var useGpu = !!navigator.gpu;
+    var dtype = useGpu ? "q4f16" : "fp32";
+    var device = useGpu ? "webgpu" : "wasm";
+    var gpuErr = null;
+    if (useGpu){
+      try {
+        return await KokoroTTS.from_pretrained(REPO, { dtype: dtype, device: "webgpu", voicePath: voicePath(), progress_callback: onProgress });
+      } catch(e){ gpuErr = e; }
+    }
+    var wasm = await KokoroTTS.from_pretrained(REPO, { dtype: "fp32", device: "wasm", voicePath: voicePath(), progress_callback: onProgress });
+    wasm.__gpuFallback = !!gpuErr;
+    return wasm;
+  })();
+
+  try {
+    tts = await loadingPromise;
+    setStatus(tts.__gpuFallback ? "就绪 · WASM 降级" : "就绪 · " + (navigator.gpu ? "WebGPU" : "WASM"), "on");
+    showOverlay(false);
+    return tts;
+  } catch(e){
+    console.error(e);
+    var msg = (e && e.message) || String(e);
+    if (/failed to fetch|networkerror|load failed|failed to load|404|403/i.test(msg)){
+      msg = "模型下载源连不上：检查网络，或在上方把下载源切到另一个镜像；首次下载必须能访问所选源。";
+    }
+    setStatus("模型加载失败", "err");
+    showOverlay(false);
+    loadingPromise = null;
+    throw new Error(msg);
+  } finally { loadingPromise = null; }
+}
+
+async function synthKokoro(text){
+  var engine = await ensureKokoro();
+  var speed = parseFloat(cfg.speed); if (isNaN(speed)) speed = 1.0;
+  var audio = await engine.generate(text, { voice: cfg.voice, speed: speed });
+  return rawToBlob(audio);
+}
+
+/* ===================== 系统语音引擎 ===================== */
+var MALE_RE = /男|male|kang|kangkang|yunyun|yun/i;
+var FEMALE_RE = /女|female|huihui|yaoyao|xiaoxiao|xiaoxiao|mei|ting/i;
+function voiceSex(v){ var n = v.name || ""; if (MALE_RE.test(n)) return "male"; if (FEMALE_RE.test(n)) return "female"; return "unknown"; }
+function zhVoices(){
+  if (!window.speechSynthesis) return [];
+  return speechSynthesis.getVoices().filter(function(v){ return (v.lang || "").toLowerCase().indexOf("zh") === 0; });
+}
+function fillSysVoices(){
+  var sel = $("sysVoiceSel"); if (!sel) return;
+  var vs = zhVoices().slice();
+  var sexRank = { female: 0, unknown: 1, male: 2 };
+  vs.sort(function(a, b){ return sexRank[voiceSex(a)] - sexRank[voiceSex(b)]; });
+  sel.innerHTML = "";
+  if (!vs.length){ sel.innerHTML = '<option value="">本机没有中文语音</option>'; return; }
+  vs.forEach(function(v){
+    var o = document.createElement("option");
+    var sex = voiceSex(v), tag = sex === "female" ? "（女声）" : (sex === "male" ? "（男声）" : "");
+    var label = v.name + tag;
+    o.value = v.name; o.textContent = label.length > 22 ? label.slice(0, 22) + "…" : label;
+    if (v.name === cfg.sysVoice) o.selected = true;
+    sel.appendChild(o);
+  });
+}
+function speakSystem(text){
+  if (!window.speechSynthesis || !text) return;
+  speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(String(text).slice(0, 500));
+  var vs = zhVoices();
+  var v = vs.find(function(x){ return x.name === cfg.sysVoice; }) || vs[0];
+  if (v){ u.voice = v; u.lang = v.lang; } else { u.lang = "zh-CN"; }
+  var r = parseFloat(cfg.sysRate); if (isNaN(r)) r = 1.0;
+  u.rate = r; u.pitch = 1.25;
+  setStatus("朗读中…", "load");
+  u.onend = function(){ setStatus("就绪 · 系统语音", "on"); };
+  u.onerror = function(){ setStatus("朗读失败", "err"); };
+  speechSynthesis.speak(u);
+}
+
+/* ===================== 回放 ===================== */
+function playBlob(blob){
+  if (lastUrl) { try { URL.revokeObjectURL(lastUrl); } catch(e){} }
+  lastBlob = blob;
+  lastUrl = URL.createObjectURL(blob);
+  var player = $("player");
+  player.src = lastUrl;
+  $("playback").classList.remove("hidden");
+  var dur = blob.size;
+  $("playMeta").textContent = "WAV · " + fmtBytes(dur);
+  player.play().catch(function(){});
+}
+function downloadWav(){
+  if (!lastBlob) return;
+  var a = document.createElement("a");
+  a.href = lastUrl; a.download = "tts-" + Date.now() + ".wav";
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+/* ===================== 合成主流程 ===================== */
+async function runSpeak(){
+  var text = $("text").value.trim();
+  if (!text){ setStatus("请先输入文本", "err"); return; }
+  if (busy) return;
+
+  if (currentEngine === "system"){
+    speakSystem(text);
+    return;
+  }
+
+  busy = true; $("speakBtn").disabled = true;
+  setStatus("合成中…", "load");
+  try {
+    var res = await synthKokoro(text);
+    playBlob(res.blob);
+    var secs = (res.length / res.sampleRate).toFixed(1);
+    $("playMeta").textContent = "WAV · " + fmtBytes(res.blob.size) + " · 约 " + secs + " 秒";
+    $("downloadBtn").classList.remove("hidden");
+    setStatus("合成完成", "on");
+  } catch(e){
+    console.error(e);
+    setStatus((e && e.message) || "合成失败", "err");
+  } finally { busy = false; $("speakBtn").disabled = false; }
+}
+
+function stopAll(){
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  var player = $("player"); if (!player.paused) player.pause();
+  setStatus("已停止", "");
+}
+
+/* ===================== 引擎切换 ===================== */
+function paintEngine(){
+  Array.prototype.slice.call($("engineSeg").children).forEach(function(b){
+    var on = b.dataset.engine === currentEngine;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  $("panel-kokoro").classList.toggle("hidden", currentEngine !== "kokoro");
+  $("panel-system").classList.toggle("hidden", currentEngine !== "system");
+  $("downloadBtn").classList.toggle("hidden", currentEngine !== "kokoro" || !lastBlob);
+  if (currentEngine === "system"){
+    var ok = !!window.speechSynthesis;
+    setStatus(ok ? "系统语音就绪" : "系统语音不可用", ok ? "on" : "err");
+  } else if (currentEngine === "kokoro"){
+    if (tts){
+      setStatus(tts.__gpuFallback ? "就绪 · WASM 降级" : "就绪 · " + (navigator.gpu ? "WebGPU" : "WASM"), "on");
+    } else {
+      setStatus("模型未加载", "");
+    }
+  }
+}
+
+/* ===================== 控件回填与绑定 ===================== */
+function fillVoiceSel(){
+  var sel = $("voiceSel"); sel.innerHTML = "";
+  KOKORO_VOICES.forEach(function(g){
+    var og = document.createElement("optgroup"); og.label = g.group;
+    g.list.forEach(function(id){
+      var o = document.createElement("option"); o.value = id; o.textContent = id;
+      if (id === cfg.voice) o.selected = true;
+      og.appendChild(o);
+    });
+    sel.appendChild(og);
+  });
+}
+
+function bind(){
+  $("engineSeg").addEventListener("click", function(ev){
+    var btn = ev.target.closest("button[data-engine]"); if (!btn || btn.disabled) return;
+    currentEngine = btn.dataset.engine;
+    cfg.engine = currentEngine; saveCfg(); paintEngine();
+    if (currentEngine === "system") fillSysVoices();
+  });
+
+  $("voiceSel").addEventListener("change", function(){ cfg.voice = this.value; saveCfg(); });
+  $("speedRange").addEventListener("input", function(){
+    cfg.speed = parseFloat(this.value); $("speedVal").textContent = cfg.speed.toFixed(2); saveCfg();
+  });
+  $("hostSel").addEventListener("change", function(){
+    cfg.host = this.value; saveCfg();
+    /* 切换下载源后旧实例失效，下次合成重新加载 */
+    if (tts){ tts = null; setStatus("已切换下载源，下次合成重新加载", ""); }
+  });
+
+  $("sysVoiceSel").addEventListener("change", function(){ cfg.sysVoice = this.value; saveCfg(); });
+  $("sysRate").addEventListener("input", function(){
+    cfg.sysRate = parseFloat(this.value); $("sysRateVal").textContent = cfg.sysRate.toFixed(2); saveCfg();
+  });
+
+  $("text").addEventListener("input", function(){ cfg.text = this.value; saveCfg(); });
+  $("speakBtn").addEventListener("click", runSpeak);
+  $("stopBtn").addEventListener("click", stopAll);
+  $("downloadBtn").addEventListener("click", downloadWav);
+
+  if (window.speechSynthesis) speechSynthesis.onvoiceschanged = fillSysVoices;
+}
+
+function init(){
+  /* 回填 */
+  if (cfg.text) $("text").value = cfg.text;
+  $("speedRange").value = cfg.speed; $("speedVal").textContent = parseFloat(cfg.speed).toFixed(2);
+  $("sysRate").value = cfg.sysRate; $("sysRateVal").textContent = parseFloat(cfg.sysRate).toFixed(2);
+  $("hostSel").value = cfg.host;
+  fillVoiceSel(); fillSysVoices();
+  if (currentEngine === "system") setStatus("系统语音就绪", "on");
+  paintEngine();
+  bind();
+}
+init();
+</script>
+</body>
+</html>
