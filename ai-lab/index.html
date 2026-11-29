@@ -77,10 +77,11 @@ body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMac
     <a class="card" href="tts.html">
       <span class="tag">浏览器本地 TTS</span>
       <h2>语音合成实验</h2>
-      <p>文字转语音：Kokoro、Piper-plus 两个开源模型下载到本机浏览器推理，另附系统内置语音作零下载兜底。合成不上传，模型首用下载后缓存本地。</p>
+      <p>文字转语音：Kokoro、Piper-plus、sanoTTS 三个开源模型下载到本机浏览器推理，另附系统内置语音作零下载兜底。合成不上传，模型首用下载后缓存本地。</p>
       <ul>
         <li>Kokoro 多音色：中文女声 / 中文男声 / 英文，语速可调；WebGPU 优先，退回 WASM</li>
         <li>Piper-plus 多语 VITS 并列备选，ONNX Runtime Web 浏览器推理</li>
+        <li>sanoTTS 微型 WASM 神经语音，体量最小；GPL-3.0 许可，脚本外链加载</li>
         <li>系统语音走本机语音包，离线即可用</li>
       </ul>
       <span class="go">打开语音合成 →</span>

@@ -141,6 +141,7 @@ html[data-theme="dark"] input[type=range]{background:transparent}
     "piper-plus": "https://fastly.jsdelivr.net/npm/piper-plus@0.9.1/src/index.js",
     "@piper-plus/g2p": "https://fastly.jsdelivr.net/npm/@piper-plus/g2p@0.5.0/src/index.js",
     "onnxruntime-web": "https://fastly.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.min.mjs",
+    "sanotts-web": "https://cdn.jsdelivr.net/npm/sanotts-web@0.3.0/dist/index.js",
     "path": "data:text/javascript,export default {};",
     "fs/promises": "data:text/javascript,export default {};"
   }
@@ -166,6 +167,7 @@ html[data-theme="dark"] input[type=range]{background:transparent}
     <button type="button" data-engine="kokoro" class="on">Kokoro 本地模型<span class="tag">开源 · 下载缓存</span></button>
     <button type="button" data-engine="system">系统内置语音<span class="tag">零下载</span></button>
     <button type="button" data-engine="piper">Piper 本地模型<span class="tag">开源 · 多语 VITS</span></button>
+    <button type="button" data-engine="sano">sanoTTS 微型模型<span class="tag">GPL-3.0 · WASM</span></button>
   </div>
 
   <section class="panel">
@@ -221,6 +223,19 @@ html[data-theme="dark"] input[type=range]{background:transparent}
       </div>
     </div>
 
+    <!-- ===== sanoTTS 微型 WASM 控件 ===== -->
+    <div id="panel-sano" class="hidden">
+      <div class="field">
+        <label>模型：sanoTTS 微型神经语音（中文普通话）</label>
+        <div class="hint">espeak-ng WASM 音素化 + 微型 duration / acoustic / decoder 栈；中文音色权重约 6MB，首用下载后缓存本机。体量最小但合成感较前两台更明显，定位轻量并列备选。</div>
+      </div>
+      <div class="field range-row" style="margin-top:14px">
+        <label for="sanoRate">语速 <span class="val" id="sanoRateVal">1.00</span></label>
+        <input type="range" id="sanoRate" min="0.6" max="1.6" step="0.05" value="1">
+        <div class="hint">数值越小语速越慢，1.0 为正常语速。</div>
+      </div>
+    </div>
+
     <div class="actions">
       <button class="btn primary" id="speakBtn" type="button">合成并朗读</button>
       <button class="btn ghost" id="stopBtn" type="button">停止</button>
@@ -239,6 +254,7 @@ html[data-theme="dark"] input[type=range]{background:transparent}
     <ul>
       <li>开源引擎一：Kokoro-82M v1.1 中文 ONNX（Apache-2.0），经 Transformers.js 在浏览器推理。</li>
       <li>开源引擎二：Piper-plus（MIT，多语 VITS），ONNX Runtime Web 在浏览器推理；日语为原生 OpenJTalk 音素化，中文走字符映射、合成感更明显，作为并列备选。</li>
+      <li>开源引擎三：sanoTTS（GPL-3.0-or-later，基于 GPLv3 的 piper 与 espeak-ng），WASM 微型神经 TTS；脚本经 jsDelivr 外链加载、权重走 hf-mirror 镜像，本站未拷贝其源码进仓库。copyleft 提示：若日后把其源码或产物并入本站代码再分发，需按 GPL-3.0 同步开放对应源码；当前按独立模块外链聚合方式使用。上游：github.com/Ampixa/sanoTTS，npm `sanotts-web@0.3.0`。</li>
     </ul>
   </div>
 </main>
@@ -266,6 +282,7 @@ var DEFAULTS = {
   host: "https://hf-mirror.com",
   sysVoice: "",
   sysRate: 1.0,
+  sanoRate: 1.0,
   text: ""
 };
 
@@ -296,13 +313,21 @@ var PIPER_GLUE = "https://unpkg.com/piper-plus@0.9.1/dist/rust-wasm/piper_plus_w
 var PIPER_BG = "https://unpkg.com/piper-plus@0.9.1/dist/rust-wasm/piper_plus_wasm_bg.wasm";
 var PIPER_ASSETS = "https://fastly.jsdelivr.net/npm/piper-plus@0.9.1/assets/";
 
+/* sanoTTS：ESM 包走 jsDelivr，wasm 运行时同包 dist；权重默认 HF 直连在本机挂起，
+   故显式指定 hf-mirror 镜像（显式传入会关闭包内的 Pages 回退）。仅接入已适配的中文音色。 */
+var SANOTTS_ASSET = "https://cdn.jsdelivr.net/npm/sanotts-web@0.3.0/dist/";
+var SANOTTS_VOICE_BASE = "https://hf-mirror.com/ampixa/sanoTTS/resolve/main/web/";
+var SANOTTS_VOICE = "chinese";
+
 /* 状态 */
 var tts = null;            // KokoroTTS 实例
 var loadingPromise = null;
 var piper = null;          // PiperPlus 实例
 var piperPromise = null;
+var sano = null;           // SanoTTS 实例
+var sanoPromise = null;
 var busy = false;
-var currentEngine = (cfg.engine === "system" || cfg.engine === "piper") ? cfg.engine : "kokoro";
+var currentEngine = (cfg.engine === "system" || cfg.engine === "piper" || cfg.engine === "sano") ? cfg.engine : "kokoro";
 var lastBlob = null;       // 最近一次合成音频 Blob
 var lastUrl = null;
 
@@ -538,6 +563,53 @@ async function synthPiper(text){
   return { blob: blob, sampleRate: audio.sampleRate || 22050, length: (audio.samples || []).length };
 }
 
+/* ===================== sanoTTS 引擎 ===================== */
+async function ensureSano(){
+  if (sano) return sano;
+  if (sanoPromise) return sanoPromise;
+  fileMap.clear();
+  $("barFill").style.width = "0%"; $("ovPct").textContent = "0%"; $("ovBytes").textContent = "—";
+  setStatus("加载 sanoTTS 运行时…", "load"); showOverlay(true);
+
+  sanoPromise = (async function(){
+    var mod = await import("sanotts-web");
+    return await mod.SanoTTS.load({ assetBase: SANOTTS_ASSET });
+  })();
+
+  try {
+    sano = await sanoPromise;
+    setStatus("就绪 · sanoTTS", "on");
+    showOverlay(false);
+    return sano;
+  } catch(e){
+    console.error(e);
+    var msg = (e && e.message) || String(e);
+    if (/failed to fetch|networkerror|load failed|failed to load|404|403|wasm/i.test(msg)){
+      msg = "sanoTTS 组件下载失败：检查网络，需能访问 jsDelivr 与 hf-mirror 镜像；首次下载中文音色约 6MB。";
+    }
+    setStatus("sanoTTS 加载失败", "err");
+    showOverlay(false);
+    sanoPromise = null;
+    throw new Error(msg);
+  } finally { sanoPromise = null; }
+}
+
+async function synthSano(text){
+  var engine = await ensureSano();
+  var rate = parseFloat(cfg.sanoRate); if (isNaN(rate)) rate = 1.0;
+  /* 包内 lengthScale 越大越慢，与页面语速档（越大越快）反向，取倒数映射。 */
+  var lengthScale = 1 / rate;
+  setStatus("下载中文音色 / 合成中…", "load");
+  var r = await engine.synthesize(text, {
+    voice: SANOTTS_VOICE,
+    voiceBase: SANOTTS_VOICE_BASE,
+    lengthScale: lengthScale,
+    maxSeconds: 20
+  });
+  var pcm = r.samples, sr = r.sampleRate || 22050;
+  return { blob: new Blob([encodeWav(pcm, sr)], { type: "audio/wav" }), sampleRate: sr, length: pcm.length };
+}
+
 /* ===================== 系统语音引擎 ===================== */
 var MALE_RE = /男|male|kang|kangkang|yunyun|yun/i;
 var FEMALE_RE = /女|female|huihui|yaoyao|xiaoxiao|xiaoxiao|mei|ting/i;
@@ -610,7 +682,9 @@ async function runSpeak(){
   busy = true; $("speakBtn").disabled = true;
   setStatus("合成中…", "load");
   try {
-    var res = currentEngine === "piper" ? await synthPiper(text) : await synthKokoro(text);
+    var res = currentEngine === "piper" ? await synthPiper(text)
+            : currentEngine === "sano" ? await synthSano(text)
+            : await synthKokoro(text);
     playBlob(res.blob);
     var secs = (res.length / res.sampleRate).toFixed(1);
     $("playMeta").textContent = "WAV · " + fmtBytes(res.blob.size) + " · 约 " + secs + " 秒";
@@ -638,7 +712,8 @@ function paintEngine(){
   $("panel-kokoro").classList.toggle("hidden", currentEngine !== "kokoro");
   $("panel-system").classList.toggle("hidden", currentEngine !== "system");
   $("panel-piper").classList.toggle("hidden", currentEngine !== "piper");
-  $("downloadBtn").classList.toggle("hidden", (currentEngine !== "kokoro" && currentEngine !== "piper") || !lastBlob);
+  $("panel-sano").classList.toggle("hidden", currentEngine !== "sano");
+  $("downloadBtn").classList.toggle("hidden", (currentEngine !== "kokoro" && currentEngine !== "piper" && currentEngine !== "sano") || !lastBlob);
   if (currentEngine === "system"){
     var ok = !!window.speechSynthesis;
     setStatus(ok ? "系统语音就绪" : "系统语音不可用", ok ? "on" : "err");
@@ -650,6 +725,8 @@ function paintEngine(){
     }
   } else if (currentEngine === "piper"){
     if (piper){ setStatus("就绪 · Piper", "on"); } else { setStatus("Piper 模型未加载", ""); }
+  } else if (currentEngine === "sano"){
+    if (sano){ setStatus("就绪 · sanoTTS", "on"); } else { setStatus("sanoTTS 未加载", ""); }
   }
 }
 
@@ -684,12 +761,16 @@ function bind(){
     /* 切换下载源后旧实例失效，下次合成重新加载 */
     if (tts){ tts = null; }
     if (piper){ piper = null; }
+    if (sano){ sano = null; }
     setStatus("已切换下载源，下次合成重新加载", "");
   });
 
   $("sysVoiceSel").addEventListener("change", function(){ cfg.sysVoice = this.value; saveCfg(); });
   $("sysRate").addEventListener("input", function(){
     cfg.sysRate = parseFloat(this.value); $("sysRateVal").textContent = cfg.sysRate.toFixed(2); saveCfg();
+  });
+  $("sanoRate").addEventListener("input", function(){
+    cfg.sanoRate = parseFloat(this.value); $("sanoRateVal").textContent = cfg.sanoRate.toFixed(2); saveCfg();
   });
 
   $("text").addEventListener("input", function(){ cfg.text = this.value; saveCfg(); });
@@ -705,6 +786,7 @@ function init(){
   if (cfg.text) $("text").value = cfg.text;
   $("speedRange").value = cfg.speed; $("speedVal").textContent = parseFloat(cfg.speed).toFixed(2);
   $("sysRate").value = cfg.sysRate; $("sysRateVal").textContent = parseFloat(cfg.sysRate).toFixed(2);
+  $("sanoRate").value = cfg.sanoRate; $("sanoRateVal").textContent = parseFloat(cfg.sanoRate).toFixed(2);
   $("hostSel").value = cfg.host;
   fillVoiceSel(); fillSysVoices();
   if (currentEngine === "system") setStatus("系统语音就绪", "on");
