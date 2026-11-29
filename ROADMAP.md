@@ -108,8 +108,9 @@
 - 现状：线上 `proxy` 是事件函数，整段缓冲、不支持 SSE；函数类型创建后不可与事件函数互转，所以另建一个 HTTP（Web）函数，不改旧函数；旧事件函数保留作整段兜底。
 - 本机前置（✅ 2026-11-29 完成）：`proxy/tcb-http/` 代码包已落地——`index.js`（Node 原生 http 监听 `0.0.0.0:9000`，复用事件函数的额度池 / 冷却 20 分钟 / Origin 放行 / 每日 40 次限额 / 强度三档；`GET /pool` 池状态、`POST /chat` SSE 分块）、`package.json`、`scf_bootstrap`（无扩展名、LF 换行、`#!/bin/bash` + `node index.js`）、`README.md`（路由帧契约 + 部署步骤）。本机 `node index.js` 注入本机 SF_KEY 自测：硅基流式多帧增量 + `done:true` 正常；非本站 Origin 403；OPTIONS 预检 204。
 - 入口（外部阻塞，控制台本人操作）：云开发控制台 → 云函数 → 新建云函数 → 类型选「HTTP 云函数」。
-- 新建要点：名称另起（如 `classCloudHttp`）；运行时 Node.js 18.x；本地上传 zip（打包文件本身，不要打包外层文件夹）。
-- 环境变量：新函数配与旧 `proxy` 相同的六组 `SF_KEY / BL_KEY / QF_KEY / MS_KEY / AI_KEY / AI_POOL`；`AI_POOL` 一旦存在即整体覆盖默认池。
+- 新建要点：名称另起（如 `classCloudHttp`）；运行时 Node.js 18.x；本地上传 zip（打包文件本身，不要打包外层文件夹）。部署包已预打：`proxy/tcb-http/deploy.zip`（`index.js` / `package.json` / `scf_bootstrap`，根目录无外层文件夹，bootstrap 保持 LF；zip 被 gitignore，随源码重打，不进仓库）。
+- 部署路径实测（2026-11-29）：bu 产品浏览器 sandbox 下新版控制台函数列表 SSR 可读，但「新建云函数」下拉事件未挂载、`#/scf/create` 被重定向回列表、刷新后主体空白（`document.domain` 被 sandbox 禁止 → next.js 客户端异常）；旧版控制台登录态未同步、页面卡死加载；本机无 `tcb` / `cloudbase` / `tccli` CLI。可行路径：① 桌面真实浏览器登录控制台，新建 HTTP 函数并上传 `deploy.zip`（选文件 / 上传交本人）；② 或安装 CloudBase CLI，本人扫码授权后由 CLI 部署。
+- 环境变量：新函数配与旧 `proxy` 相同的六组 `SF_KEY / BL_KEY / QF_KEY / MS_KEY / AI_KEY / AI_POOL`；`AI_POOL` 一旦存在即整体覆盖默认池。其余四家 Key 明文本机未存，需从旧 `proxy` 环境变量逐项核对；可先只配 `SF_KEY` 单家兜底上线，再补其余。
 - 部署后：HTTP 网关给新函数配挂载路径（如 `/proxy2`），拿到完整访问地址；前端再接增量 reader（fetch 流式 reader 解析 SSE 帧，帧契约见 `proxy/tcb-http/README.md`），旧事件函数留整段兜底。
 - 验证：线上发一条对话，浏览器网络面板能看到分块 chunk 陆续到达，而不是整段一次性返回。
 

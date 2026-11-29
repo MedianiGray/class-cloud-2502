@@ -58,10 +58,11 @@ node index.js
 
 1. 云开发控制台 → 云函数 → 新建云函数 → 类型选 **HTTP 云函数**。
 2. 名称另起（如 `classCloudHttp`），运行时 **Node.js 18.x**，本地上传 zip。
-3. 打包内容：`index.js`、`package.json`、`scf_bootstrap`（**打包文件本身，不要打包外层文件夹**）；确保 `scf_bootstrap` 是 LF 换行、有可执行权限。
-4. 函数配置 → 环境变量，配与旧 `proxy` 相同的六组：`SF_KEY` / `BL_KEY` / `QF_KEY` / `MS_KEY` / `AI_KEY` / `AI_POOL`；`AI_POOL` 一旦存在即整体覆盖默认池。
-5. HTTP 访问服务给新函数配挂载路径（如 `/proxy2`），拿到完整访问地址。
-6. 前端再接增量 reader（fetch 流式 reader 读 SSE 帧）；旧事件函数 `/proxy` 保留作整段兜底，不删。
+3. 打包内容：`index.js`、`package.json`、`scf_bootstrap`（**打包文件本身，不要打包外层文件夹**）；确保 `scf_bootstrap` 是 LF 换行、有可执行权限。本机已预打 `deploy.zip`（同目录，被 gitignore，随源码重打），控制台上传直接选它即可。
+4. 浏览器卡点（2026-11-29 实测）：内置产品浏览器 sandbox 下新版控制台新建下拉挂不上、create 路由重定向回列表，旧版登录态未同步；需在桌面真实浏览器登录控制台操作，或装 CloudBase CLI 扫码授权后部署。
+5. 函数配置 → 环境变量，配与旧 `proxy` 相同的六组：`SF_KEY` / `BL_KEY` / `QF_KEY` / `MS_KEY` / `AI_KEY` / `AI_POOL`；`AI_POOL` 一旦存在即整体覆盖默认池。其余四家明文本机未存，需从旧 `proxy` 逐项核对；可先只配 `SF_KEY` 单家兜底。
+6. HTTP 访问服务给新函数配挂载路径（如 `/proxy2`），拿到完整访问地址。
+7. 前端再接增量 reader（fetch 流式 reader 读 SSE 帧）；旧事件函数 `/proxy` 保留作整段兜底，不删。
 
 ## 边界与未做
 
