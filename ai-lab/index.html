@@ -46,7 +46,7 @@ body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMac
   <div class="head">
     <div class="kicker">AI-LAB · 静态页实验</div>
     <h1>本地实验</h1>
-    <p>这里的页面都是纯静态 HTML，跑不了模型本身：两个把界面接到外部接口或本机浏览器推理的对话实验，一个把文字合成语音的本地 TTS；两者互不依赖，是收在主站「更多 → 高级功能」里的旁路实验，不承担班级办事责任。</p>
+    <p>这里的页面都是纯静态 HTML，跑不了模型本身：两个把界面接到外部接口或本机浏览器推理的对话实验，一个把文字合成语音的本地 TTS；三者互不依赖，是收在主站「更多 → 高级功能」里的旁路实验，不承担班级办事责任。</p>
   </div>
 
   <div class="grid">
@@ -77,11 +77,11 @@ body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMac
     <a class="card" href="tts.html">
       <span class="tag">浏览器本地 TTS</span>
       <h2>语音合成实验</h2>
-      <p>文字转语音：Kokoro、Piper-plus、sanoTTS 三个开源模型下载到本机浏览器推理，另附系统内置语音作零下载兜底。合成不上传，模型首用下载后缓存本地。</p>
+      <p>文字转语音：Kokoro、Piper-plus、sanoTTS 三个开源模型在本机浏览器推理，另附系统内置语音作零下载兜底。合成不上传；Kokoro / Piper-plus 权重首用下载后缓存本地，sanoTTS 运行时与音色站内携带、本地读取。</p>
       <ul>
         <li>Kokoro 多音色：中文女声 / 中文男声 / 英文，语速可调；WebGPU 优先，退回 WASM</li>
         <li>Piper-plus 多语 VITS 并列备选，ONNX Runtime Web 浏览器推理</li>
-        <li>sanoTTS 微型 WASM 神经语音，体量最小；GPL-3.0 许可，脚本外链加载</li>
+        <li>sanoTTS 微型 WASM 神经语音，体量最小；GPL-3.0 许可，运行时与音色站内自托管</li>
         <li>系统语音走本机语音包，离线即可用</li>
       </ul>
       <span class="go">打开语音合成 →</span>
@@ -101,7 +101,7 @@ body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMac
   </div>
 
   <div class="note">
-    <b>边界</b>：这两页都是练手实验，回答可能出错；正式通知、成绩、学籍、财务事项仍以学校官方渠道为准。模型 Key、对话记录都不写进公开代码，清浏览器数据即从本机删除。外链的站外演示站由第三方提供，其账号、文件与会话不在本站留存或管理。
+    <b>边界</b>：这三页都是练手实验，回答可能出错；正式通知、成绩、学籍、财务事项仍以学校官方渠道为准。模型 Key、对话记录都不写进公开代码，清浏览器数据即从本机删除。外链的站外演示站由第三方提供，其账号、文件与会话不在本站留存或管理。
   </div>
 </main>
 </body>
