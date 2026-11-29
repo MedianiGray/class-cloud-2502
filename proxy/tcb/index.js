@@ -1,7 +1,7 @@
 /**
  * 班级云库 · 一台服务器管两件事（腾讯云开发 / 云函数版）
  *
- *   /wps?u=<编码后的 WPS 地址>&mode=phone|desktop    换端：电脑看手机版 / 手机看电脑版
+ *   /wps?u=<编码后的 WPS 地址>&mode=phone|desktop    换端代取（当前未启用，前端不调用）
  *   /chat  POST {messages:[{role,content}...]}        代理 AI：key 留在服务器，前端碰不到
  *
  * ── 为什么选腾讯云开发 ──────────────────────────────────────
@@ -13,13 +13,13 @@
  * 1. 打开 https://console.cloud.tencent.com/tcb ，微信扫码登录，开通一个环境（免费额度够用）
  * 2. 环境 → 云函数 → 新建函数，名字填 classCloud，运行环境选 Node.js 18
  * 3. 把这个文件的内容整段粘进 index.js，保存并「上传部署」
- * 4. 云函数详情 → 函数配置 → 环境变量，加一条 SF_KEY = 你的 sk-… 密钥
- * 5. 云函数 → HTTP 访问服务 → 给 classCloud 配一个路径（如 /api），拿到完整地址
- *    形如 https://<环境ID>.ap-shanghai.tcb-api.tencentcloudapi.com/api
- * 6. 回 index.html：PROXY 填 .../api/wps，AI_PROXY 填 .../api/chat
+ * 4. 云函数详情 → 函数配置 → 环境变量，按额度池配至少一家的 Key：SF_KEY（硅基流动，优先）/ BL_KEY（阿里百炼）/ QF_KEY（百度千帆）/ MS_KEY（魔搭）/ AI_KEY（智谱）；也可用 AI_POOL 环境变量写 JSON 数组整体覆盖默认池
+ * 5. 云函数 → HTTP 访问服务 → 给 classCloud 配挂载路径 /proxy，拿到完整访问地址
+ *    形如 https://<环境ID>-<编号>.ap-shanghai.app.tcloudbase.com/proxy
+ * 6. 回 index.html：把写死的 AI_BACKEND（.../proxy/chat）与两处 BACKEND（.../proxy）换成你拿到的访问地址；/proxy/wps 换端路由当前未启用，前端不调用
  *
  * ── 这个 AI 代理为什么不会花钱 ──────────────────────────────
- * · 模型由 AI_BASE / AI_MODEL 决定（默认 glm-4-flash），请求里带的 model 一律被忽略
+ * · 模型由额度池顺序决定（首推硅基 Qwen/Qwen2.5-7B-Instruct，兜底智谱 glm-4-flash），请求里带的 model 一律被忽略；只配 AI_BASE/AI_MODEL/AI_KEY 的老部署兼容分支见下方 envPool
  * · 余额不足只会返回错误，不会静默转成付费模型
  * · 每来源每天 40 次、单条 400 字上限，防刷
  * · 只放行本站和本机，别的站拿去当免费接口会被 CORS + Origin 检查挡掉

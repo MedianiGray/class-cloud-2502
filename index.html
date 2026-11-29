@@ -1802,7 +1802,7 @@ const MEMBERS = [
         <div class="step"><span class="step-n">02</span><div><b>对外地址</b>　<span class="mono">medianigray.github.io/class-cloud-2502/</span>。push 到 <span class="mono">main</span> 后自动发布，链接永远不变，二维码印错了才需要重做。</div></div>
         <div class="step"><span class="step-n">03</span><div><b>文档库</b>　班级 WPS 共享文件夹。成员链接收在脚本里的 <span class="mono">MEMBERS</span>，只存尾号，不存姓名与完整学号；文件本身始终在 WPS，权限由 WPS 把关。</div></div>
         <div class="step"><span class="step-n">04</span><div><b>换端（电脑看手机版 / 手机看电脑版）</b>　<b>不走服务器</b>。WPS 在服务端按 UA 分发 mShareFolder / ShareFolder 两套壳，而 UA 只有浏览器自己能改：电脑上按 <span class="mono">Ctrl+Shift+M</span> 开设备模拟、选 iPhone 再刷新；手机上在浏览器菜单勾「请求桌面版网站」再刷新。两边用的都是你本机身份，文件列表齐全。判断依据：同一台机器同一出口 IP，浏览器请求返回 200 且有列表，服务器把同一套 cookie（362 字符）和整套浏览器头原样发过去，WPS 一律回 <span class="mono">{"result":"linkClosed"}</span>——它校验的是链路指纹，服务端模拟不了。</div></div>
-        <div class="step"><span class="step-n">05</span><div><b>账号归属</b>　GitHub 与 Cloudflare 都用班级公共账号。登录邮箱、密码、两步验证由现任管理员保管，换届时当面移交并书面记一笔。别落在个人号上——人一走，站就断。</div></div>
+        <div class="step"><span class="step-n">05</span><div><b>账号归属</b>　GitHub 仓库与腾讯云开发环境由班级公共账号 / 现任管理员保管；早期 Cloudflare Worker 方案已停用，名下若仍留旧脚本，一并登记备查。登录邮箱、密码、两步验证由现任管理员保管，换届时当面移交并书面记一笔。别落在个人号上——人一走，站就断。</div></div>
       </div>
     </div>
 
@@ -1837,37 +1837,17 @@ const MEMBERS = [
     </div>
 
     <div class="maint-block">
-      <h3>九、更新 Worker：一条命令，别用网页编辑器</h3>
-      <p>Cloudflare 的在线编辑器是嵌在跨域 iframe 里的 Monaco，自动粘贴进不去，手贴 150 行也容易漏行。改完 <span class="mono">proxy/wps-proxy.js</span> 直接用 API 传，最稳。</p>
-      <div class="code" style="white-space:pre-wrap;word-break:break-all"># 1) 建 Token：dash.cloudflare.com/profile/api-tokens → Create Token
-#    → Start from scratch → Account policy → Workers Scripts: Edit → 有效期选 7 days
-#    Token 只显示一次，用完立刻 Delete
-
-$acc  = "9b541232809822d0a0af2a7150310e47"
-$tok  = "&lt;刚才那个 Token&gt;"
-$f    = "proxy\wps-proxy.js"
-$meta = "$env:TEMP\cf-meta.json"
-$json = '{"body_part":"worker.js","compatibility_date":"2025-01-01"}'
-
-[IO.File]::WriteAllText($meta, $json, (New-Object System.Text.UTF8Encoding -ArgumentList $false))
-
-C:\Windows\system32\curl.exe -sS -X PUT "https://api.cloudflare.com/client/v4/accounts/$acc/workers/scripts/cl-wps-proxy" -H "Authorization: Bearer $tok" -F "metadata=@$meta;type=application/json" -F "worker.js=@$f;type=application/javascript"</div>
-      <p>返回 <span class="mono">"success": true</span> 就是上线了。四个坑，按顺序都可能踩到：</p>
-      <div class="steps">
-        <div class="step"><span class="step-n">01</span><div><b>别用「Edit Cloudflare Workers」模板建 Token</b>。它带一条 Zone policy，而班级账号名下没有域名，会卡在 <span class="mono">Choose a zone resource</span> 出不来。用 <span class="mono">Start from scratch</span> 只勾 <span class="mono">Account → Workers Scripts: Edit</span>。</div></div>
-        <div class="step"><span class="step-n">02</span><div><b>metadata 必须走文件</b>。写成 <span class="mono">-F 'metadata={"main_module":"worker.js"}'</span> 会被 PowerShell 剥掉内层引号，服务端报 <span class="mono">invalid character 'm' looking for beginning of object key string</span>。</div></div>
-        <div class="step"><span class="step-n">03</span><div><b>别写 <span class="mono">main_module</span>，源码里也别出现 <span class="mono">export default</span></b>。这个 Worker 是 classic 类型，带了就报 <span class="mono">Unexpected token 'export'</span>。所以脚本用的是 <span class="mono">addEventListener("fetch", ...)</span> + 顶层 <span class="mono">async function handleRequest</span>，改代码时保持这个结构。</div></div>
-        <div class="step"><span class="step-n">04</span><div><b>curl 要写全路径</b>。PowerShell 里 <span class="mono">curl</span> 是 <span class="mono">Invoke-WebRequest</span> 的别名，写法不同会静默失败；一律用 <span class="mono">C:\Windows\system32\curl.exe</span>。</div></div>
-      </div>
+      <h3>九、早期 Cloudflare Worker 方案（已停用，留档备查）</h3>
+      <p>最早的换端与 AI 兜底曾部署在 Cloudflare Workers（<span class="mono">proxy/wps-proxy.js</span>、<span class="mono">proxy/pet-ai.js</span>）。后来换端收口到浏览器本地、AI 兜底改挂腾讯云开发云函数（<span class="mono">proxy/tcb/index.js</span>），这两个 Worker 已不再部署更新。脚本留在 <span class="mono">proxy/</span> 下作历史记录，不要再去 CF 控制台更新它们；早期 Deno / Netlify / 早期 Cloudbase 换端方案同属留档，均未启用。</p>
     </div>
 
     <div class="maint-block">
       <h3>十、最容易出问题的六个地方</h3>
       <div class="steps">
-        <div class="step"><span class="step-n">01</span><div><b>WPS 改版</b>。代理靠的是 WPS「服务端按 UA 分两套壳」这个行为，它一改目录结构，代理可能只返回壳、内容出不来。自查一行：<br><span class="mono">$h = @{ "User-Agent" = "…iPhone…" }; $r = Invoke-WebRequest "https://www.kdocs.cn/folder/&lt;slug&gt;" -Headers $h -UseBasicParsing; $r.RawContentLength; ($r.Content -match 'mShareFolder')</span><br>返回 5000 字节上下、<span class="mono">mShareFolder</span> 为真 → 分流还在；变成登录页或 2000 字节左右 → 手机壳入口变了。</div></div>
-        <div class="step"><span class="step-n">02</span><div><b>Worker 免费额度</b>。每天 10 万请求，班级规模一年用不到百分之一。<b>别把白名单 <span class="mono">HOSTS</span> 扩大</b>，否则它会变成公开代理，额度很快烧完还可能被封。</div></div>
-        <div class="step"><span class="step-n">03</span><div><b>WPS 限流</b>。同一个分享页被反复代理抓，可能触发风控返回验证页。Worker 里给的是 <span class="mono">cache-control: max-age=30</span>，别改成 0。真被限流时把 <span class="mono">PROXY</span> 临时清空即可——退回 ▣ 扫码，不影响任何人看文档。</div></div>
-        <div class="step"><span class="step-n">04</span><div><b>分享被撤回</b>。写着「永久有效」也会被分享者收回。撤回后代理拿到的是 WPS 的错误页，不是站点坏了，别去改代码。</div></div>
+        <div class="step"><span class="step-n">01</span><div><b>WPS 改版</b>。换端代取靠 WPS「服务端按 UA 分两套壳」这个行为，哪天目录结构变了，代取可能只返回壳、内容出不来；目前换端本就未启用，走浏览器本地开关兜底（电脑开设备模拟选 iPhone、手机勾「请求桌面版网站」）。</div></div>
+        <div class="step"><span class="step-n">02</span><div><b>云端额度</b>。免费模型额度用完会自动冷却跳下一家。<b>别把云函数的 CORS 白名单 <span class="mono">ALLOWED_ORIGINS</span> 扩大</b>，否则函数会变成公开代理，额度很快烧完还可能被封。</div></div>
+        <div class="step"><span class="step-n">03</span><div><b>WPS 限流</b>。同一个分享页被反复抓取，可能触发风控返回验证页。换端本就走浏览器本地兜底、不经过代理；真被限流时退回 ▣ 扫码在 WPS 里打开，不影响任何人看文档。</div></div>
+        <div class="step"><span class="step-n">04</span><div><b>分享被撤回</b>。写着「永久有效」也会被分享者收回。撤回后预览窗 / 外链拿到的是 WPS 错误页，不是站点坏了，别去改代码。</div></div>
         <div class="step"><span class="step-n">05</span><div><b>PWA 装不上</b>。按顺序排查：当前是不是 <span class="mono">https</span>（<span class="mono">file://</span> 一定不行）→ 是不是在微信 / QQ 内置浏览器（装不了，先「在浏览器打开」）→ DevTools → Application → Service Workers → Unregister 清掉旧壳再试。</div></div>
         <div class="step"><span class="step-n">06</span><div><b>全班都还看到旧版</b>。把 <span class="mono">sw.js</span> 里的 <span class="mono">CACHE = "class-cloud-2502-v1"</span> 改成 <span class="mono">v2</span> 再推，<span class="mono">activate</span> 阶段会清掉旧缓存。</div></div>
       </div>
