@@ -24,6 +24,15 @@
  * · 每来源每天 40 次、单条 400 字上限，防刷
  * · 只放行本站和本机，别的站拿去当免费接口会被 CORS + Origin 检查挡掉
  */
+
+/* ── 流式（SSE）为什么这里做不了 ─────────────────────────────
+ * 本文件是「事件函数」形态：exports.main 返回 {statusCode,headers,body} 整段对象，
+ * 网关会缓冲完整 body，不支持 chunked / text/event-stream。CloudBase 的 SSE 只在
+ * Web（HTTP）函数形态（Express/Node 服务监听端口）下默认支持；函数类型创建后
+ * 不可与事件函数互转。要上逐字流式，需另在控制台新建 Web 函数，由它向上游发
+ * stream:true 并 res.write 分块回传，前端再接增量 reader；在此之前代理线维持
+ * 整段返回。本地留这份事件函数代码供整段兜底，不要在本文件里硬塞 SSE 写法。
+ */
 const SF_KEY_FALLBACK = ""; // 想直接写死就填 sk-…，留空则读环境变量 AI_KEY / SF_KEY
 
 /* ── 免费额度池：多家厂商排队，谁还能用就用谁 ──────────────────────

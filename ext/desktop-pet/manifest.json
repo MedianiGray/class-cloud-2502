@@ -3,6 +3,7 @@
   "name": "班级云库 · 大肥鱼桌宠",
   "version": "0.1.0",
   "description": "把门户大肥鱼桌宠挂到任意网页左下角，可拖动、摸头、喂食、聊两句；台词走本地池，不接 AI 定时调用。",
+  "homepage_url": "https://github.com/MedianiGray/class-cloud-2502",
   "icons": {
     "16": "icons/icon-16.png",
     "48": "icons/icon-48.png",
