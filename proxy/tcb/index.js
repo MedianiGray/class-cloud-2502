@@ -32,6 +32,8 @@
  * 不可与事件函数互转。要上逐字流式，需另在控制台新建 Web 函数，由它向上游发
  * stream:true 并 res.write 分块回传，前端再接增量 reader；在此之前代理线维持
  * 整段返回。本地留这份事件函数代码供整段兜底，不要在本文件里硬塞 SSE 写法。
+ * 新建 HTTP 函数的端口（9000）、scf_bootstrap 与部署步骤见 ROADMAP「云端三条线 ·
+ * 本人控制台操作引导」线 2。
  */
 const SF_KEY_FALLBACK = ""; // 想直接写死就填 sk-…，留空则读环境变量 AI_KEY / SF_KEY
 
