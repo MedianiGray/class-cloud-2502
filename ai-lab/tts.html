@@ -141,7 +141,7 @@ html[data-theme="dark"] input[type=range]{background:transparent}
     "piper-plus": "https://fastly.jsdelivr.net/npm/piper-plus@0.9.1/src/index.js",
     "@piper-plus/g2p": "https://fastly.jsdelivr.net/npm/@piper-plus/g2p@0.5.0/src/index.js",
     "onnxruntime-web": "https://fastly.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.min.mjs",
-    "sanotts-web": "tts-assets/sano/dist/index.js",
+    "sanotts-web": "./tts-assets/sano/dist/index.js",
     "path": "data:text/javascript,export default {};",
     "fs/promises": "data:text/javascript,export default {};"
   }
@@ -315,8 +315,8 @@ var PIPER_ASSETS = "https://fastly.jsdelivr.net/npm/piper-plus@0.9.1/assets/";
 
 /* sanoTTS：运行时（ESM + wasm + g2p 数据）与中文音色权重均站内自托管在 tts-assets/sano/，
    不依赖外部 CDN / 模型镜像；voiceBase 指向 voices 的父目录，包内再拼 voices/<音色>/。仅接入已适配的中文音色。 */
-var SANOTTS_ASSET = "tts-assets/sano/dist/";
-var SANOTTS_VOICE_BASE = "tts-assets/sano/";
+var SANOTTS_ASSET = "./tts-assets/sano/dist/";
+var SANOTTS_VOICE_BASE = "./tts-assets/sano/";
 var SANOTTS_VOICE = "chinese";
 
 /* 状态 */

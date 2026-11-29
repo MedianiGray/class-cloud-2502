@@ -5995,9 +5995,9 @@ route();
 
   /* ---- 本地神经音：懒加载，只有切到本地引擎才加载；任意环节失败自动回退系统音 ---- */
   /* 运行时与中文音色均站内自托管在 ai-lab/tts-assets/sano/，不依赖外部 CDN / 模型镜像；voiceBase 指向 voices 父目录，包内再拼 voices/<音色>/ */
-  var SANO_PKG = "ai-lab/tts-assets/sano/dist/index.js";
-  var SANO_ASSET = "ai-lab/tts-assets/sano/dist/";
-  var SANO_VOICE_BASE = "ai-lab/tts-assets/sano/";
+  var SANO_PKG = "./ai-lab/tts-assets/sano/dist/index.js";
+  var SANO_ASSET = "./ai-lab/tts-assets/sano/dist/";
+  var SANO_VOICE_BASE = "./ai-lab/tts-assets/sano/";
   var sanoTts = null, sanoLoading = null, sanoAudioCtx = null, sanoSource = null;
 
   function ensureSano(){
