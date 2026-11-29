@@ -141,7 +141,7 @@ html[data-theme="dark"] input[type=range]{background:transparent}
     "piper-plus": "https://fastly.jsdelivr.net/npm/piper-plus@0.9.1/src/index.js",
     "@piper-plus/g2p": "https://fastly.jsdelivr.net/npm/@piper-plus/g2p@0.5.0/src/index.js",
     "onnxruntime-web": "https://fastly.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.min.mjs",
-    "sanotts-web": "https://cdn.jsdelivr.net/npm/sanotts-web@0.3.0/dist/index.js",
+    "sanotts-web": "tts-assets/sano/dist/index.js",
     "path": "data:text/javascript,export default {};",
     "fs/promises": "data:text/javascript,export default {};"
   }
@@ -227,7 +227,7 @@ html[data-theme="dark"] input[type=range]{background:transparent}
     <div id="panel-sano" class="hidden">
       <div class="field">
         <label>模型：sanoTTS 微型神经语音（中文普通话）</label>
-        <div class="hint">espeak-ng WASM 音素化 + 微型 duration / acoustic / decoder 栈；中文音色权重约 6MB，首用下载后缓存本机。体量最小但合成感较前两台更明显，定位轻量并列备选。</div>
+        <div class="hint">espeak-ng WASM 音素化 + 微型 duration / acoustic / decoder 栈；运行时与约 6MB 中文音色权重均站内自托管，首用本地读取。体量最小但合成感较前两台更明显，定位轻量并列备选。</div>
       </div>
       <div class="field range-row" style="margin-top:14px">
         <label for="sanoRate">语速 <span class="val" id="sanoRateVal">1.00</span></label>
@@ -254,7 +254,7 @@ html[data-theme="dark"] input[type=range]{background:transparent}
     <ul>
       <li>开源引擎一：Kokoro-82M v1.1 中文 ONNX（Apache-2.0），经 Transformers.js 在浏览器推理。</li>
       <li>开源引擎二：Piper-plus（MIT，多语 VITS），ONNX Runtime Web 在浏览器推理；日语为原生 OpenJTalk 音素化，中文走字符映射、合成感更明显，作为并列备选。</li>
-      <li>开源引擎三：sanoTTS（GPL-3.0-or-later，基于 GPLv3 的 piper 与 espeak-ng），WASM 微型神经 TTS；脚本经 jsDelivr 外链加载、权重走 hf-mirror 镜像，本站未拷贝其源码进仓库。copyleft 提示：若日后把其源码或产物并入本站代码再分发，需按 GPL-3.0 同步开放对应源码；当前按独立模块外链聚合方式使用。上游：github.com/Ampixa/sanoTTS，npm `sanotts-web@0.3.0`。</li>
+      <li>开源引擎三：sanoTTS（GPL-3.0-or-later，基于 GPLv3 的 piper 与 espeak-ng），WASM 微型神经 TTS；运行时（ESM + wasm + g2p 数据）与中文音色权重已拷贝站内 `tts-assets/sano/` 自托管，不再外链 CDN / 模型镜像。copyleft 提示：其源码与产物随本站仓库分发，按 GPL-3.0-or-later 保留许可证与上游源码可得性；上游 github.com/Ampixa/sanoTTS，npm `sanotts-web@0.3.0`，权重 HF `ampixa/sanoTTS`（web/voices/chinese）。</li>
     </ul>
   </div>
 </main>
@@ -313,10 +313,10 @@ var PIPER_GLUE = "https://unpkg.com/piper-plus@0.9.1/dist/rust-wasm/piper_plus_w
 var PIPER_BG = "https://unpkg.com/piper-plus@0.9.1/dist/rust-wasm/piper_plus_wasm_bg.wasm";
 var PIPER_ASSETS = "https://fastly.jsdelivr.net/npm/piper-plus@0.9.1/assets/";
 
-/* sanoTTS：ESM 包走 jsDelivr，wasm 运行时同包 dist；权重默认 HF 直连在本机挂起，
-   故显式指定 hf-mirror 镜像（显式传入会关闭包内的 Pages 回退）。仅接入已适配的中文音色。 */
-var SANOTTS_ASSET = "https://cdn.jsdelivr.net/npm/sanotts-web@0.3.0/dist/";
-var SANOTTS_VOICE_BASE = "https://hf-mirror.com/ampixa/sanoTTS/resolve/main/web/";
+/* sanoTTS：运行时（ESM + wasm + g2p 数据）与中文音色权重均站内自托管在 tts-assets/sano/，
+   不依赖外部 CDN / 模型镜像；voiceBase 指向 voices 的父目录，包内再拼 voices/<音色>/。仅接入已适配的中文音色。 */
+var SANOTTS_ASSET = "tts-assets/sano/dist/";
+var SANOTTS_VOICE_BASE = "tts-assets/sano/";
 var SANOTTS_VOICE = "chinese";
 
 /* 状态 */
@@ -585,7 +585,7 @@ async function ensureSano(){
     console.error(e);
     var msg = (e && e.message) || String(e);
     if (/failed to fetch|networkerror|load failed|failed to load|404|403|wasm/i.test(msg)){
-      msg = "sanoTTS 组件下载失败：检查网络，需能访问 jsDelivr 与 hf-mirror 镜像；首次下载中文音色约 6MB。";
+      msg = "sanoTTS 组件加载失败：站内运行时或中文音色文件缺失，确认 tts-assets/sano/ 目录完整。";
     }
     setStatus("sanoTTS 加载失败", "err");
     showOverlay(false);
@@ -599,7 +599,7 @@ async function synthSano(text){
   var rate = parseFloat(cfg.sanoRate); if (isNaN(rate)) rate = 1.0;
   /* 包内 lengthScale 越大越慢，与页面语速档（越大越快）反向，取倒数映射。 */
   var lengthScale = 1 / rate;
-  setStatus("下载中文音色 / 合成中…", "load");
+  setStatus("读取中文音色 / 合成中…", "load");
   var r = await engine.synthesize(text, {
     voice: SANOTTS_VOICE,
     voiceBase: SANOTTS_VOICE_BASE,

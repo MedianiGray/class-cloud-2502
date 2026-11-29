@@ -44,9 +44,11 @@
 ├── ROADMAP.md        # 待办分层与已上线功能盘点
 ├── PET-ROSTER.md     # 桌宠目标形象台账：两组清单、素材状态、协议与接入门槛
 ├── ai-lab/            # 旁路 AI 实验（独立静态目录，与主站互不依赖）
-│   ├── index.html       # 目录入口：两页实验 + Unkernel 站外演示外链卡
+│   ├── index.html       # 目录入口：各实验 + Unkernel 站外演示外链卡
 │   ├── cloud-chat.html  # 云端 API 对话：代理额度池 / 自有直连
 │   ├── local-chat.html  # 浏览器本地推理：Transformers.js
+│   ├── tts.html         # 浏览器端开源 TTS 多引擎实验
+│   ├── tts-assets/sano/ # sanoTTS 站内自托管：dist 运行时（wasm/js/data）+ voices/chinese 中文音色
 │   └── README.md        # 实验页用法、卡点与红线
 ├── pet/
 │   ├── dafeiyu.iife.js   # 大肥鱼主体（动画物理、台词句柄）
@@ -172,7 +174,7 @@ GitHub Pages 本身就是 `https`，这一套自动生效，不需要额外配�
 设置 → 语音里有两种发音方式：
 
 - **系统本机语音**（默认）：音色来自这台设备的浏览器语音列表，女声 / 童音排前面；未手动选音色时默认优先童音。助手回复朗读始终走这一路。
-- **本地神经音（sanoTTS）**：浏览器内离线合成，首次使用从 jsDelivr 拉运行时、从 hf-mirror 拉约 6MB 中文音色；不使用系统音色与音调，语速仍生效；运行时加载或合成失败会自动回退到系统本机语音。模型与音色外链独立加载、源码不进仓库，sanoTTS 为 GPL-3.0-or-later。
+- **本地神经音（sanoTTS）**：浏览器内离线合成，运行时（ESM + wasm + g2p 数据）与约 6MB 中文音色均站内 `ai-lab/tts-assets/sano/` 携带、本地读取，不依赖外部 CDN / 模型镜像；不使用系统音色与音调，语速仍生效；运行时加载或合成失败会自动回退到系统本机语音。sanoTTS 为 GPL-3.0-or-later，其源码与产物随本站仓库分发，按 GPL-3.0-or-later 保留许可证与上游源码可得性（上游 github.com/Ampixa/sanoTTS，npm `sanotts-web@0.3.0`，权重 HF `ampixa/sanoTTS`）。
 
 **加装更多可爱系统音色**：系统本机语音的上限取决于本机语音包。Windows 打开「设置 → 时间和语言 → 语音」，点「添加语音」勾选中文自然语音（晓晓 / 云希一类新版自然语音），装好后回页面刷新，新音色即出现在下拉列表；这一步是系统侧操作，站点只给引导、不代办。
 

@@ -65,17 +65,17 @@
   - 日语走原生 OpenJTalk 音素化；中文走字符映射 + 拼音词典，合成感较 Kokoro 更明显，定位并列备选，不单独提供音色 / 语速控件。
   - 初始化阶段中文拼音词典偶发未装入 WASM（多字词回退零音素、波形偏弱），实例就绪后页面兜底按 WASM 接口重装单字 / 短语两部词典，延迟递增重试 3 次，失败仅告警不阻断主流程。
   - 合成结果取 PCM 样本，页面内编码成 WAV Blob 回放，可下载 `.wav`。
-- **sanoTTS 微型模型（开源 · GPL-3.0-or-later · 并列备选）**：浏览器原生 WASM 微型神经 TTS，零运行时依赖。ESM 包 `sanotts-web@0.3.0` 走 jsDelivr，wasm 运行时（espeak-ng G2P + 微型 duration/acoustic/decoder 栈）同包 dist 目录；中文音色 `chinese` 权重走 hf-mirror 镜像 `ampixa/sanoTTS`（HF 官方直连在本机挂起，故显式指定镜像，显式传入会关闭包内 Pages 回退）。
-  - 中文走 espeak-ng `cmn` 音素化，22.05 kHz 单声道；音色权重约 6MB（front 3.44MB + dec 2.56MB），首用下载后内存缓存。语速 0.6–1.6 可调，包内 `lengthScale` 越大越慢，页面取倒数映射。
+- **sanoTTS 微型模型（开源 · GPL-3.0-or-later · 并列备选）**：浏览器原生 WASM 微型神经 TTS，零运行时依赖。ESM 包与 wasm 运行时（espeak-ng G2P + 微型 duration/acoustic/decoder 栈，`sanotts-web@0.3.0` dist）及中文音色 `chinese` 权重均拷贝站内 `tts-assets/sano/` 自托管，不再外链 jsDelivr / hf-mirror；显式指定 voiceBase 会关闭包内 Pages / HF 回退，不会静默回连上游服务器。
+  - 中文走 espeak-ng `cmn` 音素化，22.05 kHz 单声道；音色权重约 6MB（front 3.44MB + dec 2.56MB），首用本地读取后内存缓存。语速 0.6–1.6 可调，包内 `lengthScale` 越大越慢，页面取倒数映射。
   - 体量最小、CPU 即可推理，但合成感较前两台更明显，定位轻量并列备选；包内另含 `chinese-xiaoya` 拼音词典音色，0.3.0 契约尚未适配其 null 音素配置，故暂不接入。
-  - **许可提示**：GPL-3.0-or-later，基于 GPLv3 的 piper 与 espeak-ng。脚本经 CDN 外链独立模块加载，本站未拷贝其源码进仓库；若日后把其源码或产物并入本站代码再分发，需按 GPL-3.0 同步开放对应源码。上游 `github.com/Ampixa/sanoTTS`，npm `sanotts-web@0.3.0`。
+  - **许可提示**：GPL-3.0-or-later，基于 GPLv3 的 piper 与 espeak-ng。运行时产物与中文音色已随本站仓库站内分发，按 GPL-3.0-or-later 保留许可证与上游源码可得性；上游 `github.com/Ampixa/sanoTTS`，npm `sanotts-web@0.3.0`，权重 HF `ampixa/sanoTTS`（web/voices/chinese），随附署名见 `tts-assets/sano/NOTICE.md`。
   - 合成结果取 Float32 PCM 样本，页面内编码成 WAV Blob 回放，可下载 `.wav`。
 
 ### 硬件与体验约束
 
-- Kokoro 模型量化后仍有约 80–320 MB 量级，首开需下载；建议 Chrome / Edge 且有独显或较强核显，Safari / Firefox 多只能走 WASM。Piper-plus 另需首下约 60MB 音素化 WASM 与模型权重，CPU 推理可跑，速度一般。sanoTTS 体量最小：运行时约 2.7MB（gzip 后更小）+ 中文音色约 6MB，纯 WASM/CPU 推理。
+- Kokoro 模型量化后仍有约 80–320 MB 量级，首开需下载；建议 Chrome / Edge 且有独显或较强核显，Safari / Firefox 多只能走 WASM。Piper-plus 另需首下约 60MB 音素化 WASM 与模型权重，CPU 推理可跑，速度一般。sanoTTS 体量最小：运行时约 2.7MB + 中文音色约 6MB 已站内携带，纯 WASM/CPU 推理，本地读取。
 - 开源小模型中文合成带有合成感，长尾多音字、数字与日期归一化可能不准；正式播报仍需人工复核。
-- 模型权重不进仓库；清浏览器数据会连同缓存一起删掉，下次需重新下载。
+- Kokoro / Piper-plus 权重不进仓库；清浏览器数据会连同缓存一起删掉，下次需重新下载。sanoTTS 运行时与音色站内携带，清浏览器数据不影响其本地文件。
 
 ## 站外演示（外链 · Unkernel）
 
@@ -119,7 +119,7 @@
 - 本地对话模型的**权重真实下载与出回复**未在本测试环境跑通：该环境到 `hf-mirror.com` / `huggingface.co` 不可达（`Failed to fetch`），jsDelivr CDN 正常；本地流式的真实逐字效果需在能访问模型源的网络下首开验证。换到能访问所选下载源的网络后，首次打开本地页按提示下载即可；浏览器支持 WebGPU 走独显，不支持自动退回 WASM。
 - TTS 页 Kokoro 已在本机浏览器实测跑通出声：镜像源拉取 `model_q4f16.onnx`（约 158 MB）缓存后 WebGPU 初始化成功，中文女声 / 男声各合成一句，编码为 24 kHz WAV 回放（示例句约 8.3 秒、391 KB），控制台无报错；系统内置语音兜底、音色 / 语速 / 下载源切换、引擎档来回切换的状态回显均已验证。过程中修掉两处接线问题：打包内联的旧版 transformers 对该 tokenizer 配置兼容不良（换 4.3.1 未打包 ESM 解决），以及 transformers 自定义请求头触发镜像 CORS 预检（剥头 fetch 解决）。
 - TTS 页 Piper-plus（0.9.1 / css10）已在本机浏览器实测跑通出声：干净实例初始化后中文长句合成 22.05 kHz 单声道 WAV（约 3.4 秒 / 147 KB，音素非零 77 个），短句峰值 0.191、RMS 0.051，信号健康；Kokoro 档来回切换回归正常（214 KB / 4.6 秒），控制台无报错。过程中定位并修掉两处问题：旧版 0.6.0 模型带说话人嵌入条件输入且包内 mask 秩有 bug，升到 0.9.1 由契约层自动补零嵌入解决；中文短语词典初始化偶发未装入 WASM，加页面兜底重装，期间发现兜底取字典时把 `await fetch(url).text()` 链式写在 Promise 上取方法导致静默报错，改为先 `await fetch` 拿到响应再取文本后闭环。
-- TTS 页 sanoTTS（sanotts-web@0.3.0 / 音色 `chinese`）已在本机浏览器实测跑通出声：jsDelivr ESM 包加载、wasm 运行时就绪后，hf-mirror 拉取中文音色合成 22.05 kHz 单声道 WAV；短句约 2.0 秒 / 86 KB，峰值 0.361、RMS 0.0527；长句约 5.0 秒 / 216 KB，峰值 0.340、RMS 0.0534，信号健康，语速滑块（0.6–1.6）与下载 WAV 接线正常，面板互斥切换、配置本机回填、开机默认 sano 回填均验证通过，控制台无报错。实测中确认：包内 `chinese-xiaoya` 拼音词典音色在 0.3.0 契约下 `espeak_voice/g2p_voice_slot` 为 null，运行时 `set_voice` 返回 rc=-1 不可用，故只接 `chinese`；HF 官方直连在本机挂起，权重必须显式走 hf-mirror 镜像。
+- TTS 页 sanoTTS（sanotts-web@0.3.0 / 音色 `chinese`）已在本机浏览器实测跑通出声：jsDelivr ESM 包加载、wasm 运行时就绪后，hf-mirror 拉取中文音色合成 22.05 kHz 单声道 WAV；短句约 2.0 秒 / 86 KB，峰值 0.361、RMS 0.0527；长句约 5.0 秒 / 216 KB，峰值 0.340、RMS 0.0534，信号健康，语速滑块（0.6–1.6）与下载 WAV 接线正常，面板互斥切换、配置本机回填、开机默认 sano 回填均验证通过，控制台无报错。实测中确认：包内 `chinese-xiaoya` 拼音词典音色在 0.3.0 契约下 `espeak_voice/g2p_voice_slot` 为 null，运行时 `set_voice` 返回 rc=-1 不可用，故只接 `chinese`。（本节波形与参数为外链阶段本机实测记录；外链阶段 HF 官方直连在本机挂起、权重当时显式走 hf-mirror 镜像。运行时与音色现已改为站内 `tts-assets/sano/` 自托管，加载源不再经 CDN / 镜像，合成采样率与波形参数不变。）
 - 云端页代理模式已在线上 Pages 实测连通：默认班级站云函数代理，测试连接正常返回；直连模式 SSE 逐字效果需自填允许网页跨域的接口与 Key 后在线上 origin 验证；代理模式后端一次性返回，整段出现。
 
 ## 这一版没做的
