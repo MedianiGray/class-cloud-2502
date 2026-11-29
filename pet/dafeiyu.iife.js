@@ -71,7 +71,7 @@ var Dafeiyu = (() => {
     whisperIntervalSec: 120,
     enabledOnMobile: false,
     pageContext: true,
-    voice: false
+    voice: true
   };
   var BUILTIN_LINES = [
     "\u5495\u565C\u5495\u565C\uFF5E",
