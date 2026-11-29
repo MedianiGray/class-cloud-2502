@@ -4738,11 +4738,18 @@ route();
         <button class="set-switch" id="setSpeak" type="button" role="switch" aria-label="助手回复朗读"></button>
       </div>
       <div class="set-row">
+        <span class="set-label">发音方式</span>
+        <select id="setPetEngine" class="set-select" aria-label="发音方式">
+          <option value="system">系统本机语音</option>
+          <option value="sano">本地神经音（浏览器离线合成）</option>
+        </select>
+      </div>
+      <div class="set-row">
         <span class="set-label">音色</span>
         <select id="setVoice" class="set-select" aria-label="音色"></select>
         <button class="btn btn-sm ghost" id="setVoiceTest" type="button">试听</button>
       </div>
-      <span class="set-note">音色来自这台设备的系统语音，列表里女声排前面；想要更多可爱音色，在系统的语音 / 时间和语言设置里加装中文语音包。</span>
+      <span class="set-note">「系统本机语音」音色来自这台设备，女声 / 童音排前面；「本地神经音」在浏览器内离线合成，首次使用会下载约 6MB 中文音色，合成感偏机械。本地神经音不使用下方音色与音调，语速仍生效。想要更多可爱的系统音色：打开 Windows「设置 → 时间和语言 → 语音」，点「添加语音」加装中文自然语音包，装完回到本页刷新即可在音色列表看到。</span>
       <div class="set-row">
         <span class="set-label">语速</span>
         <input id="setRate" type="range" min="0.6" max="1.6" step="0.05" value="1.0" aria-label="语速">
@@ -5927,10 +5934,21 @@ route();
     if (!window.speechSynthesis) return [];
     return speechSynthesis.getVoices().filter(function(v){ return (v.lang || "").toLowerCase().indexOf("zh") === 0; });
   }
+  /* 排序：童音/女声优先，未知其次，男声靠后；同类里童音（瑶/Yaoyao）排最前 */
+  var CHILD_RE = /yaoyao|瑶|童|child/i;
+  function voiceRank(v){
+    var sex = voiceSex(v), n = v.name || "";
+    if (sex === "female") return CHILD_RE.test(n) ? 0 : 1;
+    if (sex === "unknown") return 2;
+    return 3;
+  }
+  function sortedZhVoices(){
+    var vs = zhVoices().slice();
+    vs.sort(function(a, b){ return voiceRank(a) - voiceRank(b); });
+    return vs;
+  }
   function fillVoices(){
-    var vs = zhVoices().slice(), cur = store.get("dafeiyu:voice-name") || "";
-    var sexRank = { female: 0, unknown: 1, male: 2 };
-    vs.sort(function(a, b){ return sexRank[voiceSex(a)] - sexRank[voiceSex(b)]; });
+    var vs = sortedZhVoices(), cur = store.get("dafeiyu:voice-name") || "";
     voiceSel.innerHTML = "";
     if (!vs.length) { voiceSel.innerHTML = '<option value="">本机没有中文语音</option>'; return; }
     vs.forEach(function(v){
@@ -5956,13 +5974,16 @@ route();
   if (pitchEl) pitchEl.addEventListener("input", function(){ store.set("cl_ai_pitch", pitchEl.value); });
   loadVoiceTune();
 
-  /* 给对话回复用的朗读：音色名和桌宠共用一份记忆 */
-  window.__speakText = function(text){
+  /* ---- 发音方式：系统本机语音 / 本地神经音（sanoTTS，浏览器离线合成） ---- */
+  function petEngine(){ return store.get("cl_pet_engine") === "sano" ? "sano" : "system"; }
+
+  /* 本机 speechSynthesis 朗读，音色名与桌宠共用一份记忆；本地神经音失败时也走这里兜底 */
+  function systemSpeak(text){
     if (!window.speechSynthesis || !text) return;
     try {
       speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(String(text).slice(0, 200));
-      var vs = zhVoices(), name = store.get("dafeiyu:voice-name");
+      var vs = sortedZhVoices(), name = store.get("dafeiyu:voice-name");
       var v = vs.find(function(x){ return x.name === name; }) || vs[0];
       if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = "zh-CN"; }
       var r = parseFloat(store.get("cl_ai_rate")); if (isNaN(r)) r = 1.0;
@@ -5970,8 +5991,83 @@ route();
       u.rate = r; u.pitch = p;
       speechSynthesis.speak(u);
     } catch (e) {}
-  };
-  $("setVoiceTest").addEventListener("click", function(){ window.__speakText("你好，这是试听音色。"); });
+  }
+
+  /* ---- 本地神经音：懒加载，只有切到本地引擎才下载；任意环节失败自动回退系统音 ---- */
+  var SANO_PKG = "https://cdn.jsdelivr.net/npm/sanotts-web@0.3.0/dist/index.js";
+  var SANO_ASSET = "https://cdn.jsdelivr.net/npm/sanotts-web@0.3.0/dist/";
+  var SANO_VOICE_BASE = "https://hf-mirror.com/ampixa/sanoTTS/resolve/main/web/";
+  var sanoTts = null, sanoLoading = null, sanoAudioCtx = null, sanoSource = null;
+
+  function ensureSano(){
+    if (sanoTts) return Promise.resolve(sanoTts);
+    if (sanoLoading) return sanoLoading;
+    sanoLoading = import(SANO_PKG)
+      .then(function(mod){ return mod.SanoTTS.load({ assetBase: SANO_ASSET }); })
+      .then(function(tts){ sanoTts = tts; return tts; });
+    /* 失败后清掉缓存，下次调用可重新尝试；否则会一直复用 rejected promise */
+    sanoLoading.catch(function(){ sanoLoading = null; });
+    return sanoLoading;
+  }
+  function sanoAudio(){
+    if (!sanoAudioCtx){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) sanoAudioCtx = new AC();
+    }
+    if (sanoAudioCtx && sanoAudioCtx.state === "suspended") sanoAudioCtx.resume().catch(function(){});
+    return sanoAudioCtx;
+  }
+  function speakLocal(text){
+    ensureSano().then(function(tts){
+      var rate = parseFloat(store.get("cl_ai_rate")); if (isNaN(rate)) rate = 1.0;
+      return tts.synthesize(text, { voice: "chinese", voiceBase: SANO_VOICE_BASE, lengthScale: 1 / rate, maxSeconds: 15 });
+    }).then(function(r){
+      var ctx = sanoAudio();
+      if (!ctx) throw new Error("无 WebAudio 环境");
+      var buf = ctx.createBuffer(1, r.samples.length, r.sampleRate || 22050);
+      buf.getChannelData(0).set(r.samples);
+      if (sanoSource) { try { sanoSource.onended = null; sanoSource.stop(); } catch (e) {} }
+      var src = ctx.createBufferSource();
+      src.buffer = buf; src.connect(ctx.destination);
+      sanoSource = src; src.start();
+    }).catch(function(e){
+      console.warn("本地神经音不可用，回退系统音：", e);
+      systemSpeak(text);
+    });
+  }
+
+  /* 桌宠外部发音钩子：本地引擎接管（内部失败自兜底系统音）；系统引擎返回 false 交回包内语音 */
+  function petSpeechHandler(text){
+    if (petEngine() !== "sano") return false;
+    speakLocal(text);
+    return true;
+  }
+
+  /* 给对话回复用的朗读：默认走系统本机语音 */
+  window.__speakText = systemSpeak;
+
+  var engineSel = $("setPetEngine");
+  function paintEngine(){
+    var sano = petEngine() === "sano";
+    if (engineSel) engineSel.value = sano ? "sano" : "system";
+    if (voiceSel) voiceSel.disabled = sano;
+    if (pitchEl) pitchEl.disabled = sano;
+  }
+  if (engineSel) {
+    engineSel.addEventListener("change", function(){
+      var want = engineSel.value === "sano" ? "sano" : "system";
+      store.set("cl_pet_engine", want);
+      if (want !== "sano" && sanoSource) { try { sanoSource.onended = null; sanoSource.stop(); } catch (e) {} sanoSource = null; }
+      paintEngine();
+      if (want === "sano") toast("本地神经音首次使用会下载约 6MB 中文音色。");
+    });
+  }
+  paintEngine();
+
+  $("setVoiceTest").addEventListener("click", function(){
+    if (petEngine() === "sano") speakLocal("你好呀，这是本地神经音试听。");
+    else systemSpeak("你好，这是试听音色。");
+  });
 
   /* ---- 桌宠语音开关：同一个 localStorage 键，再点原生菜单按钮同步正在跑的实例 ---- */
   function petHosts(){
@@ -6084,7 +6180,8 @@ route();
       /* 语音开关与设置面板共用同一 localStorage 键；挂载时把当前状态显式传进去，
          否则包内默认 voice=false，首次访问（本地未存过键）会被静默成关，气泡照显但不出声 */
       voice: store.get("dafeiyu:voice") !== "0",
-      lines: parsePetLines()
+      lines: parsePetLines(),
+      speechHandler: petSpeechHandler
     };
     if (PET_AI) opt.endpoints = { chat: PET_AI };
     return opt;

@@ -71,7 +71,8 @@ var Dafeiyu = (() => {
     whisperIntervalSec: 120,
     enabledOnMobile: false,
     pageContext: true,
-    voice: true
+    voice: true,
+    speechHandler: null
   };
   var BUILTIN_LINES = [
     "\u5495\u565C\u5495\u565C\uFF5E",
@@ -1094,6 +1095,9 @@ var Dafeiyu = (() => {
     constructor(enabled) {
       var _a, _b;
       this.synth = typeof speechSynthesis !== "undefined" ? speechSynthesis : null;
+      /* 外部发音钩子：注入后 speak() 先交它接管，返回 truthy 即不走本机 speechSynthesis。
+         用于把桌宠台词切到主站加载的本地神经音 TTS；钩子内部失败需自行回退系统音。 */
+      this.external = null;
       let saved = null;
       try {
         const raw = localStorage.getItem(VOICE_KEY);
@@ -1135,7 +1139,17 @@ var Dafeiyu = (() => {
         const hit = list.find((v) => v.name === savedName);
         if (hit) return hit;
       }
-      return list.find((v) => v.lang === "zh-CN") || list[0];
+      /* 未记忆偏好时：童音 / 女声优先，男声靠后，默认别落到偏成熟的机械女声 */
+      const CHILD = /yaoyao|瑶|童|child/i;
+      const MALE = /kangkang|kangjian|yunxi|yunjian|yunyang|yunfeng|yunye|男|male|david|guy/i;
+      const rank = (v) => {
+        const n = v.name || "";
+        if (CHILD.test(n)) return 0;
+        if (MALE.test(n)) return 3;
+        return 1;
+      };
+      const sorted = list.slice().sort((a, b) => rank(a) - rank(b));
+      return sorted.find((v) => v.lang === "zh-CN") || sorted[0];
     }
     /** 切到下一个中文语音并持久化偏好；无语音可切返回 null */
     cycleVoice() {
@@ -1158,9 +1172,15 @@ var Dafeiyu = (() => {
     }
     /** 朗读一段文本；关闭状态/无语音环境/文本为空都静默跳过 */
     speak(text) {
-      if (!this.on || !this.synth) return;
+      if (!this.on) return;
       const clean = text.replace(/\s+/g, " ").trim().slice(0, 200);
       if (!clean) return;
+      /* 外部钩子接管：返回 truthy 即由外部发音（本地神经音），不再走本机 speechSynthesis */
+      if (typeof this.external === "function") {
+        try { if (this.external(clean)) return; } catch {
+        }
+      }
+      if (!this.synth) return;
       try {
         this.synth.cancel();
         const u = new SpeechSynthesisUtterance(clean);
@@ -1171,8 +1191,8 @@ var Dafeiyu = (() => {
         } else {
           u.lang = "zh-CN";
         }
-        u.rate = 1.05;
-        u.pitch = 1.15;
+        u.rate = 1.0;
+        u.pitch = 1.25;
         this.synth.speak(u);
       } catch {
       }
@@ -1270,6 +1290,7 @@ var Dafeiyu = (() => {
       this.player = new Player(this.video, this.opts.assetBase);
       this.bubble = new Bubble(this.shadow);
       this.speech = new Speech(this.opts.voice);
+      if (typeof this.opts.speechHandler === "function") this.speech.external = this.opts.speechHandler;
       this.detachDrag = attachDrag(this.video, {
         onGrab: (px, py) => {
           this.grabOffX = px - this.x;
