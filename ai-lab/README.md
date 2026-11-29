@@ -9,7 +9,7 @@
 | `index.html` | 目录入口：两张站内对话实验卡片、一张本地 TTS 卡片 + 一张 Unkernel 站外演示外链卡 |
 | `cloud-chat.html` | 云端 API 对话：OpenAI 兼容接口，代理 / 直连两种模式可切 |
 | `local-chat.html` | 浏览器本地推理：Transformers.js，WebGPU 优先、WASM 降级 |
-| `tts.html` | 浏览器本地语音合成：Kokoro 开源 ONNX 模型本机推理，系统内置语音兜底 |
+| `tts.html` | 浏览器本地语音合成：Kokoro、Piper-plus 两个开源 ONNX 模型本机推理，系统内置语音兜底 |
 
 ## 从门面助手带问题过来
 
@@ -53,7 +53,7 @@
 
 ## 语音合成（tts.html）
 
-纯静态浏览器内文字转语音，两条引擎可在页内切换，互不预加载：
+纯静态浏览器内文字转语音，两个开源本地模型 + 一个系统兜底，可在页内切换，互不预加载：
 
 - **Kokoro 本地模型（开源）**：运行库 `@uzen/kokoro-js@1.2.4` 未打包 ESM，经页面 importmap 把 `@huggingface/transformers` 指向与本地推理页同一的 `@huggingface/transformers@4.3.1`；`phonemizer`（eSpeak NG WASM）、`pinyin-pro` 走 jsDelivr ESM，`path` / `fs/promises` 用浏览器空桩。接 ONNX 仓库 `onnx-community/Kokoro-82M-v1.1-zh-ONNX`，支持普通话与中英混读。
   - 音色：`zf_` 中文女声、`zm_` 中文男声、`af_/bf_` 英文；页面下拉分组列出代表性音色，语速 0.6–1.6 可调。
@@ -61,11 +61,14 @@
   - 设备：`navigator.gpu` 可用走 WebGPU（量化档 `q4f16`），初始化失败自动退回 WASM（CPU，`fp32`，明显变慢）。
   - 合成结果为 Transformers.js `RawAudio`（PCM，24 kHz），页面内编码成 WAV Blob 回放，可下载 `.wav`。配置存本机 `localStorage`（键 `lab_tts_v1`）。
 - **系统内置语音（兜底）**：走浏览器 `speechSynthesis`，零下载、离线可用；取本机中文音色（女声优先排序、标注男女声），可调语速。音色数量取决于本机语音包。
-- **备选引擎 Piper-plus（未接入）**：MIT 多语 VITS，浏览器 WASM + onnxruntime-web；其无打包器依赖链（`@piper-plus/g2p` 子作用域包）在 jsDelivr 未打通，先在引擎栏留禁用入口位，待可联网环境补齐后再接。
+- **Piper-plus 本地模型（开源 · 并列备选）**：MIT 多语 VITS，ONNX Runtime Web 在浏览器推理。运行库 `piper-plus@0.9.1`、`@piper-plus/g2p@0.5.0`、`onnxruntime-web@1.31.1` 走 jsDelivr ESM；音素化 Rust WASM 胶水与约 60MB 二进制超 jsDelivr 单文件上限，改从 unpkg 兜底拉取；模型 `css10`（CSS10 六语言单说话人，22.05 kHz）经镜像源下载，IndexedDB 缓存。
+  - 日语走原生 OpenJTalk 音素化；中文走字符映射 + 拼音词典，合成感较 Kokoro 更明显，定位并列备选，不单独提供音色 / 语速控件。
+  - 初始化阶段中文拼音词典偶发未装入 WASM（多字词回退零音素、波形偏弱），实例就绪后页面兜底按 WASM 接口重装单字 / 短语两部词典，延迟递增重试 3 次，失败仅告警不阻断主流程。
+  - 合成结果取 PCM 样本，页面内编码成 WAV Blob 回放，可下载 `.wav`。
 
 ### 硬件与体验约束
 
-- Kokoro 模型量化后仍有约 80–320 MB 量级，首开需下载；建议 Chrome / Edge 且有独显或较强核显，Safari / Firefox 多只能走 WASM。
+- Kokoro 模型量化后仍有约 80–320 MB 量级，首开需下载；建议 Chrome / Edge 且有独显或较强核显，Safari / Firefox 多只能走 WASM。Piper-plus 另需首下约 60MB 音素化 WASM 与模型权重，CPU 推理可跑，速度一般。
 - 开源小模型中文合成带有合成感，长尾多音字、数字与日期归一化可能不准；正式播报仍需人工复核。
 - 模型权重不进仓库；清浏览器数据会连同缓存一起删掉，下次需重新下载。
 
@@ -110,12 +113,13 @@
 - 图片附件仅在云端直连模式出现：浏览器实测选图后经 canvas 压成 JPEG dataURL、缩略图预览与移除均正常，切回代理模式附件入口隐藏并清掉待发图；控制台无报错。真实看图效果需所接 VL 模型与允许网页跨域的接口在线上 origin 验证。
 - 本地对话模型的**权重真实下载与出回复**未在本测试环境跑通：该环境到 `hf-mirror.com` / `huggingface.co` 不可达（`Failed to fetch`），jsDelivr CDN 正常；本地流式的真实逐字效果需在能访问模型源的网络下首开验证。换到能访问所选下载源的网络后，首次打开本地页按提示下载即可；浏览器支持 WebGPU 走独显，不支持自动退回 WASM。
 - TTS 页 Kokoro 已在本机浏览器实测跑通出声：镜像源拉取 `model_q4f16.onnx`（约 158 MB）缓存后 WebGPU 初始化成功，中文女声 / 男声各合成一句，编码为 24 kHz WAV 回放（示例句约 8.3 秒、391 KB），控制台无报错；系统内置语音兜底、音色 / 语速 / 下载源切换、引擎档来回切换的状态回显均已验证。过程中修掉两处接线问题：打包内联的旧版 transformers 对该 tokenizer 配置兼容不良（换 4.3.1 未打包 ESM 解决），以及 transformers 自定义请求头触发镜像 CORS 预检（剥头 fetch 解决）。
+- TTS 页 Piper-plus（0.9.1 / css10）已在本机浏览器实测跑通出声：干净实例初始化后中文长句合成 22.05 kHz 单声道 WAV（约 3.4 秒 / 147 KB，音素非零 77 个），短句峰值 0.191、RMS 0.051，信号健康；Kokoro 档来回切换回归正常（214 KB / 4.6 秒），控制台无报错。过程中定位并修掉两处问题：旧版 0.6.0 模型带说话人嵌入条件输入且包内 mask 秩有 bug，升到 0.9.1 由契约层自动补零嵌入解决；中文短语词典初始化偶发未装入 WASM，加页面兜底重装，期间发现兜底取字典时把 `await fetch(url).text()` 链式写在 Promise 上取方法导致静默报错，改为先 `await fetch` 拿到响应再取文本后闭环。
 - 云端页代理模式已在线上 Pages 实测连通：默认班级站云函数代理，测试连接正常返回；直连模式 SSE 逐字效果需自填允许网页跨域的接口与 Key 后在线上 origin 验证；代理模式后端一次性返回，整段出现。
 
 ## 这一版没做的
 
 - 代理模式 SSE 透传：云函数 `/proxy/chat` 仍一次性返回整段，代理线拿不到流式增量；要让代理也逐字，需后端改成流式转发。
 - 代理与本地识图：代理后端只收文本、浏览器端跑不动 VLM，附件入口只在云端直连开放；云端 TTS（调厂商语音接口）、模型权重离线打包进仓库。本机朗读用浏览器自带语音合成，不在此项内。
-- 第二开源 TTS 引擎（Piper-plus）：纯静态 importmap 依赖链未打通，tts.html 仅留禁用入口位；GPT-SoVITS / CosyVoice2 / ChatTTS 等大模型 TTS 体量与后端依赖超出静态站能力，不接入。
+- 第三个开源浏览器 TTS 引擎：GPT-SoVITS / CosyVoice2 / ChatTTS / Qwen3-TTS 等大模型 TTS 体量与后端依赖超出静态站能力，不接入；Piper-plus 当前仅挂 css10 单模型，未做多音色 / 多语言控件，后续有合适轻量模型再并列补充。
 - 对话跨设备同步（按隐私口径，记录只留本机）。
 - Unkernel / Wasm Linux 自托管：目录页仅留官方 demo 外链；本站不内嵌、不部署内核镜像，隔离头托管与代理前置条件凑齐再议。

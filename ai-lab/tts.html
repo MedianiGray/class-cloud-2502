@@ -138,6 +138,9 @@ html[data-theme="dark"] input[type=range]{background:transparent}
     "@huggingface/transformers": "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.1",
     "phonemizer": "https://fastly.jsdelivr.net/npm/phonemizer@1.2.1/dist/phonemizer.js",
     "pinyin-pro": "https://fastly.jsdelivr.net/npm/pinyin-pro@3.29.5/dist/esm/index.mjs",
+    "piper-plus": "https://fastly.jsdelivr.net/npm/piper-plus@0.9.1/src/index.js",
+    "@piper-plus/g2p": "https://fastly.jsdelivr.net/npm/@piper-plus/g2p@0.5.0/src/index.js",
+    "onnxruntime-web": "https://fastly.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.min.mjs",
     "path": "data:text/javascript,export default {};",
     "fs/promises": "data:text/javascript,export default {};"
   }
@@ -162,7 +165,7 @@ html[data-theme="dark"] input[type=range]{background:transparent}
   <div class="seg" id="engineSeg" role="tablist" aria-label="合成引擎">
     <button type="button" data-engine="kokoro" class="on">Kokoro 本地模型<span class="tag">开源 · 下载缓存</span></button>
     <button type="button" data-engine="system">系统内置语音<span class="tag">零下载</span></button>
-    <button type="button" data-engine="piper" disabled title="第二开源引擎备选，待后续接入">Piper 本地模型<span class="tag">备选 · 未接入</span></button>
+    <button type="button" data-engine="piper">Piper 本地模型<span class="tag">开源 · 多语 VITS</span></button>
   </div>
 
   <section class="panel">
@@ -210,6 +213,14 @@ html[data-theme="dark"] input[type=range]{background:transparent}
       </div>
     </div>
 
+    <!-- ===== Piper 本地模型控件 ===== -->
+    <div id="panel-piper" class="hidden">
+      <div class="field">
+        <label>模型：CSS10 六语言（单说话人）</label>
+        <div class="hint">Piper-plus 多语 VITS，日语为原生 OpenJTalk 音素化；中文走字符映射，合成感较 Kokoro 更明显，作为并列备选。模型约 40MB，另需首次下载音素化组件，之后缓存本机。</div>
+      </div>
+    </div>
+
     <div class="actions">
       <button class="btn primary" id="speakBtn" type="button">合成并朗读</button>
       <button class="btn ghost" id="stopBtn" type="button">停止</button>
@@ -226,8 +237,8 @@ html[data-theme="dark"] input[type=range]{background:transparent}
     <div><b>本地模型约束</b>：Kokoro 约 80–320 MB（按量化档），首次加载需下载权重，建议 Chrome / Edge 且有独显或较强核显；浏览器不支持 WebGPU 时自动退回 WASM（CPU），速度明显变慢。模型权重不进仓库，首用从下载源拉取并缓存本机，清浏览器数据会一并删掉。</div>
     <div><b>能力边界</b>：本地模型为开源小模型，中文合成带有合成感，长尾多音字、数字归一化可能不准；正式通知、播报仍以人工复核为准。系统内置语音走浏览器本机语音合成，不经过网络。</div>
     <ul>
-      <li>开源引擎：Kokoro-82M v1.1 中文 ONNX（Apache-2.0），经 Transformers.js 在浏览器推理。</li>
-      <li>备选引擎 Piper-plus（MIT，多语 VITS）依赖链在纯静态页尚未接通，先留入口位，后续在可联网环境补齐。</li>
+      <li>开源引擎一：Kokoro-82M v1.1 中文 ONNX（Apache-2.0），经 Transformers.js 在浏览器推理。</li>
+      <li>开源引擎二：Piper-plus（MIT，多语 VITS），ONNX Runtime Web 在浏览器推理；日语为原生 OpenJTalk 音素化，中文走字符映射、合成感更明显，作为并列备选。</li>
     </ul>
   </div>
 </main>
@@ -278,11 +289,20 @@ var REPO = "onnx-community/Kokoro-82M-v1.1-zh-ONNX";
 var TRANSFORMERS_URL = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.1";
 var KOKORO_CDN = "https://fastly.jsdelivr.net/npm/@uzen/kokoro-js@1.2.4/dist/kokoro.js";
 
+/* Piper-plus：JS 模块走 jsDelivr fastly；约 60MB 音素化 WASM 二进制超 jsDelivr 单文件 50MB
+   上限（403），胶水 JS 与二进制改走 unpkg；中文拼音字典随包内 assets 相对加载。 */
+var PIPER_MODEL = "css10";
+var PIPER_GLUE = "https://unpkg.com/piper-plus@0.9.1/dist/rust-wasm/piper_plus_wasm.js";
+var PIPER_BG = "https://unpkg.com/piper-plus@0.9.1/dist/rust-wasm/piper_plus_wasm_bg.wasm";
+var PIPER_ASSETS = "https://fastly.jsdelivr.net/npm/piper-plus@0.9.1/assets/";
+
 /* 状态 */
 var tts = null;            // KokoroTTS 实例
 var loadingPromise = null;
+var piper = null;          // PiperPlus 实例
+var piperPromise = null;
 var busy = false;
-var currentEngine = cfg.engine === "system" ? "system" : "kokoro";
+var currentEngine = (cfg.engine === "system" || cfg.engine === "piper") ? cfg.engine : "kokoro";
 var lastBlob = null;       // 最近一次合成音频 Blob
 var lastUrl = null;
 
@@ -293,13 +313,23 @@ function setStatus(text, state){
 }
 
 /* ---- 跨域 fetch 包装：剥离非 CORS 安全请求头，避免镜像预检被拒 ----
-   transformers 内部默认带自定义头，跨域请求会触发 OPTIONS 预检；hf-mirror 不回预检，
-   故在此把请求头清成空，GET 直拉为简单请求。原始引用先绑定，避免循环替换。 */
+   transformers / piper-plus 内部默认带自定义头，跨域请求会触发 OPTIONS 预检；
+   hf-mirror 不回预检，故在此把请求头清成空，GET 直拉为简单请求。
+   同时把硬编码的 huggingface.co 地址重写到所选下载源（镜像）。原始引用先绑定，避免循环替换。 */
+function mirrorUrl(url){
+  if (!url || typeof url !== "string") return url;
+  var host = cfg.host || "https://hf-mirror.com";
+  if (/^https?:\/\/huggingface\.co\//i.test(url) && host.indexOf("huggingface.co") < 0){
+    url = url.replace(/^https?:\/\/huggingface\.co\//i, host.replace(/\/$/, "") + "/");
+  }
+  return url;
+}
 var _origFetch = (typeof globalThis.fetch === "function") ? globalThis.fetch.bind(globalThis) : null;
 function safeFetch(input, init){
   init = Object.assign({}, init || {});
   init.headers = {};
   var url = typeof input === "string" ? input : (input && input.url);
+  url = mirrorUrl(url);
   return _origFetch(url, init);
 }
 
@@ -423,6 +453,91 @@ async function synthKokoro(text){
   return rawToBlob(audio);
 }
 
+/* ===================== Piper 引擎 ===================== */
+function onPiperProgress(p){
+  p = p || {};
+  var pr = (typeof p.progress === "number") ? Math.round(p.progress * 100) : 0;
+  $("ovTitle").textContent = p.stage === "phonemizer" ? "加载音素化组件…" : "下载 Piper 模型…";
+  $("ovLine").textContent = p.message || "准备中";
+  $("ovFile").textContent = p.stage || "—";
+  $("barFill").style.width = pr + "%";
+  $("ovPct").textContent = pr + "%";
+}
+
+/* 0.9.1 初始化阶段中文拼音词典偶发未装入 WASM（多字词回退为零音素），
+   实例就绪后按 wasm 接口兜底重装单字 / 短语两部词典；全局 fetch 顺序读取文本、编码为字节、
+   延迟递增重试，失败仅告警，不阻断主流程。 */
+async function reloadZhDict(engine){
+  var comp = engine && engine._phonemizer;
+  var ad = comp && comp._phonemizers && comp._phonemizers.get("zh");
+  var wasm = ad && ad._wasm;
+  if (!wasm || typeof wasm.setChineseDictionary !== "function") return;
+  var enc = new TextEncoder();
+  var delay = function(ms){ return new Promise(function(r){ setTimeout(r, ms); }); };
+  for (var attempt = 1; attempt <= 3; attempt++){
+    try{
+      await delay(300 * attempt);
+      var rs = await fetch(PIPER_ASSETS + "pinyin_single.json");
+      var rp = await fetch(PIPER_ASSETS + "pinyin_phrases.json");
+      var st = await rs.text();
+      var pt = await rp.text();
+      wasm.setChineseDictionary(enc.encode(st), enc.encode(pt));
+      return;
+    }catch(e){ console.warn("[piper] 中文词典兜底第 " + attempt + " 次失败：", e); }
+  }
+}
+
+async function ensurePiper(){
+  if (piper) return piper;
+  if (piperPromise) return piperPromise;
+  fileMap.clear();
+  $("barFill").style.width = "0%"; $("ovPct").textContent = "0%"; $("ovBytes").textContent = "—";
+  setStatus("加载 Piper 模型…", "load"); showOverlay(true);
+
+  piperPromise = (async function(){
+    if (_origFetch){ globalThis.fetch = safeFetch; }
+    var ort = await import("onnxruntime-web");
+    var mod = await import("piper-plus");
+    return await mod.PiperPlus.initialize({
+      model: PIPER_MODEL,
+      ort: ort,
+      onProgress: onPiperProgress,
+      /* 胶水 JS 的 import.meta.url 在动态 import 下相对解析会落到本地源导致 404，
+         故用 wasmLoader 自行加载胶水，并显式传入 wasm 二进制绝对 URL 完成 init。 */
+      wasmLoader: async function(){
+        var glue = await import(PIPER_GLUE);
+        await glue.default({ module_or_path: PIPER_BG });
+        return glue;
+      }
+    });
+  })();
+
+  try {
+    piper = await piperPromise;
+    await reloadZhDict(piper);
+    setStatus("就绪 · Piper", "on");
+    showOverlay(false);
+    return piper;
+  } catch(e){
+    console.error(e);
+    var msg = (e && e.message) || String(e);
+    if (/failed to fetch|networkerror|load failed|failed to load|404|403|wasm/i.test(msg)){
+      msg = "Piper 组件下载失败：检查网络；音素化组件约 60MB（压缩约 20MB），需能访问 unpkg 与所选模型镜像。";
+    }
+    setStatus("Piper 加载失败", "err");
+    showOverlay(false);
+    piperPromise = null;
+    throw new Error(msg);
+  } finally { piperPromise = null; }
+}
+
+async function synthPiper(text){
+  var engine = await ensurePiper();
+  var audio = await engine.synthesize(text, { language: "zh" });
+  var blob = audio.toBlob();
+  return { blob: blob, sampleRate: audio.sampleRate || 22050, length: (audio.samples || []).length };
+}
+
 /* ===================== 系统语音引擎 ===================== */
 var MALE_RE = /男|male|kang|kangkang|yunyun|yun/i;
 var FEMALE_RE = /女|female|huihui|yaoyao|xiaoxiao|xiaoxiao|mei|ting/i;
@@ -495,7 +610,7 @@ async function runSpeak(){
   busy = true; $("speakBtn").disabled = true;
   setStatus("合成中…", "load");
   try {
-    var res = await synthKokoro(text);
+    var res = currentEngine === "piper" ? await synthPiper(text) : await synthKokoro(text);
     playBlob(res.blob);
     var secs = (res.length / res.sampleRate).toFixed(1);
     $("playMeta").textContent = "WAV · " + fmtBytes(res.blob.size) + " · 约 " + secs + " 秒";
@@ -522,7 +637,8 @@ function paintEngine(){
   });
   $("panel-kokoro").classList.toggle("hidden", currentEngine !== "kokoro");
   $("panel-system").classList.toggle("hidden", currentEngine !== "system");
-  $("downloadBtn").classList.toggle("hidden", currentEngine !== "kokoro" || !lastBlob);
+  $("panel-piper").classList.toggle("hidden", currentEngine !== "piper");
+  $("downloadBtn").classList.toggle("hidden", (currentEngine !== "kokoro" && currentEngine !== "piper") || !lastBlob);
   if (currentEngine === "system"){
     var ok = !!window.speechSynthesis;
     setStatus(ok ? "系统语音就绪" : "系统语音不可用", ok ? "on" : "err");
@@ -532,6 +648,8 @@ function paintEngine(){
     } else {
       setStatus("模型未加载", "");
     }
+  } else if (currentEngine === "piper"){
+    if (piper){ setStatus("就绪 · Piper", "on"); } else { setStatus("Piper 模型未加载", ""); }
   }
 }
 
@@ -564,7 +682,9 @@ function bind(){
   $("hostSel").addEventListener("change", function(){
     cfg.host = this.value; saveCfg();
     /* 切换下载源后旧实例失效，下次合成重新加载 */
-    if (tts){ tts = null; setStatus("已切换下载源，下次合成重新加载", ""); }
+    if (tts){ tts = null; }
+    if (piper){ piper = null; }
+    setStatus("已切换下载源，下次合成重新加载", "");
   });
 
   $("sysVoiceSel").addEventListener("change", function(){ cfg.sysVoice = this.value; saveCfg(); });
