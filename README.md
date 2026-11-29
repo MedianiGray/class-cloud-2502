@@ -121,6 +121,13 @@ const MEMBERS = [
 - **改学校入口 / 资源站**：`PORTALS`（办事入口、官网、FTP）与 `RESOURCES`（校内资源目录）两个数组，格式照现有条目。
 - `RESOURCES` 里带 `…` 的系统名，是原页面显示不全的截断，没有补全，不要凭猜改全名。
 - **换 WPS 库**：`SHARED.slug`、`REPOS` 和首页/索引里的硬编码 slug 要一起改，漏一处就会出现「卡片进旧库、索引进新库」。
+- **推送被网络重置时改走 SSH**：本机直连 `github.com:443` 的 HTTPS 上行偶发被 RST（`Empty reply from server` / `Connection was reset` / 连不上 443），只读 `ls-remote` 可能仍通。备用走 SSH 的 443 端口：`~/.ssh/config` 已把 `github.com` 映射到 `ssh.github.com:443`，密钥 `id_ed25519_tikuhub`。临时指定 SSH 地址推送即可，不改 origin：
+
+  ```bash
+  git push git@github.com:MedianiGray/class-cloud-2502.git main
+  ```
+
+  回执出现 `旧sha..新sha  main -> main` 即成功；再 `git ls-remote git@github.com:MedianiGray/class-cloud-2502.git main` 核对远端哈希与本地 `git rev-parse HEAD` 一致。
 
 ## 先说清楚的三件事
 
