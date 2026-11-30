@@ -4756,7 +4756,7 @@ route();
       </div>
       <div class="set-row">
         <span class="set-label">音调（越高越可爱）</span>
-        <input id="setPitch" type="range" min="0.6" max="1.6" step="0.05" value="1.25" aria-label="音调">
+        <input id="setPitch" type="range" min="0.6" max="1.6" step="0.05" value="1.0" aria-label="音调">
       </div>
       <div class="set-row">
         <span class="set-label">桌宠语音</span>
@@ -5930,6 +5930,9 @@ route();
     if (FEMALE_RE.test(n)) return "female";
     return "unknown";
   }
+  /* 未手动调过音调时的默认值：女声/童音保留偏高可爱，男声/未知声回自然基线，避免男声被拔高发尖 */
+  function pitchDefaultFor(v){ return v && voiceSex(v) === "female" ? 1.25 : 1.0; }
+  function currentVoice(){ var name = voiceSel.value; return sortedZhVoices().find(function(x){ return x.name === name; }) || null; }
   function zhVoices(){
     if (!window.speechSynthesis) return [];
     return speechSynthesis.getVoices().filter(function(v){ return (v.lang || "").toLowerCase().indexOf("zh") === 0; });
@@ -5962,12 +5965,17 @@ route();
   }
   fillVoices();
   if (window.speechSynthesis) speechSynthesis.onvoiceschanged = fillVoices;
-  voiceSel.addEventListener("change", function(){ if (voiceSel.value) store.set("dafeiyu:voice-name", voiceSel.value); });
+  voiceSel.addEventListener("change", function(){
+    if (voiceSel.value) store.set("dafeiyu:voice-name", voiceSel.value);
+    /* 未手动调过音调时，随音色性别回填默认音调，避免滑杆与实际朗读不一致 */
+    if (isNaN(parseFloat(store.get("cl_ai_pitch"))) && pitchEl) pitchEl.value = pitchDefaultFor(currentVoice());
+  });
 
   var rateEl = $("setRate"), pitchEl = $("setPitch");
   function loadVoiceTune(){
     var r = parseFloat(store.get("cl_ai_rate")); if (isNaN(r)) r = 1.0;
-    var p = parseFloat(store.get("cl_ai_pitch")); if (isNaN(p)) p = 1.25;
+    var pMem = parseFloat(store.get("cl_ai_pitch"));
+    var p = isNaN(pMem) ? pitchDefaultFor(currentVoice()) : pMem;
     if (rateEl) rateEl.value = r; if (pitchEl) pitchEl.value = p;
   }
   if (rateEl) rateEl.addEventListener("input", function(){ store.set("cl_ai_rate", rateEl.value); });
@@ -5989,7 +5997,8 @@ route();
       var v = vs.find(function(x){ return x.name === name; }) || vs[0];
       if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = "zh-CN"; }
       var r = parseFloat(store.get("cl_ai_rate")); if (isNaN(r)) r = 1.0;
-      var p = parseFloat(store.get("cl_ai_pitch")); if (isNaN(p)) p = 1.25;
+      var pMem = parseFloat(store.get("cl_ai_pitch"));
+      var p = isNaN(pMem) ? pitchDefaultFor(v) : pMem;
       u.rate = r; u.pitch = p;
       /* 主动打断（cancel/interrupted）不打扰；其余失败把原因透出，避免无声又无反馈 */
       u.onerror = function(ev){
