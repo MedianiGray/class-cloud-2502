@@ -32,9 +32,11 @@ self.addEventListener("fetch", function (e) {
   try { url = new URL(req.url); } catch (err) { return; }
   if (url.origin !== location.origin) return;
 
-  /* 宠物素材（pet/ 下近 9 MB 的视频）不进离线缓存：
-     浏览器 HTTP 缓存会照常处理，交给 Cache API 反而让首次访问多写一遍盘 */
+  /* 大体积素材不进离线缓存：浏览器 HTTP 缓存会照常处理，交给 Cache API 反而让首次访问多写一遍盘。
+     pet/ 下近 9 MB 桌宠视频；ai-lab/tts-assets/ 下本地神经音 WASM 运行时与音色（约 8.7 MB）。
+     这些资源断网时本就难以完整离线，回退到系统音/在线加载即可，不必在 Cache API 再落一份 */
   if (url.pathname.indexOf("/pet/") !== -1) return;
+  if (url.pathname.indexOf("/ai-lab/tts-assets/") !== -1) return;
 
   e.respondWith(
     fetch(req).then(function (res) {
