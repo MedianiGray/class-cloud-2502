@@ -5979,9 +5979,11 @@ route();
 
   /* 本机 speechSynthesis 朗读，音色名与桌宠共用一份记忆；本地神经音失败时也走这里兜底 */
   function systemSpeak(text){
-    if (!window.speechSynthesis || !text) return;
+    if (!window.speechSynthesis) { if (window.toast) toast("当前浏览器不支持本机语音，可切换「本地神经音」"); return; }
+    if (!text) return;
     try {
       speechSynthesis.cancel();
+      if (typeof speechSynthesis.resume === "function") speechSynthesis.resume();
       var u = new SpeechSynthesisUtterance(String(text).slice(0, 200));
       var vs = sortedZhVoices(), name = store.get("dafeiyu:voice-name");
       var v = vs.find(function(x){ return x.name === name; }) || vs[0];
@@ -5989,8 +5991,18 @@ route();
       var r = parseFloat(store.get("cl_ai_rate")); if (isNaN(r)) r = 1.0;
       var p = parseFloat(store.get("cl_ai_pitch")); if (isNaN(p)) p = 1.25;
       u.rate = r; u.pitch = p;
+      /* 主动打断（cancel/interrupted）不打扰；其余失败把原因透出，避免无声又无反馈 */
+      u.onerror = function(ev){
+        var reason = ev && ev.error;
+        if (reason === "canceled" || reason === "interrupted") return;
+        console.warn("系统语音朗读失败：", reason, ev);
+        if (window.toast) toast("本机语音未出声（" + (reason || "浏览器/语音引擎受限") + "），可切换本地神经音试试");
+      };
       speechSynthesis.speak(u);
-    } catch (e) {}
+    } catch (e) {
+      console.warn("系统语音异常：", e);
+      if (window.toast) toast("本机语音不可用，可切换本地神经音");
+    }
   }
 
   /* ---- 本地神经音：懒加载，只有切到本地引擎才加载；任意环节失败自动回退系统音 ---- */
@@ -6030,7 +6042,10 @@ route();
       if (sanoSource) { try { sanoSource.onended = null; sanoSource.stop(); } catch (e) {} }
       var src = ctx.createBufferSource();
       src.buffer = buf; src.connect(ctx.destination);
-      sanoSource = src; src.start();
+      sanoSource = src;
+      /* 移动端 AudioContext 常处于 suspended，需等解锁完成再 start，否则合成出的声音被挂起不播放 */
+      var play = function(){ try { src.start(); } catch (e) {} };
+      if (ctx.state === "suspended") { ctx.resume().then(play).catch(play); } else { play(); }
     }).catch(function(e){
       console.warn("本地神经音不可用，回退系统音：", e);
       systemSpeak(text);
@@ -6046,6 +6061,8 @@ route();
 
   /* 给对话回复用的朗读：默认走系统本机语音 */
   window.__speakText = systemSpeak;
+  /* 桌宠发音钩子：桌宠脚本在另一个 IIFE 块，拿不到本块局部函数，挂全局供其接线 */
+  window.__PET_SPEECH = petSpeechHandler;
 
   var engineSel = $("setPetEngine");
   function paintEngine(){
@@ -6182,7 +6199,7 @@ route();
          否则包内默认 voice=false，首次访问（本地未存过键）会被静默成关，气泡照显但不出声 */
       voice: store.get("dafeiyu:voice") !== "0",
       lines: parsePetLines(),
-      speechHandler: petSpeechHandler
+      speechHandler: typeof window.__PET_SPEECH === "function" ? window.__PET_SPEECH : null
     };
     if (PET_AI) opt.endpoints = { chat: PET_AI };
     return opt;
@@ -6190,7 +6207,7 @@ route();
 
   function mountDafeiyu(){
     if (!window.Dafeiyu || typeof window.Dafeiyu.mount !== "function") return null;
-    try { return window.Dafeiyu.mount(dafeiyuOpts()); } catch (e) { return null; }
+    try { return window.Dafeiyu.mount(dafeiyuOpts()); } catch (e) { console.warn("桌宠挂载失败：", e); return null; }
   }
 
   function mountImage(id){
