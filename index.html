@@ -5367,6 +5367,8 @@ route();
      页面源码和公开仓库里都没有它，谁也不能拿去烧额度。
      后端没通时静默退回离线规则，不弹窗、不问 key。 */
   var AI_BACKEND = "https://class-cloud-d0gpmd6vg58eab7aa-1533844902.ap-shanghai.app.tcloudbase.com/proxy/chat";
+  /* 新 HTTP（Web）函数的 SSE 流式地址；函数部署并挂好路径后填这里。留空则沿用旧事件函数整段返回，行为不变 */
+  var AI_BACKEND_STREAM = "";
   var aiOn = false;
   try { aiOn = localStorage.getItem("cl_ai_on") === "1"; } catch (e) {}
   function saveOn(v){ try { localStorage.setItem("cl_ai_on", v ? "1" : "0"); } catch (e) {} }
@@ -5451,6 +5453,7 @@ route();
       effort: effort
     };
     if (pref) payload.prefer = pref;
+    if (AI_BACKEND_STREAM) { askCloudStream(q, wait, payload); return; }
     fetch(AI_BACKEND, {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -5458,24 +5461,69 @@ route();
     }).then(function(r){
       return r.json().catch(function(){ return {}; });
     }).then(function(d){
-      if (d && d.d) {
-        var parsed = parseAction(String(d.d).trim().slice(0, 220));
-        setMsg(wait, parsed.text);
-        /* 服务器会回 p=这次是哪家免费额度答的；轮换切换后这里跟着变 */
-        if (d.p && botSub) botSub.textContent = " · 已接班级服务器（" + d.p + "）";
-        speakReply(parsed.text);
-        if (parsed.keys.length) fireActions(parsed.keys); else attachActions(parsed.text);
-        regenBtn(q);
-      }
+      if (d && d.d) { finishCloud(q, wait, d.d, d.p); }
       else { throw new Error((d && d.e) || "服务器没回答"); }
-      setBusy(false);
-      body.scrollTop = body.scrollHeight;
-    }).catch(function(err){
-      var msg = "联网没接上（" + (err.message || "网络") + "）。先按原来的答：" + NONE;
-      wait.textContent = msg; wait.dataset.text = msg;
-      retryBtn(q); setBusy(false);
-      body.scrollTop = body.scrollHeight;
-    });
+    }).catch(function(err){ cloudFail(q, wait, err); });
+  }
+
+  /* 整段回复收尾：整段链路与流式链路共用；剥动作标记、刷新气泡、补动作钮、朗读、再来一条 */
+  function finishCloud(q, wait, rawText, p){
+    var parsed = parseAction(String(rawText || "").trim().slice(0, 220));
+    setMsg(wait, parsed.text);
+    /* 服务器会回 p=这次是哪家免费额度答的；轮换切换后这里跟着变 */
+    if (p && botSub) botSub.textContent = " · 已接班级服务器（" + p + "）";
+    speakReply(parsed.text);
+    if (parsed.keys.length) fireActions(parsed.keys); else attachActions(parsed.text);
+    regenBtn(q);
+    setBusy(false);
+    body.scrollTop = body.scrollHeight;
+  }
+  function cloudFail(q, wait, err){
+    var msg = "联网没接上（" + (err.message || "网络") + "）。先按原来的答：" + NONE;
+    wait.textContent = msg; wait.dataset.text = msg;
+    retryBtn(q); setBusy(false);
+    body.scrollTop = body.scrollHeight;
+  }
+  /* 新 HTTP 函数 SSE 流式：data: {p|t|e|done} 帧，增量拼到气泡，收尾走 finishCloud。
+     地址未配（AI_BACKEND_STREAM 为空）时不进入此函数，旧事件函数整段链路兜底不变 */
+  function askCloudStream(q, wait, payload){
+    var settled = false, full = "", p = "";
+    function finish(){
+      if (settled) return; settled = true;
+      if (!full.trim()) { cloudFail(q, wait, new Error("服务器没回答")); return; }
+      finishCloud(q, wait, full, p);
+    }
+    fetch(AI_BACKEND_STREAM, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function(r){
+      if (!r.ok) {
+        return r.json().catch(function(){ return {}; }).then(function(d){ throw new Error((d && d.e) || ("服务器返回 " + r.status)); });
+      }
+      if (!r.body || !r.body.getReader) throw new Error("当前浏览器不支持流式读取");
+      var reader = r.body.getReader(), decoder = new TextDecoder(), buf = "";
+      function pump(){
+        return reader.read().then(function(chunk){
+          if (chunk.done) { finish(); return; }
+          buf += decoder.decode(chunk.value, { stream: true });
+          var lines = buf.split("\n"); buf = lines.pop();
+          for (var i = 0; i < lines.length; i++){
+            var line = lines[i].trim();
+            if (!line || line.indexOf("data:") !== 0) continue;
+            var data = line.slice(5).trim();
+            if (!data || data === "[DONE]") continue;
+            var j; try { j = JSON.parse(data); } catch (e) { continue; }
+            if (j.p) p = j.p;
+            else if (j.t) { full += j.t; setMsg(wait, full); }
+            else if (j.e) throw new Error(j.e);
+            else if (j.done) { finish(); return; }
+          }
+          return pump();
+        });
+      }
+      return pump();
+    }).catch(function(err){ cloudFail(q, wait, err); });
   }
   function askCustom(q, wait){
     var c = customCfg();
