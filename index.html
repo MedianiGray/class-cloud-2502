@@ -5827,6 +5827,10 @@ route();
       prefBox.appendChild(b);
     });
     paintPref();
+    var quotaBox = $("setQuotaBox");
+    if (quotaBox && d && typeof d.today === "number") {
+      quotaBox.textContent = "今日已用 " + d.today + "/" + (d.limit || 40) + " 次；厂商可用 / 冷却状态见上方圆点。";
+    }
   }).catch(function(){ prefBox.innerHTML = '<span class="set-note">云端状态没查到，不影响离线规则。</span>'; });
 
   /* ---- 云端：回答强度 ---- */

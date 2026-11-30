@@ -18,7 +18,7 @@
 
 ### `GET /pool`（JSON，非流式）
 
-返回 `{ "pool": [ { name, model, hasKey, usable, cooledUntil, why, fails }, … ] }`，不暴露 key；与旧事件函数 `/proxy/pool` 同口径。
+返回 `{ "pool": [ { name, model, hasKey, usable, cooledUntil, why, fails }, … ], "today": 今日本来源已用次数, "limit": 每日限额 }`，不暴露 key；池状态口径与旧事件函数 `/proxy/pool` 一致，`today/limit` 为本函数新增的本地计数（非服务商账单余额）。
 
 ### `POST /chat`（SSE）
 

@@ -352,7 +352,7 @@ const server = require("node:http").createServer(async function (req, res) {
 
   try {
     if (path.indexOf("/pool") >= 0 && (req.method || "GET").toUpperCase() === "GET") {
-      return sendJson(res, 200, { pool: poolStatus() }, cors);
+      return sendJson(res, 200, { pool: poolStatus(), today: hits.get(todayKey(origin)) || 0, limit: DAILY_LIMIT }, cors);
     }
     if (path.indexOf("/chat") >= 0) {
       return await handleChatStream(req, res, origin, cors);
