@@ -290,7 +290,7 @@ async function handleChatStream(req, res, origin, cors) {
           buf = buf.slice(nl + 1);
           if (!line || line.indexOf("data:") !== 0) continue;
           const payload = line.slice(5).trim();
-          if (payload === "[DONE]") { ended = true; return; }
+          if (payload === "[DONE]") { return; }
           let json;
           try { json = JSON.parse(payload); } catch (e) { continue; }
           const delta = extractDelta(json);
@@ -310,7 +310,6 @@ async function handleChatStream(req, res, origin, cors) {
       }
     }
 
-    let ended = false;
     try {
       await pump();
     } catch (e) {
