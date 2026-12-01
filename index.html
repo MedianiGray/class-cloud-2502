@@ -2860,6 +2860,12 @@ setTimeout(scanNotices, 2500);
 setInterval(scanNotices, 5 * 60 * 1000);
 
 /* ==================== 收集台账（模板骨架 + 本机最小台账） ==================== */
+/* 统一 HTML 转义：用户输入拼进 innerHTML 前先过一遍，防存储型注入；连引号一起转，覆盖属性场景 */
+function escHtml(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
+  });
+}
 const LEDGER_KEY = "cl_ledger_v1";
 const LEDGER_TPLS = [
   { id:"roster", title:"名单收集表", use:"统计人数、分组与必要联系方式；姓名只在线下表单填",
@@ -2928,14 +2934,14 @@ function renderLedger(){
   arr.sort(function(a,b){ return (rank[a.status] || 0) - (rank[b.status] || 0); });
   host.innerHTML = arr.map(function(it){
     const st = LEDGER_STATE[it.status] || "待办";
-    const meta = '<span><b>尾号</b>' + (it.no || "未填") + '</span>' +
-      '<span><b>记录于</b>' + (it.at || "—") + '</span>';
+    const meta = '<span><b>尾号</b>' + escHtml(it.no || "未填") + '</span>' +
+      '<span><b>记录于</b>' + escHtml(it.at || "—") + '</span>';
     return '<div class="ledger-card' + (it.status === "done" ? " done" : "") + '">' +
       '<div class="ledger-top">' +
         '<div class="ledger-main">' +
-          '<div class="ledger-title">' + it.item + '</div>' +
+          '<div class="ledger-title">' + escHtml(it.item) + '</div>' +
           '<div class="ledger-meta">' + meta + '</div>' +
-          (it.note ? '<div class="ledger-meta"><span><b>备注</b>' + it.note + '</span></div>' : "") +
+          (it.note ? '<div class="ledger-meta"><span><b>备注</b>' + escHtml(it.note) + '</span></div>' : "") +
         '</div>' +
         '<span class="n-state ' + it.status + '">' + st + '</span>' +
       '</div>' +
