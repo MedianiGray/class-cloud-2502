@@ -13,6 +13,10 @@
       "installDependency": false,
       "public": true,
       "gatewayPath": "/proxy2",
+      "envVariables": {
+        "LEDGER_STORAGE": "tcb",
+        "TCB_ENV_ID": "class-cloud-d0gpmd6vg58eab7aa"
+      },
       "ignore": ["*.md", "deploy.zip"]
     }
   ]
