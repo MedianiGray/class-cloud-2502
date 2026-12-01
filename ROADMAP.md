@@ -117,24 +117,24 @@
 **线 3 · 开数据库集合（#189，在线收集 / 共享台账 / 云端归档）——✅ 2026-12-01 已落地，下列为当时规划口径留档**
 
 - 入口：云开发控制台 → 文档型数据库 → 集合管理 → 新建集合。
-- 建议集合名：`ledger`（台账条目）、`archive`（归档交接）；字段沿用本机台账结构：`id / no(尾号) / item / note / status / at`，归档另存目录与清单条目。
+- 建议集合名：`ledger`（台账条目）、`handover`（归档勾选，单文档 `{id:"singleton", map:{}}`）；台账字段沿用本机台账结构：`id / no(尾号) / item / note / status / at`。
 - 权限：前端不直连数据库，统一经云函数读写；集合基础权限选「所有用户不可读写」，读写由函数端鉴权后操作；不把数据库 SDK 与连接串下发到浏览器。
 - 回填：环境 ID 与集合名作为函数环境变量或函数内常量；前端只调代理路由，不出现数据库连接串。
 - 边界（已落地）：读写收口在四个函数——台账 `ledgerItems` / `saveLedger`、归档 `handoverDoneMap` / `saveHandover`，现改为内存缓存 + 本地兜底，其上叠加异步云端拉取与写回；`store` 薄封装继续作本机兜底。多人在线汇总的并发与冲突合并仍排后续。
 
-**云端接口契约草案（待函数可部署后实现；路径挂在新 HTTP 函数内，平台剥掉 `/proxy2` 前缀；字段对齐前端现状）**
+**云端接口契约（已落地实测口径；路径挂在新 HTTP 函数内，平台剥掉 `/proxy2` 前缀；字段对齐前端现状）**
 
 台账集合 `ledger`，条目 `{ id, no, item, note, status, at }`，`status ∈ todo / doing / done`：
 
-- `GET /ledger` → `{ items: [...] }`
-- `POST /ledger` body `{ no, item, note }` → 服务端生成 `id / at`、`status` 默认 `todo`，回 `{ item }`
-- `POST /ledger/:id/status` body `{ status }` → 回 `{ item }`
+- `GET /ledger` → `{ ok: true, ledger: [...] }`
+- `POST /ledger` body `{ no, item, note, status }` → 服务端生成 `id / at`、`status` 默认 `todo`，回 `{ ok: true, entry: {...} }`
+- `POST /ledger/:id/status` body `{ status }` → 回 `{ ok: true, entry: { status } }`
 - `DELETE /ledger/:id` → `{ ok: true }`
 
-归档集合 `archive`，勾选态 `{ id: bool }`：
+归档集合 `handover`，单文档勾选态 `{ id: "singleton", map: { id: true } }`：
 
-- `GET /handover` → `{ map: { ... } }`
-- `POST /handover` body `{ id, done }` → 回 `{ map }`
+- `GET /handover` → `{ ok: true, handover: { ... } }`
+- `POST /handover` body `{ map: { ... } }` → 整体替换，回 `{ ok: true, handover: { ... } }`
 
 前端替换映射：`ledgerItems()` → `GET /ledger`；`saveLedger(arr)` → 按增/改/删落到对应 `POST/DELETE`；`handoverDoneMap()` → `GET /handover`；`saveHandover(map)` → `POST /handover`。渲染与事件层不改。
 
@@ -403,6 +403,7 @@
 - **云开发登录态排查（⚠️ 2026-12-01，需重新身份授权）**：CLI 命令挂起/报未登录，根因排查——凭证实际在 XDG 路径 `~/.config/.cloudbase/auth.json`（CLI 用 `xdg-basedir` 定位，非 `~/.cloudbase`，已补符号链接）；其中临时密钥已过期，refreshToken 时间戳虽到 12-31，但手动向 `iaas.cloud.tencent.com/tcb_refresh` 复现（带当前 MAC 的 md5 指纹）服务端回 `AUTH_FAIL 无效的身份凭证`，即该 refreshToken 已被服务端拒绝（设备指纹绑定/会话吊销），不重新身份授权无法恢复。重新登录属身份动作，需本人：`tcb login`（默认 device 设备码，本人在浏览器点同意）或 `tcb login --apiKeyId/--apiKey`（永久密钥）。
 - **#189 台账/归档上云前后端已上线（✅ 2026-12-01）**：后端 `proxy/tcb-http/ledger.js` 三层分离——① 存储适配：`MemStore`（内存零依赖，默认/本地）与 `TcbStore`（动态 require `@cloudbase/node-sdk` 4.x，函数内管理端访问、浏览器不下发 SDK）；② 业务层：字段清洗（no 只留数字、item/note 截断、status 三态枚举、非法回落）、服务端生成 id 且同毫秒冲突自增、空事项 400、归档 map 过滤 false；③ HTTP 层：GET/POST `/ledger`、POST `/ledger/:id/status`、DELETE `/ledger/:id`、GET/POST `/handover`，写入口走 `LEDGER_TOKEN`（未配令牌默认只读、写入 403）。实测落地要点：TcbStore 惰性 `db.createCollection` 自动建 `ledger`/`handover` 两集合（函数角色有权限，无需控制台手建）；服务端 Query 链式删除方法是 `remove()` 非 `delete()`；归档单文档用「先 remove 后 add」整体替换（update 对嵌套对象是合并语义，不清空子键）；SDK 返回字段核对一致（get.data / update.updated / delete.deleted / add.id）。CORS 补放行 `x-ledger-token` 头与 `DELETE` 方法。线上真实集合全链路复验通过：拉取、新增、状态轮转、删除、归档存/清空、无令牌与错令牌 403，/pool 五家 Key 未丢。
 - **#189 前端适配（✅ 2026-12-01）**：台账/归档改双层缓存——内存缓存供同步读取（事件与渲染层不改），localStorage 兜底离线；启动后异步 `cloudLedgerPull` / `cloudHandoverPull` 拉云端覆盖缓存并重渲染，失败保留本地。写路径先落本地即时刷新，再异步推云端：新增 POST 成功后用服务端条目（含服务端 id）回填占位条目；状态轮转 POST `/status`；删除 DELETE；清空逐条删；归档勾选整体 POST `/handover`。写令牌从本机 localStorage `cl_ledger_token` 读，留空则纯本地、不发写请求；设置面板新增「台账与归档云端」令牌密码框（只存本机，不进页面源码）。`fmtAt` 兼容本机旧日期串与云端毫秒时间戳两种记录时间，渲染统一成日期。测试：业务单测 7 组 + HTTP 测试 11 项；无头 chromium 加载无 JS 报错，令牌框/台账/归档节点就位。
+- **#189 令牌框可见性修复（✅ 2026-12-01，提交 e2900e0）**：令牌密码框外层原套 `.set-api`（默认 `display:none`，仅对话模型「自定义」档才由 JS 加 `on` 展开），而令牌小节没有任何开关把它展开，导致设置里该框一直藏死、本人找不到入口。改为常驻 `.set-api on`，复用既有 `set-api` 纵向间距样式；线上复核框可见、可填。
 - **#189 遗留**：浏览器真机目视验收（台账多端看到云端内容、设置里填令牌后写回、厂商状态）尚未做；写回鉴权目前是单一 `LEDGER_TOKEN`，门户无登录体系，多人协作放行方式（只读/口令/Origin 校验）上线前再定。
 
 ### 明确不进站点（边界外）
