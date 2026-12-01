@@ -395,6 +395,7 @@
 - **外链活性探活（2026-12-01，隔离环境批量 curl）**：90 条去重外链中 71 条直连 200；2 条 401 / 5 条 403 为 API base 无 Key 鉴权或控制台反爬 / 登录墙，站点存活；2 条 404（`api.siliconflow.cn/v1`、`openrouter.ai/api/v1`）是 API 根路径无对应路由，属正常。另有 8 条在本环境 DNS 解析不到（`aistudio.google.com`、`generativelanguage.googleapis.com`、`api.openai.com`、`cline.bot`、`fish.audio`、`lmarena.ai`、`perchance.org`、`outlook.live.com`），curl 回 503/417 系本机网络拦截页而非站点死链；本环境判定不了这 8 条死活，不据此删链接，留到可访问对应网络的环境再核。其中 `api.openai.com` 仅作设置框 placeholder 示例、`outlook.live.com` 为邮件跳转入口，非 AI 工具导航卡。
 - 云端推送通知、Serverless 函数扩展、Headless 前后端分离：随阶段二云端协同一起评估。
 - **历史提交残留的旧模型 Key（待本人处置，安全债）**：早期提交 `a03e3d2` 曾把 `proxy/tcb/config.json`（含硅基流动 `SF_KEY` 明文）提交进公开仓库，后在 `8bb638e` 移出跟踪并加入 `.gitignore`，当前工作树该文件不进 git；但旧提交对象仍留在公开历史里，clone 后可从历史取出那串 Key。处置两步：① ~~优先到硅基流动后台核对线上云函数当前环境变量是否仍是该串，若是则删除旧 Key、生成新 Key 并回填函数环境变量；旧 Key 作废后，历史里残留的串即失效（这一步是根本，清历史替代不了轮换）~~（✅ 2026-11-29 已完成，旧 Key 已删、新 Key 已回填并探活通过）。② （可选，轮换后再做）用 `git filter-repo` / BFG 从全部历史抹除 `proxy/tcb/config.json` 路径并强推；单人仓库可做，但会改写全部 commit 哈希，且已被 clone / 外部缓存的副本清不掉，排在轮换之后、非必须。新 Key 一律只配云函数环境变量，不写进任何仓库文件。
+- **用户输入渲染转义（存储型注入收口，✅ 2026-12-01）**：全量核查用户输入渲染点后发现台账 `renderLedger` 把事项 `item`、备注 `note` 未转义直接拼进 `innerHTML`，可注入脚本；已新增统一 `escHtml`（转义 `& < > " '`，与问问 `renderMsg` 转义表一致），台账 item/note/no/at 渲染前转义。其余入口核查安全：聊天室与桌宠库走 `textContent`、意见箱走 `mailto`（`encodeURIComponent`）、全局搜索与归档渲染的是静态常量、问问消息本就先转义再处理链接。台账上云多人共享前该注入点已先收口。
 
 ### 明确不进站点（边界外）
 - 远程控制 / 群控 / 屏幕墙 / 手机模拟键鼠摇杆等桌面增效软件：排在网页闭环之后，当前不做、不加入口、不安装；主站「远程协助」只保留做法指引文档，不接入真实远控；宣传参数（0ms 延迟、500 帧率）不写进页面。
