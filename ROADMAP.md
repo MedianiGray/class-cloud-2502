@@ -122,6 +122,24 @@
 - 回填：环境 ID 与集合名作为函数环境变量或函数内常量；前端只调代理路由，不出现数据库连接串。
 - 边界：多人在线汇总、写回、归档的后端接口与存储适配器，等集合开好、函数可重新部署后再写；本机台账与导出 JSON 已就位，读写收口在四个函数——台账 `ledgerItems` / `saveLedger`、归档 `handoverDoneMap` / `saveHandover`，未来上云只把这四个换成调云端代理接口，渲染与事件层不动；`store` 薄封装继续作本机兜底。
 
+**云端接口契约草案（待函数可部署后实现；路径挂在新 HTTP 函数内，平台剥掉 `/proxy2` 前缀；字段对齐前端现状）**
+
+台账集合 `ledger`，条目 `{ id, no, item, note, status, at }`，`status ∈ todo / doing / done`：
+
+- `GET /ledger` → `{ items: [...] }`
+- `POST /ledger` body `{ no, item, note }` → 服务端生成 `id / at`、`status` 默认 `todo`，回 `{ item }`
+- `POST /ledger/:id/status` body `{ status }` → 回 `{ item }`
+- `DELETE /ledger/:id` → `{ ok: true }`
+
+归档集合 `archive`，勾选态 `{ id: bool }`：
+
+- `GET /handover` → `{ map: { ... } }`
+- `POST /handover` body `{ id, done }` → 回 `{ map }`
+
+前端替换映射：`ledgerItems()` → `GET /ledger`；`saveLedger(arr)` → 按增/改/删落到对应 `POST/DELETE`；`handoverDoneMap()` → `GET /handover`；`saveHandover(map)` → `POST /handover`。渲染与事件层不改。
+
+> 访问控制边界：当前门户无登录体系，写接口的放行方式（只读、写后人工审核、或简单口令）待上线前定；集合权限仍选「所有用户不可读写」，一切读写由函数端操作，不向浏览器下发数据库 SDK / 连接串。
+
 **批次 D · 远期（同样拆本机前置与外部阻塞）**
 
 | 项 | 本机前置 | 外部阻塞 / 边界 |
