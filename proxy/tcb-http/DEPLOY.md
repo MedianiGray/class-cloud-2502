@@ -91,6 +91,10 @@ tcb fn deploy classCloudHttp --httpFn --path /proxy2 --force --yes -e class-clou
 
 > `--httpFn` 显式声明 HTTP 函数（不带则默认建成事件函数、无法走 HTTP 地址，且类型创建后不可互转）；`--path /proxy2` 自动收敛网关路由；`--force --yes` 覆盖同名函数并跳过交互确认。
 >
+> **2026-12-01 CLI 实测已部署**：函数 `classCloudHttp`，网关 `/proxy2`，根地址 `https://class-cloud-d0gpmd6vg58eab7aa.service.tcloudbase.com/proxy2`；`/pool` 五家 usable、`/chat` SSE 分块 + `done:true`、本站 Origin 200、非本站 403、OPTIONS 204 均通过。
+>
+> **环境变量下发注意（CLI 3.9.5）**：`tcb config update fn <名>` 会弹交互选 Override / Merge（非 TTY 下 `echo ""` 回车取默认 Override）。五家纯 Key（SF/BL/QF/MS/AI）可正常下发；`AI_POOL` 的值是 JSON 数组字符串，会被 CLI 二次解析成数组对象，后端报 `Environment.Variables.*.Value ... should be string`。本次因此**不下发 `AI_POOL`**，函数走代码内置默认池（`index.js` 58–62 行，与旧池五家 base/model 等价）；后续若要在 CLI 侧覆盖池定义，需另找字符串透传方式或回控制台手工配。
+>
 > CLI 3.9.5 配置口径（已对照官方 schema 与本机 CLI 源码核实）：`type / gatewayPath / public / installDependency / memorySize / timeout / runtime / dir` 字段均合法；`timeout / memorySize` 无命令行 flag，只取 `cloudbaserc.json`；`runtime` 仅首次部署生效；配置文件缺 `envVariables` 字段时，部署后须回控制台核对六组 Key 未被清空（见第 8 节）。
 
 5. 部署完成拿到根地址（同第 5 步，`/proxy2`）；环境变量仍按第 4 步在控制台配六组 Key。

@@ -5381,7 +5381,7 @@ route();
      后端没通时静默退回离线规则，不弹窗、不问 key。 */
   var AI_BACKEND = "https://class-cloud-d0gpmd6vg58eab7aa-1533844902.ap-shanghai.app.tcloudbase.com/proxy/chat";
   /* 新 HTTP（Web）函数的 SSE 流式地址；函数部署并挂好路径后填这里。留空则沿用旧事件函数整段返回，行为不变 */
-  var AI_BACKEND_STREAM = "";
+  var AI_BACKEND_STREAM = "https://class-cloud-d0gpmd6vg58eab7aa.service.tcloudbase.com/proxy2/chat";
   var aiOn = false;
   try { aiOn = localStorage.getItem("cl_ai_on") === "1"; } catch (e) {}
   function saveOn(v){ try { localStorage.setItem("cl_ai_on", v ? "1" : "0"); } catch (e) {} }
@@ -5606,7 +5606,7 @@ route();
 (function(){
   var BACKEND = "https://class-cloud-d0gpmd6vg58eab7aa-1533844902.ap-shanghai.app.tcloudbase.com/proxy";
   /* 新 HTTP 函数根路径（不含 /pool）；部署挂好后填这里，用量 today/limit 才从新函数读。留空回退旧事件函数 */
-  var BACKEND_STREAM = "";
+  var BACKEND_STREAM = "https://class-cloud-d0gpmd6vg58eab7aa.service.tcloudbase.com/proxy2";
   function $(id){ return document.getElementById(id); }
   var scrim = $("setScrim"), modal = $("setModal"), closeBtn = $("setClose");
   if (!modal) return;
