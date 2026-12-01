@@ -132,8 +132,8 @@ function corsFor(origin) {
   const ok = ALLOWED_ORIGINS.indexOf(origin) >= 0;
   return {
     "access-control-allow-origin": ok ? origin : ALLOWED_ORIGINS[0],
-    "access-control-allow-headers": "content-type,authorization",
-    "access-control-allow-methods": "GET,POST,OPTIONS",
+    "access-control-allow-headers": "content-type,authorization,x-ledger-token",
+    "access-control-allow-methods": "GET,POST,DELETE,OPTIONS",
     "access-control-allow-credentials": "true",
     "vary": "origin"
   };

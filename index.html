@@ -1310,7 +1310,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
   <div class="wrap">
     <div class="page-head">
       <h1 class="page-h1">收集台账</h1>
-      <p class="page-lead">收名单、回执、信息汇总时先用这里的表头骨架；下面的本机台账记最小条目（尾号 / 事项 / 状态 / 备注），只存在这台设备上，可导出 JSON。姓名不进网页，签到与实名名单只在线下或纸质表填写；在线多人汇总排阶段二。</p>
+      <p class="page-lead">收名单、回执、信息汇总时先用这里的表头骨架；下面的台账记最小条目（尾号 / 事项 / 状态 / 备注），默认从云端读取，填了写回令牌才会把本机改动同步上云，否则只存这台设备，可导出 JSON。姓名不进网页，签到与实名名单只在线下或纸质表填写。</p>
     </div>
 
     <div class="task">
@@ -1321,7 +1321,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
     </div>
 
     <div class="task">
-      <div class="task-h"><span class="task-t">本机台账</span><span class="task-meta">只存本机 · 可导出</span></div>
+      <div class="task-h"><span class="task-t">台账</span><span class="task-meta">云端读取 · 令牌写回 · 可导出</span></div>
       <div class="task-b">
         <div class="ledger-form">
           <div class="p-grid">
@@ -1332,7 +1332,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
           <div class="link-acts">
             <button class="btn btn-sm" id="lgAdd">记一条</button>
             <button class="btn btn-sm ghost" id="lgExport">导出台账 JSON</button>
-            <button class="btn btn-sm ghost" id="lgClear">清空本机台账</button>
+            <button class="btn btn-sm ghost" id="lgClear">清空台账</button>
           </div>
         </div>
         <div class="ledger-list" id="ledgerList"></div>
@@ -1818,7 +1818,7 @@ const MEMBERS = [
       <h3>七、改什么，改哪里</h3>
       <p>页面是单文件，所有可改项都在 <span class="mono">index.html</span> 末尾的脚本区。</p>
       <div class="steps">
-        <div class="step"><span class="step-n">01</span><div><b>加人 / 删人</b>　<span class="mono">MEMBERS</span> 数组；<span class="mono">no</span> 只填学号后三位，<span class="mono">slug</span> 取 WPS 文件夹地址末尾那段。加一行即可，成员索引、端口色块、学号直达都会自动跟着变。班委分工改旁边的 <span class="mono">OFFICERS</span> 数组：<span class="mono">role</span> 职务、<span class="mono">duty</span> 职责、<span class="mono">channel</span> 对接出口；不填姓名，负责人留空由班委补。通知待办改 <span class="mono">NOTICES</span> 数组：<span class="mono">id</span> 稳定键、<span class="mono">title</span> 事项、<span class="mono">due</span> 截止（<span class="mono">YYYY-MM-DD</span>，留空表示待定）、<span class="mono">src</span> 来源、<span class="mono">link</span> 出口；已办勾选只存本机 <span class="mono">cl_notice_done_v1</span>，不上传。收集表表头骨架在 <span class="mono">LEDGER_TPLS</span> 数组；本机台账条目存 <span class="mono">cl_ledger_v1</span>（尾号 / 事项 / 状态 / 备注），可导出 JSON。档案目录在 <span class="mono">ARCHIVE_DIRS</span>，交接清单在 <span class="mono">HANDOVER</span>，交接勾选存本机 <span class="mono">cl_handover_v1</span>，清单可导出 JSON。</div></div>
+        <div class="step"><span class="step-n">01</span><div><b>加人 / 删人</b>　<span class="mono">MEMBERS</span> 数组；<span class="mono">no</span> 只填学号后三位，<span class="mono">slug</span> 取 WPS 文件夹地址末尾那段。加一行即可，成员索引、端口色块、学号直达都会自动跟着变。班委分工改旁边的 <span class="mono">OFFICERS</span> 数组：<span class="mono">role</span> 职务、<span class="mono">duty</span> 职责、<span class="mono">channel</span> 对接出口；不填姓名，负责人留空由班委补。通知待办改 <span class="mono">NOTICES</span> 数组：<span class="mono">id</span> 稳定键、<span class="mono">title</span> 事项、<span class="mono">due</span> 截止（<span class="mono">YYYY-MM-DD</span>，留空表示待定）、<span class="mono">src</span> 来源、<span class="mono">link</span> 出口；已办勾选只存本机 <span class="mono">cl_notice_done_v1</span>，不上传。收集表表头骨架在 <span class="mono">LEDGER_TPLS</span> 数组；台账条目云端存 <span class="mono">ledger</span> 集合、本地缓存 <span class="mono">cl_ledger_v1</span>（尾号 / 事项 / 状态 / 备注），可导出 JSON。档案目录在 <span class="mono">ARCHIVE_DIRS</span>，交接清单在 <span class="mono">HANDOVER</span>，交接勾选云端存 <span class="mono">handover</span> 集合、本地缓存 <span class="mono">cl_handover_v1</span>，清单可导出 JSON。写回需 <span class="mono">LEDGER_TOKEN</span>，前端令牌存本机 <span class="mono">cl_ledger_token</span>。</div></div>
         <div class="step"><span class="step-n">02</span><div><b>换口令</b>　<span class="mono">GATE_CODE</span>。现在是纯前端校验，挡的是随手点开的人，不是安全措施；换了之后记得在班群说明。</div></div>
         <div class="step"><span class="step-n">03</span><div><b>学校入口 / 校内资源</b>　<span class="mono">PORTALS</span> / <span class="mono">RESOURCES</span> 两个数组。</div></div>
         <div class="step"><span class="step-n">04</span><div><b>分区顺序与折叠</b>　<span class="mono">GROUPS</span>（分组）、<span class="mono">SUBS</span>（分区中文名）、<span class="mono">ALIAS</span>（旧链接兼容）。改顺序只动 <span class="mono">GROUPS</span>，不要改 <span class="mono">id</span>。</div></div>
@@ -2902,10 +2902,67 @@ const LEDGER_TPLS = [
 const LEDGER_STATE = { todo:"待办", doing:"进行", done:"完成" };
 const LEDGER_NEXT = { todo:"doing", doing:"done", done:"todo" };
 
-function ledgerItems(){
+/* 云端台账/归档（#189）：GET 只读开放；写需本人在设置里填写令牌，留空则纯本地、不发写请求。
+   双层缓存：内存缓存供同步读取（事件/渲染层不改），本地 localStorage 兜底离线；启动后异步拉云端覆盖。 */
+const LEDGER_API = "https://class-cloud-d0gpmd6vg58eab7aa.service.tcloudbase.com/proxy2";
+const LEDGER_TOKEN_KEY = "cl_ledger_token";
+function ledgerToken(){ return (store.get(LEDGER_TOKEN_KEY) || "").trim(); }
+function ledgerAuthHeaders(){
+  const h = { "Content-Type": "application/json" };
+  const t = ledgerToken();
+  if (t) h["x-ledger-token"] = t;
+  return h;
+}
+
+/* 记录时间兼容两种存法：本机旧条目是日期串（YYYY-MM-DD），云端是毫秒时间戳，渲染统一成日期串 */
+function fmtAt(at){
+  if (at == null || at === "") return "—";
+  if (/^\d+$/.test(String(at))) {
+    const d = new Date(Number(at));
+    if (!isNaN(d.getTime())) return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+  return String(at);
+}
+function readLocalLedger(){
   try { return JSON.parse(store.get(LEDGER_KEY) || "[]") || []; } catch(e){ return []; }
 }
-function saveLedger(arr){ store.set(LEDGER_KEY, JSON.stringify(arr)); }
+let ledgerCache = readLocalLedger();
+
+function ledgerItems(){ return ledgerCache; }
+function saveLedger(arr){
+  ledgerCache = Array.isArray(arr) ? arr : [];
+  store.set(LEDGER_KEY, JSON.stringify(ledgerCache));
+}
+
+async function cloudLedgerPull(){
+  try {
+    const r = await fetch(LEDGER_API + "/ledger", { cache: "no-store" });
+    if (!r.ok) return;
+    const d = await r.json();
+    if (d && Array.isArray(d.ledger)) {
+      ledgerCache = d.ledger;
+      store.set(LEDGER_KEY, JSON.stringify(ledgerCache));
+      if (document.getElementById("ledgerList")) renderLedger();
+    }
+  } catch(e){ /* 云端不可达：保留本地缓存 */ }
+}
+async function cloudLedgerAdd(entry){
+  if (!ledgerToken()) return null;
+  try {
+    const r = await fetch(LEDGER_API + "/ledger", { method: "POST", headers: ledgerAuthHeaders(), body: JSON.stringify(entry) });
+    if (!r.ok) return null;
+    const d = await r.json();
+    return d && d.entry ? d.entry : null;
+  } catch(e){ return null; }
+}
+async function cloudLedgerStatus(id, status){
+  if (!ledgerToken()) return;
+  try { await fetch(LEDGER_API + "/ledger/" + encodeURIComponent(id) + "/status", { method: "POST", headers: ledgerAuthHeaders(), body: JSON.stringify({ status }) }); } catch(e){}
+}
+async function cloudLedgerRemove(id){
+  if (!ledgerToken()) return;
+  try { await fetch(LEDGER_API + "/ledger/" + encodeURIComponent(id), { method: "DELETE", headers: ledgerAuthHeaders() }); } catch(e){}
+}
 
 function renderLedgerTpls(){
   const host = document.getElementById("ledgerTplList");
@@ -2927,7 +2984,7 @@ function renderLedger(){
   if (!host) return;
   const arr = ledgerItems();
   if (!arr.length) {
-    host.innerHTML = '<div class="empty"><h4>本机台账暂无条目</h4><p>在上面记一条：尾号、事项、备注，状态默认待办。记录只存这台设备。</p></div>';
+    host.innerHTML = '<div class="empty"><h4>台账暂无条目</h4><p>在上面记一条：尾号、事项、备注，状态默认待办。填了写回令牌才会同步到云端，否则只存这台设备。</p></div>';
     return;
   }
   const rank = { todo:0, doing:1, done:2 };
@@ -2935,7 +2992,7 @@ function renderLedger(){
   host.innerHTML = arr.map(function(it){
     const st = LEDGER_STATE[it.status] || "待办";
     const meta = '<span><b>尾号</b>' + escHtml(it.no || "未填") + '</span>' +
-      '<span><b>记录于</b>' + escHtml(it.at || "—") + '</span>';
+      '<span><b>记录于</b>' + escHtml(fmtAt(it.at)) + '</span>';
     return '<div class="ledger-card' + (it.status === "done" ? " done" : "") + '">' +
       '<div class="ledger-top">' +
         '<div class="ledger-main">' +
@@ -2963,27 +3020,42 @@ function renderLedger(){
     const item = itemEl.value.trim();
     if (!item) { toast("先填事项"); itemEl.focus(); return; }
     let no = (noEl.value || "").replace(/\D/g, "").slice(-3);
+    const note = noteEl.value.trim();
     const arr = ledgerItems();
     const today = new Date();
     const at = today.getFullYear() + "-" + pad2(today.getMonth() + 1) + "-" + pad2(today.getDate());
-    arr.push({ id: Date.now() + "", no: no, item: item, note: noteEl.value.trim(), status: "todo", at: at });
+    const tempId = Date.now() + "";
+    arr.push({ id: tempId, no: no, item: item, note: note, status: "todo", at: at });
     saveLedger(arr);
     noEl.value = ""; itemEl.value = ""; noteEl.value = "";
     renderLedger();
     toast("已记一条");
+    // 异步上云：成功后用服务端条目（含服务端 id）替换本机占位条目；失败保留本机记录
+    cloudLedgerAdd({ no: no, item: item, note: note, status: "todo" }).then(function(remote){
+      if (!remote) return;
+      const cur = ledgerItems();
+      const i = cur.findIndex(function(x){ return x.id === tempId; });
+      if (i >= 0) { cur[i] = remote; saveLedger(cur); renderLedger(); }
+    });
   });
   document.getElementById("ledgerList").addEventListener("click", function(e){
     const cyc = e.target.closest("[data-lg-cycle]");
     if (cyc) {
       const arr = ledgerItems();
       const hit = arr.find(function(x){ return x.id === cyc.dataset.lgCycle; });
-      if (hit) { hit.status = LEDGER_NEXT[hit.status] || "todo"; saveLedger(arr); renderLedger(); }
+      if (hit) {
+        hit.status = LEDGER_NEXT[hit.status] || "todo";
+        saveLedger(arr); renderLedger();
+        cloudLedgerStatus(hit.id, hit.status);
+      }
       return;
     }
     const del = e.target.closest("[data-lg-del]");
     if (del) {
-      const arr = ledgerItems().filter(function(x){ return x.id !== del.dataset.lgDel; });
+      const delId = del.dataset.lgDel;
+      const arr = ledgerItems().filter(function(x){ return x.id !== delId; });
       saveLedger(arr); renderLedger(); toast("已删除");
+      cloudLedgerRemove(delId);
     }
   });
   document.getElementById("lgExport").addEventListener("click", function(){
@@ -2999,14 +3071,17 @@ function renderLedger(){
   });
   document.getElementById("lgClear").addEventListener("click", function(){
     if (!ledgerItems().length) { toast("台账已经是空的"); return; }
-    if (confirm("清空本机台账？导出过的记录不受影响，本机这份会删掉。")) {
-      saveLedger([]); renderLedger(); toast("本机台账已清空");
+    if (confirm("清空台账？导出过的记录不受影响，这份会删掉。")) {
+      const old = ledgerItems();
+      saveLedger([]); renderLedger(); toast("台账已清空");
+      old.forEach(function(x){ cloudLedgerRemove(x.id); });
     }
   });
 })();
 
 renderLedgerTpls();
 renderLedger();
+cloudLedgerPull();
 
 /* ==================== 档案目录与换届交接清单 ==================== */
 const HANDOVER_KEY = "cl_handover_v1";
@@ -3024,10 +3099,33 @@ const HANDOVER = [
   { id:"leftover",item:"遗留待办", loc:"按交接清单逐条列出", owner:"下一任班委", note:"未完成事项、在途材料、待补的人员分工" }
 ];
 
-function handoverDoneMap(){
+function readLocalHandover(){
   try { return JSON.parse(store.get(HANDOVER_KEY) || "{}") || {}; } catch(e){ return {}; }
 }
-function saveHandover(map){ store.set(HANDOVER_KEY, JSON.stringify(map)); }
+let handoverCache = readLocalHandover();
+
+function handoverDoneMap(){ return handoverCache; }
+function saveHandover(map){
+  handoverCache = map && typeof map === "object" ? map : {};
+  store.set(HANDOVER_KEY, JSON.stringify(handoverCache));
+}
+
+async function cloudHandoverPull(){
+  try {
+    const r = await fetch(LEDGER_API + "/handover", { cache: "no-store" });
+    if (!r.ok) return;
+    const d = await r.json();
+    if (d && d.handover) {
+      handoverCache = d.handover;
+      store.set(HANDOVER_KEY, JSON.stringify(handoverCache));
+      if (document.getElementById("handoverList")) renderArchive();
+    }
+  } catch(e){ /* 云端不可达：保留本地缓存 */ }
+}
+async function cloudHandoverSave(map){
+  if (!ledgerToken()) return;
+  try { await fetch(LEDGER_API + "/handover", { method: "POST", headers: ledgerAuthHeaders(), body: JSON.stringify({ map: map || {} }) }); } catch(e){}
+}
 
 function renderArchive(){
   const dHost = document.getElementById("archiveDirs");
@@ -3068,6 +3166,7 @@ function renderArchive(){
     if (cb.checked) map[cb.dataset.hcheck] = 1; else delete map[cb.dataset.hcheck];
     saveHandover(map);
     renderArchive();
+    cloudHandoverSave(map);
   });
   const exp = document.getElementById("archExport");
   if (exp) exp.addEventListener("click", function(){
@@ -3088,6 +3187,7 @@ function renderArchive(){
 })();
 
 renderArchive();
+cloudHandoverPull();
 
 function openRepo(r){
   openDetail({
@@ -4747,6 +4847,13 @@ route();
       </details>
     </section>
     <section class="set-sec">
+      <h4>台账与归档云端</h4>
+      <div class="set-api">
+        <label>写回令牌（仅本人填写）<input id="setLedgerToken" class="set-input" type="password" autocomplete="off" placeholder="留空：台账 / 交接勾选只存本机，不上云写入"></label>
+        <span class="set-note">台账、交接勾选默认从云端读取；填好令牌后，本机改动才会写回云端。令牌只存在这台设备的浏览器里，不进页面源码；留空即纯本地，不发写请求。</span>
+      </div>
+    </section>
+    <section class="set-sec">
       <h4>语音</h4>
       <div class="set-row">
         <span class="set-label">助手回复朗读</span>
@@ -4970,7 +5077,7 @@ route();
       a: "写材料那页放了常用文书和活动配套表的骨架与填写要点：通知、新闻稿、总结、申请书、活动方案，以及分工 / 物资 / 签到 / 收尾配套表。复制骨架换成实际内容即可；这里只给框架，成稿和对外口径由班委和本人确认。",
       act: { t: "去写材料", h: "#/templates" } },
     { k: ["台账", "收集表", "回执", "登记表", "信息汇总", "汇总表", "没交齐", "收缴登记", "报名表", "统计表", "名单表", "收集信息"],
-      a: "收集台账页放了名单、回执、信息汇总三类表头骨架，可复制；下面的本机台账记尾号、事项、状态和备注，只存这台设备，能导出 JSON。姓名不进网页，实名名单只在线下表单填。",
+      a: "收集台账页放了名单、回执、信息汇总三类表头骨架，可复制；下面的台账记尾号、事项、状态和备注，默认云端读取，填令牌后写回云端，也能导出 JSON。姓名不进网页，实名名单只在线下表单填。",
       act: { t: "去收集台账", h: "#/ledger" } },
     { k: ["档案", "交接", "换届", "归档", "存档", "下一任", "留给下一任", "往届", "历史记录"],
       a: "档案与交接页按学期和类别列了档案目录，换届交接清单逐项写清资料位置、账号归属、责任人和遗留待办，可导出 JSON 留给下一任。账号密码不在网页里存，走线下或官方渠道交接。",
@@ -5885,6 +5992,11 @@ route();
   }
   function saveCfg(){ store.set(AI_KEY, JSON.stringify({ base: base.value.trim(), model: model.value.trim(), key: key.value.trim() })); }
   [base, model, key].forEach(function(el){ el.addEventListener("change", saveCfg); });
+
+  var ledgerTokenEl = $("setLedgerToken");
+  function loadLedgerToken(){ if (ledgerTokenEl) ledgerTokenEl.value = ledgerToken(); }
+  function saveLedgerToken(){ if (ledgerTokenEl) store.set(LEDGER_TOKEN_KEY, ledgerTokenEl.value.trim()); }
+  if (ledgerTokenEl) ledgerTokenEl.addEventListener("change", saveLedgerToken);
   var pre = $("setPreset");
   AI_SERVICES.filter(function(a){ return a.b && a.m; }).forEach(function(a){
     var b = document.createElement("button");
@@ -6230,7 +6342,7 @@ route();
   });
   paintPetLines();
 
-  function paintAll(){ paintAccent(); paintBg(); paintFont(); paintDensity(); paintRadius(); paintPreset(); paintBe(); paintPref(); paintEff(); loadCfg(); paintSys(); paintHistMax(); paintChips(); paintPetVoice(); loadVoiceTune(); fillShapes(); paintShow(); paintPetLines(); }
+  function paintAll(){ paintAccent(); paintBg(); paintFont(); paintDensity(); paintRadius(); paintPreset(); paintBe(); paintPref(); paintEff(); loadCfg(); loadLedgerToken(); paintSys(); paintHistMax(); paintChips(); paintPetVoice(); loadVoiceTune(); fillShapes(); paintShow(); paintPetLines(); }
 })();
 </script>
 
