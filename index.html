@@ -55,6 +55,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .btn.ghost{background:transparent;color:var(--ink2);border-color:var(--line2);font-weight:500}
 .btn.ghost:hover{background:var(--paper2);color:var(--ink)}
 .btn-sm{height:38px;padding:0 13px;font-size:13.5px}
+.btn:disabled{opacity:.5;cursor:not-allowed;pointer-events:none}
 .gate-actions .btn{flex:1}
 .gate-note{margin-top:18px;font-size:12.5px;color:var(--ink3);line-height:1.6;border-top:1px solid var(--line);padding-top:14px}
 .gate-err{color:var(--red);font-size:13px;margin-top:10px;min-height:18px}
@@ -3314,10 +3315,13 @@ cloudHandoverPull();
       if (stateEl) stateEl.textContent = "自动刷新中";
     } catch(e){ if (stateEl) stateEl.textContent = "网络断开，稍后重试"; }
   }
+  let sending = false;
   async function send(){
+    if (sending) return;
     const content = textEl.value.trim();
     if (!content) { textEl.focus(); return; }
     const name = nameEl.value.trim();
+    sending = true; sendBtn.disabled = true;
     try { localStorage.setItem(NAME_KEY, name); } catch(e){}
     textEl.value = "";
     try {
@@ -3325,9 +3329,10 @@ cloudHandoverPull();
         method:"POST", headers: ledgerAuthHeaders(),
         body: JSON.stringify({ name: name, content: content })
       });
-      if (!r.ok) { textEl.value = content; toast("发送失败，稍后重试"); return; }
-      await pull();
+      if (!r.ok) { textEl.value = content; toast("发送失败，稍后重试"); }
+      else { await pull(); }
     } catch(e){ textEl.value = content; toast("网络异常，内容已保留"); }
+    finally { sending = false; sendBtn.disabled = false; }
   }
   sendBtn.addEventListener("click", send);
   textEl.addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); send(); } });
