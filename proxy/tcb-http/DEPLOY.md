@@ -68,14 +68,17 @@ Compress-Archive index.js,package.json,scf_bootstrap deploy.zip
 函数形态、运行时、网关路径、匿名访问已固化在同目录 `cloudbaserc.json`（函数名 `classCloudHttp`、`type: HTTP`、Node 18.15、超时 60s、内存 256MB、`public: true`、`gatewayPath: /proxy2`、无第三方依赖）。首次部署即由 CLI 创建函数并配好访问。
 
 1. 本机装 Node 18+，全局安装 CLI：`npm i -g @cloudbase/cli`。
-2. 在腾讯云 **访问管理 → API 密钥管理** 获取 `SecretId` / `SecretKey`（本人操作，不入仓库）。
-3. 登录：`tcb login --apiKeyId <SecretId> --apiKey <SecretKey>`。
+2. 登录（二选一，均本人操作，凭据不入仓库）：
+   - **设备码授权（免提供密钥明文）**：`tcb login --flow device`，CLI 输出授权链接与用户码，在自己浏览器打开链接、登录腾讯云并同意即可，CLI 后台轮询拿令牌。
+   - **API 密钥**：在 **访问管理 → API 密钥管理** 取 `SecretId` / `SecretKey`，再 `tcb login --apiKeyId <SecretId> --apiKey <SecretKey>`。
 4. 进入函数目录部署：
 
 ```bash
 cd proxy/tcb-http
-tcb fn deploy classCloudHttp --force --yes -e class-cloud-d0gpmd6vg58eab7aa
+tcb fn deploy classCloudHttp --httpFn --path /proxy2 --force --yes -e class-cloud-d0gpmd6vg58eab7aa
 ```
+
+> `--httpFn` 显式声明 HTTP 函数（不带则默认建成事件函数、无法走 HTTP 地址，且类型创建后不可互转）；`--path /proxy2` 自动收敛网关路由；`--force --yes` 覆盖同名函数并跳过交互确认。
 
 5. 部署完成拿到根地址（同第 5 步，`/proxy2`）；环境变量仍按第 4 步在控制台配六组 Key。
 

@@ -38,4 +38,4 @@ jobs:
             exit 0
           fi
           tcb login --apiKeyId "$TCB_SECRET_ID" --apiKey "$TCB_SECRET_KEY"
-          tcb fn deploy classCloudHttp --force --yes ${TCB_ENV_ID:+-e "$TCB_ENV_ID"}
+          tcb fn deploy classCloudHttp --httpFn --path /proxy2 --force --yes ${TCB_ENV_ID:+-e "$TCB_ENV_ID"}
