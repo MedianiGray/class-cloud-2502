@@ -46,7 +46,7 @@ body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMac
   <div class="head">
     <div class="kicker">AI-LAB · 静态页实验</div>
     <h1>本地实验</h1>
-    <p>这里的页面都是纯静态 HTML，跑不了模型本身：两个把界面接到外部接口或本机浏览器推理的对话实验，一个把文字合成语音的本地 TTS；三者互不依赖，是收在主站「更多 → 高级功能」里的旁路实验，不承担班级办事责任。</p>
+    <p>纯静态 HTML，本身跑不了模型：两个对话实验（外接接口 / 本机推理），一个本地 TTS；三者互不依赖，挂在主站「更多 → 高级功能」旁路，不承担班级办事。</p>
   </div>
 
   <div class="grid">
@@ -77,7 +77,7 @@ body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMac
     <a class="card" href="tts.html">
       <span class="tag">浏览器本地 TTS</span>
       <h2>语音合成实验</h2>
-      <p>文字转语音：Kokoro、Piper-plus、sanoTTS 三个开源模型在本机浏览器推理，另附系统内置语音作零下载兜底。合成不上传；Kokoro / Piper-plus 权重首用下载后缓存本地，sanoTTS 运行时与音色站内携带、本地读取。</p>
+      <p>三个开源模型本机推理，另附系统内置语音零下载兜底；合成不上传，权重首用下载后缓存本地。</p>
       <ul>
         <li>Kokoro 多音色：中文女声 / 中文男声 / 英文，语速可调；WebGPU 优先，退回 WASM</li>
         <li>Piper-plus 多语 VITS 并列备选，ONNX Runtime Web 浏览器推理</li>
@@ -90,7 +90,7 @@ body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMac
     <a class="card wide" href="https://unkernel.dev" target="_blank" rel="noopener noreferrer">
       <span class="tag">站外演示 · Wasm Linux</span>
       <h2>Unkernel 浏览器内 Linux（官方 demo）</h2>
-      <p>真实 Linux 内核编译成单个 WebAssembly 模块，浏览器标签页里约一秒进到 shell；Alpine / Debian 软件包可直接装，改动存在本机浏览器。本站只给外链入口，不托管、不留存它的会话。</p>
+      <p>真实 Linux 内核编译成单个 WASM 模块，约一秒进 shell；Alpine / Debian 包可装，改动存本机浏览器。本站只给外链，不托管、不留存会话。</p>
       <ul>
         <li>官方演示站 <span class="site">unkernel.dev</span>，首下约 10MB；Chrome / Edge / Safari / Firefox 可开</li>
         <li>开源：SDK 与页面 MIT，内核 GPL-2.0；源码 <span class="site">github.com/pithings/unkernel</span></li>
@@ -101,7 +101,7 @@ body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMac
   </div>
 
   <div class="note">
-    <b>边界</b>：这三页都是练手实验，回答可能出错；正式通知、成绩、学籍、财务事项仍以学校官方渠道为准。模型 Key、对话记录都不写进公开代码，清浏览器数据即从本机删除。外链的站外演示站由第三方提供，其账号、文件与会话不在本站留存或管理。
+    <b>边界</b>：练手实验，回答可能出错，正式通知、成绩、学籍、财务以学校官方渠道为准；Key 与对话记录不写进公开代码，清浏览器数据即从本机删除；外链演示站由第三方提供，其账号、文件与会话不在本站留存管理。
   </div>
 </main>
 </body>

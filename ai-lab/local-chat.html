@@ -265,7 +265,7 @@ html[data-theme="dark"] .field input[type=range]::-webkit-slider-thumb{backgroun
     <div class="field">
       <label>场景快捷入口（每行一条，留空用默认，最多 12 条）</label>
       <textarea id="chipsTa" rows="4" placeholder="一行一条标签，比如：软件开发"></textarea>
-      <div class="hint">可删掉用不上的类别、加上自己常问的；沿用内置名称仍带对应角色预设，自填的条目只把文字填进输入框、不改预设词。</div>
+      <div class="hint">可删可加；沿用内置名称仍带角色预设，自填条目只填文字、不改预设词。</div>
     </div>
 
     <div class="field">
@@ -275,7 +275,7 @@ html[data-theme="dark"] .field input[type=range]::-webkit-slider-thumb{backgroun
         <option value="10">最近 10 轮</option>
         <option value="20">最近 20 轮</option>
       </select>
-      <div class="hint">本地模型上下文有限，轮数过长容易被截断或变慢。切换模型后旧对话仍保留作上下文，需要全新对话可点「清空对话」。</div>
+      <div class="hint">本地模型上下文有限，轮数过长容易被截断或变慢。要全新对话可点「清空对话」。</div>
     </div>
 
     <div class="field">
@@ -334,10 +334,10 @@ html[data-theme="dark"] .field input[type=range]::-webkit-slider-thumb{backgroun
       </div>
 
     <div class="note">
-      <b>硬件约束</b>：1.5B 模型约 1 GB，建议 Chrome / Edge 且有独显或较强核显；0.5B 约 400 MB，轻薄本核显更稳。浏览器不支持 WebGPU 时自动退回 WASM（CPU），速度会明显变慢。手机能跑但体验有限。模型越小越容易答得简短或跑题，属正常现象。
+      <b>硬件约束</b>：1.5B 约 1 GB，建议 Chrome / Edge 且有独显或较强核显；0.5B 约 400 MB，轻薄本核显更稳。不支持 WebGPU 时退回 WASM（CPU），明显变慢；手机能跑但体验有限。模型越小越易答得简短或跑题，属正常。
     </div>
     <div class="note">
-      <b>隐私</b>：推理在本机完成，对话不上传；模型权重从所选源下载并缓存在浏览器里。清浏览器数据会连同缓存一起删掉，下次需重新下载。
+      <b>隐私</b>：推理在本机完成，对话不上传；权重从所选源下载并缓存浏览器，清浏览器数据会连同缓存删掉，下次需重新下载。
     </div>
   </div>
   <div class="sheet-foot">

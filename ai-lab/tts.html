@@ -220,7 +220,7 @@ html[data-theme="dark"] input[type=range]{background:transparent}
     <div id="panel-piper" class="hidden">
       <div class="field">
         <label>模型：CSS10 六语言（单说话人）</label>
-        <div class="hint">Piper-plus 多语 VITS，日语为原生 OpenJTalk 音素化；中文走字符映射，合成感较 Kokoro 更明显，作为并列备选。模型约 40MB，另需首次下载音素化组件，之后缓存本机。</div>
+        <div class="hint">Piper-plus 多语 VITS，日语原生 OpenJTalk 音素化；中文走字符映射，合成感较 Kokoro 明显，并列备选。模型约 40MB，另需首下音素化组件，之后缓存本机。</div>
       </div>
     </div>
 
@@ -228,7 +228,7 @@ html[data-theme="dark"] input[type=range]{background:transparent}
     <div id="panel-sano" class="hidden">
       <div class="field">
         <label>模型：sanoTTS 微型神经语音（中文普通话）</label>
-        <div class="hint">espeak-ng WASM 音素化 + 微型 duration / acoustic / decoder 栈；运行时与约 6MB 中文音色权重均站内自托管，首用本地读取。体量最小但合成感较前两台更明显，定位轻量并列备选。</div>
+        <div class="hint">espeak-ng WASM 音素化 + 微型 duration / acoustic / decoder 栈；运行时与约 6MB 中文音色站内自托管，首用本地读取。体量最小，合成感较前两台更明显，轻量备选。</div>
       </div>
       <div class="field range-row" style="margin-top:14px">
         <label for="sanoRate">语速 <span class="val" id="sanoRateVal">1.00</span></label>
@@ -250,8 +250,8 @@ html[data-theme="dark"] input[type=range]{background:transparent}
   </section>
 
   <div class="note">
-    <div><b>本地模型约束</b>：Kokoro 约 80–320 MB（按量化档），首次加载需下载权重，建议 Chrome / Edge 且有独显或较强核显；浏览器不支持 WebGPU 时自动退回 WASM（CPU），速度明显变慢。模型权重不进仓库，首用从下载源拉取并缓存本机，清浏览器数据会一并删掉。</div>
-    <div><b>能力边界</b>：本地模型为开源小模型，中文合成带有合成感，长尾多音字、数字归一化可能不准；正式通知、播报仍以人工复核为准。系统内置语音走浏览器本机语音合成，不经过网络。</div>
+    <div><b>本地模型约束</b>：Kokoro 约 80–320 MB（按量化档），首用下载权重，建议 Chrome / Edge 独显或较强核显；不支持 WebGPU 退回 WASM（CPU），明显变慢。权重不进仓库，首用从下载源拉取缓存本机，清浏览器数据一并删掉。</div>
+    <div><b>能力边界</b>：本地模型为开源小模型，中文带合成感，长尾多音字、数字归一化可能不准；正式通知、播报以人工复核为准。系统内置语音走本机合成，不经网络。</div>
     <ul>
       <li>开源引擎一：Kokoro-82M v1.1 中文 ONNX（Apache-2.0），经 Transformers.js 在浏览器推理。</li>
       <li>开源引擎二：Piper-plus（MIT，多语 VITS），ONNX Runtime Web 在浏览器推理；日语为原生 OpenJTalk 音素化，中文走字符映射、合成感更明显，作为并列备选。</li>
