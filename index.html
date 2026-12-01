@@ -3037,7 +3037,16 @@ function renderLedger(){
       if (!remote) return;
       const cur = ledgerItems();
       const i = cur.findIndex(function(x){ return x.id === tempId; });
-      if (i >= 0) { cur[i] = remote; saveLedger(cur); renderLedger(); }
+      if (i < 0) {
+        // 占位条目在上云在途时已被本地删除：上云成功则补删云端，不留孤儿条目
+        cloudLedgerRemove(remote.id);
+        return;
+      }
+      // 回填服务端 id/at；状态以本地较新为准（在途期间可能已轮转），不一致再补一次状态同步
+      const localStatus = cur[i].status;
+      cur[i] = Object.assign({}, remote, { status: localStatus });
+      saveLedger(cur); renderLedger();
+      if (localStatus !== remote.status) cloudLedgerStatus(remote.id, localStatus);
     });
   });
   document.getElementById("ledgerList").addEventListener("click", function(e){
