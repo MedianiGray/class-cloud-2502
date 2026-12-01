@@ -3013,6 +3013,7 @@ const HANDOVER = [
 function handoverDoneMap(){
   try { return JSON.parse(store.get(HANDOVER_KEY) || "{}") || {}; } catch(e){ return {}; }
 }
+function saveHandover(map){ store.set(HANDOVER_KEY, JSON.stringify(map)); }
 
 function renderArchive(){
   const dHost = document.getElementById("archiveDirs");
@@ -3051,7 +3052,7 @@ function renderArchive(){
     if (!cb) return;
     const map = handoverDoneMap();
     if (cb.checked) map[cb.dataset.hcheck] = 1; else delete map[cb.dataset.hcheck];
-    store.set(HANDOVER_KEY, JSON.stringify(map));
+    saveHandover(map);
     renderArchive();
   });
   const exp = document.getElementById("archExport");
