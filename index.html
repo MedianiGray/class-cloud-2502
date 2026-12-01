@@ -1338,7 +1338,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
         <div class="ledger-list" id="ledgerList"></div>
       </div>
     </div>
-    <p class="portal-xlink">台账只做本机记录与交接导出，不替代官方收集表；正式名单、成绩与完整学号仍以班群和学校渠道为准。</p>
+    <p class="portal-xlink">台账只做记录登记与交接导出，不替代官方收集表；正式名单、成绩与完整学号仍以班群和学校渠道为准。</p>
   </div>
 </section>
 
@@ -2885,7 +2885,7 @@ const LEDGER_TPLS = [
       "回执状态：已交 / 未交 / 补交"
     ],
     tips:[
-      "按事项逐人登记，未交的在本机台账单独标记；",
+      "按事项逐人登记，未交的在台账单独标记；",
       "正式回执以纸质表或官方收集表为准。"
     ] },
   { id:"info", title:"信息汇总表", use:"统计特长、住宿、籍贯等办这件事必需的信息",
@@ -3098,7 +3098,7 @@ const ARCHIVE_DIRS = [
 const HANDOVER = [
   { id:"repo",    item:"班级共享库与成员文件夹", loc:"WPS 共享库与成员索引", owner:"学委", note:"交接管理员权限，核对 45 格目录齐全" },
   { id:"site",    item:"门户页面与代码仓库", loc:"GitHub Pages 仓库 class-cloud-2502", owner:"技术维护（学委）", note:"交接仓库权限与部署方式，步骤看部署维护页" },
-  { id:"records", item:"通知与台账记录", loc:"本机台账导出 JSON + 共享库归档", owner:"对应班委", note:"换届前导出本机台账与历史通知归入档案目录" },
+  { id:"records", item:"通知与台账记录", loc:"台账导出 JSON + 共享库归档", owner:"对应班委", note:"换届前导出台账与历史通知归入档案目录" },
   { id:"account", item:"账号与凭证", loc:"线下 / 官方渠道交接", owner:"对应班委", note:"门户网页不存密码；账号归属逐项写明持有人" },
   { id:"leftover",item:"遗留待办", loc:"按交接清单逐条列出", owner:"下一任班委", note:"未完成事项、在途材料、待补的人员分工" }
 ];
