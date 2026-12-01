@@ -10,6 +10,7 @@
 
 - **资料沉淀**：3 个 WPS 源库（专业学习、学校事宜、共享社区）+ 23 个校内资源站索引，只给入口和指引，不复制文档正文。
 - **联络找人**：45 格成员索引，按学号后三位或端口序号定位自己那一格；名册只存后三位学号与文件夹地址，不放姓名。
+- **班级群聊**：门户里打开就能直接聊，不用同 WiFi、不用起脚本、不用装东西。消息存云端 `messages` 集合，任何设备看到的是同一份；网页每 3.5 秒轮询一次增量，发出去几秒内大家都能看到，页面切到后台就暂停省流量。填个昵称就能发（昵称只记在自己浏览器），没有登录账号、不区分自己/他人气泡。后端留了删除接口给以后管理留言，界面暂不开放删除按钮。
 - **全局检索**：顶栏放大镜（或 Ctrl/⌘ K）随时唤起搜索浮层，跨资料源库、资源站、写材料模板、学校入口、通知待办、班委分工分组列出，点选跳到对应页面；找某同学的文件夹仍在成员索引按尾号搜，浮层不重复做成员格。
 - **事务咨询**：右下角「问问」——本地规则库先匹配，带路、开格、复制地址，也能一句话直达站内工具卡（清点 / 改名 / 压图 / 洗文本 / 意见箱 / 局域网聊天室）和全局搜索；学工类（请假 / 资助 / 评优 / 证明 / 思想汇报）指学校入口智慧学工，教务类（补考 / 重修 / 选课 / 学分）指资料库教务系统，生活类（宿舍 / 报修 / 校园卡 / 快递 / 失物）转对应班委或后勤官方，只指路不编流程。规则答不上来且联网开关打开后，交云端额度池（或自己填的 API）兜底。兜底回答先解析模型点名的动作标记直接触发对应站内动作，识别不到再按关键词补按钮，可接着上一句追问。对话历史只存本机，可清空、可导出。门面只留这一个常驻对话口，只答班级事务。
 - **旁路 AI 实验**：`/ai-lab/` 下三个独立静态页——云端 API 对话、浏览器本地推理、浏览器端 TTS 合成，供通用大模型折腾与能力验证，不承担班级办事责任；与主站互不依赖，入口收在「更多 → 高级功能」，不进首页常驻。门面助手遇到通用写作 / 识图 / 本地模型这类问题，会一句话带到对应实验页并把当前问题填进输入框（`?q=` 带回，不自动发送）。目录页另附一张 Unkernel 浏览器内 Linux 官方 demo 外链卡，本站不托管。各页底色（三浅 + 深色 + 跟随系统）、字号、密度、圆角、强调色与主站同口径。
@@ -61,7 +62,7 @@
 │   └── mobile-preview.zip # 历史遗留：UA 切换桥扩展，未挂门面入口，勿删
 ├── proxy/
 │   ├── tcb/index.js      # 现行：腾讯云开发云函数（/proxy/chat 对话兜底；/proxy/wps 换端代取当前未启用）
-│   ├── tcb-http/         # 已上线：HTTP（Web）云函数 classCloudHttp（网关 /proxy2），AI 代理 SSE 流式 + 池状态/用量；旧事件函数 proxy 保留整段兜底。文件：index.js（/pool + /chat SSE + 挂载台账路由）/ ledger.js（台账/归档在线存储：存储适配+业务+HTTP 三层，mem 内存 / tcb node-sdk 双实现，写回 Origin 白名单免令牌、令牌外部备用）/ ledger.test.js（业务单测 7 组）/ ledger.http.test.js（HTTP 测试 14 项）/ package.json / scf_bootstrap / README.md（路由帧契约）/ cloudbaserc.json（CLI 声明式配置）/ DEPLOY.md（部署单与排障）；@cloudbase/node-sdk 为 optionalDependencies、deploy.zip 本地打包 gitignore 不入库
+│   ├── tcb-http/         # 已上线：HTTP（Web）云函数 classCloudHttp（网关 /proxy2），AI 代理 SSE 流式 + 池状态/用量；旧事件函数 proxy 保留整段兜底。文件：index.js（/pool + /chat SSE + 挂载台账路由）/ ledger.js（台账/归档在线存储：存储适配+业务+HTTP 三层，mem 内存 / tcb node-sdk 双实现，写回 Origin 白名单免令牌、令牌外部备用）/ ledger.test.js（业务单测 7 组）/ ledger.http.test.js（HTTP 测试 14 项）/ messages.js（班级群聊：业务+HTTP，messages 集合，GET 列表/增量、POST 发送、DELETE 删除）/ messages.test.js（业务 6 项 + HTTP 9 项）/ package.json / scf_bootstrap / README.md（路由帧契约）/ cloudbaserc.json（CLI 声明式配置）/ DEPLOY.md（部署单与排障）；@cloudbase/node-sdk 为 optionalDependencies、deploy.zip 本地打包 gitignore 不入库
 │   ├── wps-proxy.js      # 历史试错：Cloudflare Worker，未启用
 │   ├── pet-ai.js         # 历史试错：桌宠对话后端，未启用
 │   ├── deno/             # 历史试错：Deno Deploy，停注册，未启用
@@ -246,5 +247,5 @@ git commit -m "revert index.html" && git push
 - 数据固化在脚本里而不是 `fetch` JSON，因为 `file://` 下不能读本地文件
 - 移动端优先设计，断点 640 / 1024
 - 页内 hash 路由：`#/main` 组（概览 / 成员索引 / 资料库，首页只留高频入口）；`#/more` 起归入「更多」组（通知待办 / 写材料 / 学校入口 / 收集台账 / 档案交接 / 权限说明 / 高级功能 / 部署维护，首项为聚合概览）；旧地址如 `#/home`、`#/library`、`#/desk`、`#/lessons`、`#/notice`、`#/templates`、`#/portal`、`#/ledger`、`#/archive` 仍然直达，会落到对应视图
-- 状态存在 `localStorage`：口令通过、环境提示条、助手后端/偏好/强度/温度/自定义配置、朗读开关/音色/语速/音调/发音方式、桌宠形象/台词/显隐、强调色、底色、字号、卡片密度、对话历史、通知已办等，全部只在本机；台账条目与交接勾选走云端文档集合（`ledger` / `handover`），localStorage 仅作离线缓存；本站来源由后端 Origin 白名单放行、免令牌写回，令牌仅外部直连备用、留空不影响本站写回
+- 状态存在 `localStorage`：口令通过、环境提示条、助手后端/偏好/强度/温度/自定义配置、朗读开关/音色/语速/音调/发音方式、桌宠形象/台词/显隐、强调色、底色、字号、卡片密度、对话历史、通知已办等，全部只在本机；台账条目与交接勾选走云端文档集合（`ledger` / `handover`），班级群聊消息走 `messages` 集合，localStorage 仅作离线缓存；本站来源由后端 Origin 白名单放行、免令牌写回，令牌仅外部直连备用、留空不影响本站写回
 - 不用 emoji，图标为内联 SVG；PWA 图标是 `System.Drawing` 画的 PNG，无第三方依赖

@@ -43,6 +43,16 @@
 | `{"done":true}` | 上游结束，流收尾 |
 | `{"e":"…"}` | 流中途出错；此前未写 SSE 头的错误直接回 JSON 错误体（4xx/5xx） |
 
+### 群聊 `/messages`（门户内嵌班级群聊）
+
+数据存 TCB 集合 `messages`，文档 `{id,name,content,at}`；鉴权与台账完全同口径（白名单 Origin 免令牌，其余须 `x-ledger-token`）。
+
+| 方法与路径 | 说明 |
+| --- | --- |
+| `GET /messages` | 返回 `{ok:true,messages:[...]}`；带 `?since=<id>` 时只回 id 更大的增量，前端轮询用 |
+| `POST /messages` | body `{name,content}`，服务端生成数字 `id`/`at`；name 空回落「同学」、截断 20，content trim 后空回 400、截断 400；返回 `{ok:true,message:{...}}` |
+| `DELETE /messages/:id` | 留言管理删除，不存在回 404；返回 `{ok:true}` |
+
 ## 本地自测
 
 ```powershell
@@ -71,4 +81,5 @@ node index.js
 ## 边界与未做
 
 - **已上线（2026-12-01）**：函数 `classCloudHttp` 挂 `/proxy2`，五家纯 Key 已配、`/pool` 与 `/chat` SSE 实测通过；主站 `AI_BACKEND_STREAM` / `BACKEND_STREAM` 已填新函数地址。旧事件函数 `proxy` 保留整段兜底，常量清空即回退。`AI_POOL` 未通过 CLI 下发（JSON 串被二次解析报错），走代码内置默认池；详见 DEPLOY.md。
-- **台账/归档写回（#189，已上线）**：`ledger.js` 挂 `/ledger`、`/handover`，存储 mem/tcb 双实现。写回鉴权两档：白名单 Origin（本站 / 本机调试）免令牌放行；其余来源仍须带正确 `x-ledger-token`，令牌留作外部直连备用。
+- **台账/归档写回（#189，已上线）**：`ledger.js` 挂 `/ledger`、`/handover`，存储 mem/tcb双实现。写回鉴权两档：白名单 Origin（本站 / 本机调试）免令牌放行；其余来源仍须带正确 `x-ledger-token`，令牌留作外部直连备用。
+- **门户群聊（已上线）**：`messages.js` 挂 `/messages`，集合 `messages` 与 `ledger`/`handover` 一并在 `TcbStore` 启动时 ensure 建表。静态站无 WebSocket，前端每 3.5s 带 `since` 轮询增量、页面隐藏暂停，约 3 秒内可见；昵称存 `localStorage`，无登录态、不区分自己/他人气泡。`DELETE /messages/:id` 供留言管理，前端暂不暴露删除按钮。
