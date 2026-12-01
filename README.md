@@ -69,8 +69,14 @@
 │   └── cloudbase-wps/    # 历史试错：早期 Cloudbase 换端方案
 ├── tools/
 │   └── lan-chat/         # 局域网聊天室：零依赖 Node 中继 server.js + public/index.html，同 WiFi 多人临时沟通；data.json 运行时落盘、gitignore 不入库
+├── scripts/
+│   └── health-check.js   # 零依赖静态健康检查：内联脚本编译/本地 JS 语法/资源引用/锚点/重复 id/调试残留/XSS 转义/数据数组完整性；node scripts/health-check.js，有问题退出码 1
 └── README.md
 ```
+
+## 本地健康检查（开发回归）
+
+提交前可跑 `node scripts/health-check.js`，零依赖、仅用 Node 标准库，覆盖内联脚本编译、本地 JS 语法、资源引用、页内锚点、重复 id、调试残留、用户输入转义（XSS）与关键数据数组完整性；有真实问题时退出码 1。仓库已配 `.github/workflows/health-check.yml`，每次 push / PR 自动跑同一检查。JS 模板拼接、hash 路由、历史试错目录等已知误报已在脚本内过滤。
 
 `index.html` 自包含，单独把这个文件发给别人也能双击打开用。PWA 相关文件只在 `https` 下生效，`file://` 双击打开时会被浏览器忽略，不影响页面本身。
 
