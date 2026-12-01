@@ -38,17 +38,28 @@ self.addEventListener("fetch", function (e) {
   if (url.pathname.indexOf("/pet/") !== -1) return;
   if (url.pathname.indexOf("/ai-lab/tts-assets/") !== -1) return;
 
-  e.respondWith(
-    fetch(req).then(function (res) {
-      if (res && res.status === 200 && res.type === "basic") {
-        const copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put(req, copy); });
-      }
-      return res;
-    }).catch(function () {
-      return caches.match(req).then(function (hit) {
-        return hit || caches.match("./index.html");
-      });
-    })
-  );
+  /* 网络成功则放行并把副本写入缓存（原始请求不取消，超时回退后它仍会完成并更新缓存）。 */
+  const networkFetch = fetch(req).then(function (res) {
+    if (res && res.status === 200 && res.type === "basic") {
+      const copy = res.clone();
+      caches.open(CACHE).then(function (c) { c.put(req, copy); });
+    }
+    return res;
+  });
+
+  const fallback = function () {
+    return caches.match(req).then(function (hit) {
+      return hit || caches.match("./index.html");
+    });
+  };
+
+  if (req.mode === "navigate") {
+    /* 弱网挂起时导航请求最多等 4 秒，超时先吃缓存避免长时间白屏；后台网络响应仍会写缓存。 */
+    const timeout = new Promise(function (_, reject) {
+      setTimeout(function () { reject(new Error("network timeout")); }, 4000);
+    });
+    e.respondWith(Promise.race([networkFetch, timeout]).catch(fallback));
+  } else {
+    e.respondWith(networkFetch.catch(fallback));
+  }
 });
