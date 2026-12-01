@@ -29,6 +29,10 @@
  * 每来源每天 40 次、单条 400 字；余额不足只报错，不静默转付费模型。
  */
 
+const ledgerMod = require("./ledger");
+// 台账/归档 service 单例：LEDGER_STORAGE=mem 走内存（默认/本地），tcb 走 node-sdk 集合
+const ledgerService = ledgerMod.createLedgerService(ledgerMod.createStore());
+
 const SF_KEY_FALLBACK = ""; // 想直接写死就填 sk-…，留空则读环境变量
 
 /* ── 免费额度池：多家排队，谁还能用就用谁（与旧事件函数同口径） ── */
@@ -355,6 +359,11 @@ const server = require("node:http").createServer(async function (req, res) {
     }
     if (path.indexOf("/chat") >= 0) {
       return await handleChatStream(req, res, origin, cors);
+    }
+    if (path.indexOf("/ledger") === 0 || path.indexOf("/handover") === 0) {
+      return ledgerMod.handleLedger({
+        req, res, url, readBody, sendJson, cors, service: ledgerService
+      });
     }
     return sendJson(res, 404, { e: "not found" }, cors);
   } catch (e) {

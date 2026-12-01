@@ -75,17 +75,20 @@ for (const f of allFiles) {
 /* 3. 调试残留：服务端启动日志（lan-chat/server.js）允许 console，其余自写代码不允许 */
 const ALLOW_CONSOLE = [
   path.join(ROOT, "tools/lan-chat/server.js"),
-  path.join(ROOT, "tools/lan-chat/smoke-test.js")
+  path.join(ROOT, "tools/lan-chat/smoke-test.js"),
+  path.join(ROOT, "proxy/tcb-http/index.js")
 ];
 const DEBUG_RE = /console\.log|debugger|TODO|FIXME/;
 for (const f of allFiles) {
   if (!/\.(html|js)$/.test(f) || SKIP_JS.test(f)) continue;
   if (f.startsWith(path.join(ROOT, "scripts") + path.sep)) continue; // 检查工具自身豁免
-  if (/proxy[\\/](tcb|cloudbase-wps|deno|netlify)/.test(f)) continue; // 历史试错留档
+  if (/proxy[\\/](tcb|cloudbase-wps|deno|netlify)([\\/]|$)/.test(f)) continue; // 历史试错留档（tcb-http 不排除）
+  const isTestFile = /\.test\.js$/.test(f);
   const lines = fs.readFileSync(f, "utf8").split("\n");
   lines.forEach((line, i) => {
     if (!DEBUG_RE.test(line)) return;
-    if (ALLOW_CONSOLE.includes(f) && /console\.log/.test(line) && !/debugger|TODO|FIXME/.test(line)) return;
+    const onlyConsole = /console\.log/.test(line) && !/debugger|TODO|FIXME/.test(line);
+    if (onlyConsole && (ALLOW_CONSOLE.includes(f) || isTestFile)) return;
     note("调试残留", `${path.relative(ROOT, f)}:${i + 1} ${line.trim().slice(0, 80)}`);
   });
 }

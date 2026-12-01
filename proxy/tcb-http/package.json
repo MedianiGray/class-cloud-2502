@@ -1,11 +1,15 @@
 {
   "name": "class-cloud-http",
-  "description": "班级云库 · HTTP（Web）云函数：AI 代理流式（SSE）转发 + 额度池状态自查",
+  "description": "班级云库 · HTTP（Web）云函数：AI 代理流式（SSE）转发 + 额度池状态自查 + 台账/归档在线存储",
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "start": "node index.js"
+    "start": "node index.js",
+    "test": "node ledger.test.js && node ledger.http.test.js"
   },
   "author": "MedianiGray",
-  "license": "Apache-2.0"
+  "license": "Apache-2.0",
+  "optionalDependencies": {
+    "@cloudbase/node-sdk": "^4.2.1"
+  }
 }
