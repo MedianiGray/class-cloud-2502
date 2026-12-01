@@ -2940,7 +2940,11 @@ async function cloudLedgerPull(){
     if (!r.ok) return;
     const d = await r.json();
     if (d && Array.isArray(d.ledger)) {
-      ledgerCache = d.ledger;
+      // 云端为主；本机独有的未上云条目追加保留，避免启动拉取冲掉纯本地记录
+      const remote = d.ledger;
+      const remoteIds = new Set(remote.map(function(x){ return String(x.id); }));
+      const extra = ledgerCache.filter(function(x){ return !remoteIds.has(String(x.id)); });
+      ledgerCache = remote.concat(extra);
       store.set(LEDGER_KEY, JSON.stringify(ledgerCache));
       if (document.getElementById("ledgerList")) renderLedger();
     }
@@ -3116,7 +3120,8 @@ async function cloudHandoverPull(){
     if (!r.ok) return;
     const d = await r.json();
     if (d && d.handover) {
-      handoverCache = d.handover;
+      // 云端勾选为准；本机未上云的勾选并集保留，避免拉取冲掉纯本地记录
+      handoverCache = Object.assign({}, handoverCache, d.handover);
       store.set(HANDOVER_KEY, JSON.stringify(handoverCache));
       if (document.getElementById("handoverList")) renderArchive();
     }
