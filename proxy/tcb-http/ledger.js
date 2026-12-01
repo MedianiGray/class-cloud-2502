@@ -37,7 +37,8 @@ function createMemStore() {
       return next;
     },
     async remove(coll, id) { return table(coll).delete(String(id)); },
-    async upsert(coll, doc) { table(coll).set(String(doc.id), doc); return doc; }
+    async upsert(coll, doc) { table(coll).set(String(doc.id), doc); return doc; },
+    async replace(coll, doc) { table(coll).set(String(doc.id), doc); return doc; }
   };
 }
 
@@ -50,26 +51,55 @@ function createTcbStore() {
   const db = app.database();
   const _ = db.command;
 
+  // 惰性建集合：函数运行角色若有管理权限则首次访问自动建表；
+  // 已存在或无权限都吞掉错误，交由后续读写把真实状态暴露出来，不阻断启动。
+  let ensurePromise = null;
+  function ensure() {
+    if (!ensurePromise) {
+      ensurePromise = (async () => {
+        for (const coll of ["ledger", "handover"]) {
+          try {
+            if (typeof db.createCollection === "function") await db.createCollection(coll);
+          } catch (e) {
+            /* 集合已存在 / 角色无建表权限：忽略，回退到控制台手动建集合 */
+          }
+        }
+      })();
+    }
+    return ensurePromise;
+  }
+
   return {
     kind: "tcb",
     async all(coll) {
+      await ensure();
       const MAX = 1000;
       const res = await db.collection(coll).limit(MAX).get();
       return res.data || [];
     },
-    async insert(coll, doc) { await db.collection(coll).add(doc); return doc; },
+    async insert(coll, doc) { await ensure(); await db.collection(coll).add(doc); return doc; },
     async update(coll, id, patch) {
+      await ensure();
       const res = await db.collection(coll).where({ id: String(id) }).update(patch);
       return res.updated ? patch : null;
     },
     async remove(coll, id) {
-      const res = await db.collection(coll).where({ id: String(id) }).delete();
+      await ensure();
+      const res = await db.collection(coll).where({ id: String(id) }).remove();
       return (res.deleted || 0) > 0;
     },
     async upsert(coll, doc) {
+      await ensure();
       const exist = await db.collection(coll).where({ id: String(doc.id) }).get();
       if ((exist.data || []).length) await db.collection(coll).where({ id: String(doc.id) }).update(doc);
       else await db.collection(coll).add(doc);
+      return doc;
+    },
+    // 单文档整体替换：update 对嵌套对象是合并语义，清空子键需先删后插。
+    async replace(coll, doc) {
+      await ensure();
+      await db.collection(coll).where({ id: String(doc.id) }).remove();
+      await db.collection(coll).add(doc);
       return doc;
     }
   };
@@ -136,7 +166,7 @@ function createLedgerService(store) {
           if (map[k]) clean[String(k)] = true;
         }
       }
-      await store.upsert("handover", { id: "singleton", map: clean });
+      await store.replace("handover", { id: "singleton", map: clean });
       return clean;
     }
   };

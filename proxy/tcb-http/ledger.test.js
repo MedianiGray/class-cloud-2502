@@ -61,6 +61,9 @@ async function test(name, fn) {
     assert.deepStrictEqual(saved, { 1: true, 3: true });
     const got = await svc.getHandover();
     assert.deepStrictEqual(got, { 1: true, 3: true });
+    // 再次保存空 map：整体替换后旧勾选必须清空，不残留子键
+    await svc.saveHandover({});
+    assert.deepStrictEqual(await svc.getHandover(), {});
   });
 
   await test("初始归档为空对象", async () => {
