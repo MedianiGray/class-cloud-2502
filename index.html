@@ -1744,10 +1744,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
       <div class="task-h"><span class="task-t">10 · 局域网聊天室</span><span class="task-meta">同 WiFi 多人 · 需启动中继</span></div>
       <div class="task-b">
         <p>同一 WiFi / 局域网内临时凑一起聊：在一台电脑跑零依赖中继脚本，其他人浏览器开它的局域网地址收发消息。消息只存在中继机器，不接公网、不做账号；适合课间、实训课临时分组沟通，正式通知仍走班群或官方渠道。</p>
-        <div class="link-acts">
-          <a class="btn btn-sm" href="tools/lan-chat/public/index.html">打开聊天页面</a>
-        </div>
-        <p style="font-size:12.5px;color:var(--ink3);margin:12px 0 0">Pages 这个静态页本身连不到中继，需先在一台电脑的仓库目录跑 <span class="mono">node tools/lan-chat/server.js</span>，再用终端打印的 <span class="mono">http://&lt;中继机IP&gt;:8788/</span> 打开；不发密码、身份证、成绩等敏感信息，也别把端口暴露到公网。步骤与边界见 <span class="mono">tools/lan-chat/README.md</span>。</p>
+        <p style="font-size:12.5px;color:var(--ink3);margin:12px 0 0">Pages 这个静态页本身连不到中继，也不单独挂页面入口——需先在一台电脑的仓库目录跑 <span class="mono">node tools/lan-chat/server.js</span>，再用终端打印的 <span class="mono">http://&lt;中继机IP&gt;:8788/</span> 打开；不发密码、身份证、成绩等敏感信息，也别把端口暴露到公网。步骤与边界见 <span class="mono">tools/lan-chat/README.md</span>。</p>
       </div>
     </div>
   </div>
