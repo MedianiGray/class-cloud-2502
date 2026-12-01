@@ -58,6 +58,16 @@ Compress-Archive index.js,package.json,scf_bootstrap deploy.zip
 
 `AI_POOL` 一旦存在即整体覆盖默认池；只配 `SF_KEY` 单家即可先跑通兜底。
 
+**授权后用 CLI 核对旧函数现有 Key（路线 B/C 登录态下）**：
+
+```bash
+tcb fn list -e class-cloud-d0gpmd6vg58eab7aa          # 找旧事件函数名（线上 /proxy）
+tcb fn detail <旧函数名> --json                        # 看现有配置与环境变量
+tcb config pull fn <旧函数名> -o /tmp/old-fn.json       # 拉旧配置到本地对照
+```
+
+> 环境变量在 `detail/pull` 里是否明文返回取决于平台（可能脱敏）；拿不到明文的，回控制台旧函数环境变量页逐项抄到新函数。本机不存任何 Key 明文。
+
 ## 5. 挂 HTTP 访问路径、拿地址
 
 - HTTP 访问服务 / 触发器给新函数配挂载路径，如 `/proxy2`。
