@@ -85,7 +85,7 @@
 | --- | --- | --- |
 | 在线收集 / 共享台账 / 云端归档 | 本机台账、导出 JSON 已上线；读写已收口在 `ledgerItems` / `saveLedger`、`handoverDoneMap` / `saveHandover` 四个函数，云端只换这四个为适配器，渲染层不动 | 多人在线汇总、云端写回与归档，需云数据库 / 表单服务 |
 | 额度池健康度排序 / 用量可见 | 健康度字段（usable/cooledUntil/why/fails）后端池接口已回；今日次数/限额（today/limit）已在 HTTP 函数 `/pool` 落地并对接前端展示；旧事件函数不回该字段，判空兼容。**已上线（2026-12-01）**：新函数 `classCloudHttp` 五家 hasKey/usable=true，前端 `BACKEND_STREAM` 已指向新函数根路径，设置框读新函数 today/limit | 用量为本函数本地计数（非服务商账单余额）；服务商账单余额接口现两家 404 |
-| 代理流式（SSE）透传 | **已上线（2026-12-01）**：HTTP 函数 `classCloudHttp` 经 CLI 部署、挂网关 `/proxy2`，SSE 分块 + `done:true` 实测通过；主站 `AI_BACKEND_STREAM` 已填 `<根>/chat`、`BACKEND_STREAM` 已填 `<根>`，前端 reader 流式接通；旧事件函数 `proxy` 保留作整段兜底，常量清空即回退 | 旧 `proxy` 仍是**事件函数**形态（整段缓冲、不支持 SSE），保留兜底不删；新函数为 Web（HTTP）函数，Node 原生 http 监听 9000，类型创建后不可与事件函数互转。环境变量只配五家纯 Key（SF/BL/QF/MS/AI）；`AI_POOL` 未配，走代码内置默认池（与旧池定义等价）——CLI 3.9.5 会把形似 JSON 的 `AI_POOL` 字符串二次解析成数组、后端报 Value 类型非 string，故暂不在 CLI 侧下发该变量 |
+| 代理流式（SSE）透传 | **已上线（2026-12-01）**：HTTP 函数 `classCloudHttp` 经 CLI 部署、挂网关 `/proxy2`，SSE 分块 + `done:true` 实测通过；主站 `AI_BACKEND_STREAM` 已填 `<根>/chat`、`BACKEND_STREAM` 已填 `<根>`，前端 reader 流式接通；ai-lab 云端实验页代理模式同步接新函数，按 SSE 帧（`{p}`/`{t}`/`{done}`）逐块渲染，旧整段 `{d}` 返回仍作兼容兜底，本地存旧默认地址自动升级；旧事件函数 `proxy` 保留作整段兜底，常量清空即回退 | 旧 `proxy` 仍是**事件函数**形态（整段缓冲、不支持 SSE），保留兜底不删；新函数为 Web（HTTP）函数，Node 原生 http 监听 9000，类型创建后不可与事件函数互转。环境变量只配五家纯 Key（SF/BL/QF/MS/AI）；`AI_POOL` 未配，走代码内置默认池（与旧池定义等价）——CLI 3.9.5 会把形似 JSON 的 `AI_POOL` 字符串二次解析成数组、后端报 Value 类型非 string，故暂不在 CLI 侧下发该变量 |
 | 识图真机 / 云端 TTS | 前端 `image_url` 格式、本机系统语音朗读、浏览器本地神经音（sanoTTS）已有 | 真机看懂需多模态 VL 额度；更高质量自然音色需云端 TTS 额度 |
 
 ### 云端三条线 · 本人控制台操作引导（条件到位时照做）

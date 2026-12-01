@@ -268,7 +268,7 @@ html[data-theme="dark"] .field input[type=range]::-webkit-slider-thumb{backgroun
 
     <div class="field" id="proxyField">
       <label for="proxyUrl">代理地址（/chat）</label>
-      <input id="proxyUrl" type="text" placeholder="https://你的云函数地址/proxy/chat" autocomplete="off">
+      <input id="proxyUrl" type="text" placeholder="https://你的云函数地址/.../chat" autocomplete="off">
       <div class="hint">沿用班级站那台腾讯云开发函数即可；代理负责换 Key、轮换额度，前端拿不到密钥。</div>
     </div>
 
@@ -381,7 +381,7 @@ html[data-theme="dark"] .field input[type=range]::-webkit-slider-thumb{backgroun
 
   var defaults = {
     mode: "proxy",
-    proxyUrl: "https://class-cloud-d0gpmd6vg58eab7aa-1533844902.ap-shanghai.app.tcloudbase.com/proxy/chat",
+    proxyUrl: "https://class-cloud-d0gpmd6vg58eab7aa.service.tcloudbase.com/proxy2/chat",
     baseUrl: "https://api.deepseek.com",
     model: "deepseek-chat",
     apiKey: "",
@@ -420,10 +420,14 @@ html[data-theme="dark"] .field input[type=range]::-webkit-slider-thumb{backgroun
     { t: "严谨正式", v: "回答严谨有条理，先结论后说明；不确定的信息明确标注，不臆测；用规范书面语。" }
   ];
 
+  /* 旧事件函数整段链路地址；本地仍存该默认值时升级到新流式函数，不改本人手填的其他地址 */
+  var LEGACY_PROXY = "https://class-cloud-d0gpmd6vg58eab7aa-1533844902.ap-shanghai.app.tcloudbase.com/proxy/chat";
   function loadCfg(){
     var cfg = {};
     try { cfg = JSON.parse(localStorage.getItem(LS) || "{}") || {}; } catch(e){}
-    return Object.assign({}, defaults, cfg);
+    cfg = Object.assign({}, defaults, cfg);
+    if (cfg.proxyUrl === LEGACY_PROXY) cfg.proxyUrl = defaults.proxyUrl;
+    return cfg;
   }
   function saveCfg(cfg){
     try { localStorage.setItem(LS, JSON.stringify(cfg)); } catch(e){}
@@ -894,13 +898,48 @@ html[data-theme="dark"] .field input[type=range]::-webkit-slider-thumb{backgroun
     return msgs;
   }
 
-  async function callProxy(msgs){
-    if (!cfg.proxyUrl) throw new Error("代理地址没填：去设置里填 /proxy/chat 地址");
+  async function callProxy(msgs, onDelta){
+    if (!cfg.proxyUrl) throw new Error("代理地址没填：去设置里填代理对话地址");
     var r = await fetch(cfg.proxyUrl, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ messages: msgs, effort: "medium" })
     });
+
+    /* 新流式函数回 text/event-stream（帧 {p}/{t}/{e}/{done}）；旧事件函数回整段 JSON {d}。按 content-type 分流，两种都兼容。 */
+    var ct = r.headers.get("content-type") || "";
+    if (ct.indexOf("text/event-stream") >= 0){
+      if (!r.body || !r.body.getReader){
+        var d0 = await r.json().catch(function(){ return {}; });
+        if (!r.ok) throw new Error(d0.e || ("代理返回 " + r.status));
+        if (!d0.d) throw new Error(d0.e || "代理没有返回内容");
+        return String(d0.d).trim();
+      }
+      var reader = r.body.getReader();
+      var decoder = new TextDecoder();
+      var full = "", buf = "", ended = false;
+      while (!ended){
+        var chunk = await reader.read();
+        if (chunk.done) break;
+        buf += decoder.decode(chunk.value, { stream: true });
+        var lines = buf.split("\n");
+        buf = lines.pop();
+        for (var i = 0; i < lines.length; i++){
+          var line = lines[i].trim();
+          if (!line || line.indexOf("data:") !== 0) continue;
+          var payload = line.slice(5).trim();
+          if (!payload || payload === "[DONE]") continue;
+          var j;
+          try { j = JSON.parse(payload); } catch(e){ continue; }
+          if (j.e) throw new Error(j.e);
+          if (j.t){ full += j.t; onDelta && onDelta(full); }
+          if (j.done){ ended = true; break; }
+        }
+      }
+      if (!full.trim()) throw new Error("代理没有返回内容");
+      return full.trim();
+    }
+
     var d = {};
     try { d = await r.json(); } catch(e){}
     if (!r.ok) throw new Error(d.e || ("代理返回 " + r.status));
@@ -957,9 +996,7 @@ html[data-theme="dark"] .field input[type=range]::-webkit-slider-thumb{backgroun
 
   async function runRequest(msgs, onDelta){
     if (cfg.mode === "proxy"){
-      var reply = await callProxy(msgs);
-      onDelta && onDelta(reply);
-      return reply;
+      return await callProxy(msgs, onDelta);
     }
     return await callDirectStream(msgs, onDelta);
   }
