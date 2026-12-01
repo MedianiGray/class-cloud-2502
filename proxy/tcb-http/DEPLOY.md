@@ -63,6 +63,24 @@ Compress-Archive index.js,package.json,scf_bootstrap deploy.zip
 - 拿到完整根地址，形如 `https://<env>-<id>.ap-shanghai.app.tcloudbase.com/proxy2`。
 - 函数内只认 `/pool`、`/chat` 两条路由，平台会剥掉挂载前缀。
 
+## 5b. 路线 B：CloudBase CLI 声明式部署（可选，替代第 2–5 步手动点控制台）
+
+函数形态、运行时、网关路径、匿名访问已固化在同目录 `cloudbaserc.json`（函数名 `classCloudHttp`、`type: HTTP`、Node 18.15、超时 60s、内存 256MB、`public: true`、`gatewayPath: /proxy2`、无第三方依赖）。首次部署即由 CLI 创建函数并配好访问。
+
+1. 本机装 Node 18+，全局安装 CLI：`npm i -g @cloudbase/cli`。
+2. 在腾讯云 **访问管理 → API 密钥管理** 获取 `SecretId` / `SecretKey`（本人操作，不入仓库）。
+3. 登录：`tcb login --apiKeyId <SecretId> --apiKey <SecretKey>`。
+4. 进入函数目录部署：
+
+```bash
+cd proxy/tcb-http
+tcb fn deploy classCloudHttp --force --yes -e class-cloud-d0gpmd6vg58eab7aa
+```
+
+5. 部署完成拿到根地址（同第 5 步，`/proxy2`）；环境变量仍按第 4 步在控制台配六组 Key。
+
+> 口径：模型 Key 不写进 `cloudbaserc.json`、不进 GitHub Secrets。CLI 2.12.0 以下版本部署会**覆盖**线上环境变量，旧版需先把六组 Key 同步进配置；稳妥做法是 Key 留在控制台，CI 只更新代码。GitHub Actions 自动流水线待函数在控制台建好、确有迭代部署需求后再补，当前仓库未配置。
+
 ## 6. 地址填回主站（改两行常量，推送）
 
 文件 `index.html`：

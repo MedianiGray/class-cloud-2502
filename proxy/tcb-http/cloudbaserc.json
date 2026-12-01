@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.cloudbase.net/cli/cloudbaserc.schema.json",
+  "envId": "class-cloud-d0gpmd6vg58eab7aa",
+  "functionRoot": ".",
+  "functions": [
+    {
+      "name": "classCloudHttp",
+      "type": "HTTP",
+      "dir": ".",
+      "runtime": "Nodejs18.15",
+      "timeout": 60,
+      "memorySize": 256,
+      "installDependency": false,
+      "public": true,
+      "gatewayPath": "/proxy2",
+      "ignore": ["*.md", "deploy.zip"]
+    }
+  ]
+}

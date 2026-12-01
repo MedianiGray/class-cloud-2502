@@ -13,6 +13,8 @@
 | `index.js` | 服务入口：`GET /pool` 池状态自查；`POST /chat` SSE 流式对话 |
 | `package.json` | 包描述，CommonJS 入口 `index.js` |
 | `scf_bootstrap` | 启动脚本，无扩展名、LF 换行，内容 `#!/bin/bash` + `node index.js`，需可执行权限 |
+| `cloudbaserc.json` | CLI 声明式部署配置：函数名 / HTTP 类型 / 运行时 / 网关路径 `/proxy2` / 匿名访问；不含模型 Key |
+| `DEPLOY.md` | 手动控制台与 CLI 两条部署路线的逐步操作单、环境变量表、验收与排障 |
 
 ## 路由契约
 

@@ -61,7 +61,7 @@
 │   └── mobile-preview.zip # 历史遗留：UA 切换桥扩展，未挂门面入口，勿删
 ├── proxy/
 │   ├── tcb/index.js      # 现行：腾讯云开发云函数（/proxy/chat 对话兜底；/proxy/wps 换端代取当前未启用）
-│   ├── tcb-http/         # 待部署：HTTP（Web）云函数，AI 代理 SSE 流式；代码包已本地骨架自测，主站 reader 已前置，待控制台新建部署（见其 README）
+│   ├── tcb-http/         # 待部署：HTTP（Web）云函数，AI 代理 SSE 流式；代码包已本地骨架自测，主站 reader 已前置；含 cloudbaserc.json（CLI 声明式配置）与 DEPLOY.md（手动/CLI 两条路线）
 │   ├── wps-proxy.js      # 历史试错：Cloudflare Worker，未启用
 │   ├── pet-ai.js         # 历史试错：桌宠对话后端，未启用
 │   ├── deno/             # 历史试错：Deno Deploy，停注册，未启用
