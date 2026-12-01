@@ -79,7 +79,20 @@ tcb fn deploy classCloudHttp --force --yes -e class-cloud-d0gpmd6vg58eab7aa
 
 5. 部署完成拿到根地址（同第 5 步，`/proxy2`）；环境变量仍按第 4 步在控制台配六组 Key。
 
-> 口径：模型 Key 不写进 `cloudbaserc.json`、不进 GitHub Secrets。CLI 2.12.0 以下版本部署会**覆盖**线上环境变量，旧版需先把六组 Key 同步进配置；稳妥做法是 Key 留在控制台，CI 只更新代码。GitHub Actions 自动流水线待函数在控制台建好、确有迭代部署需求后再补，当前仓库未配置。
+> 口径：模型 Key 不写进 `cloudbaserc.json`、不进 GitHub Secrets。CLI 2.12.0 以下版本部署会**覆盖**线上环境变量，旧版需先把六组 Key 同步进配置；稳妥做法是 Key 留在控制台，CI 只更新代码。
+
+### 路线 C：GitHub Actions 自动部署（骨架已前置）
+
+仓库 `.github/workflows/deploy-http-fn.yml` 已备好流水线：函数代码变动推到 `main` 时，Runner 装 CloudBase CLI → 登录 → `tcb fn deploy classCloudHttp`，配置取自 `cloudbaserc.json`。
+
+1. 仓库 **Settings → Secrets and variables → Actions** 建三个 Secret：
+   - `TCB_SECRET_ID`：腾讯云 SecretId
+   - `TCB_SECRET_KEY`：腾讯云 SecretKey
+   - `TCB_ENV_ID`：环境 ID（可留空，取 `cloudbaserc.json` 内置的 `class-cloud-d0gpmd6vg58eab7aa`）
+2. Secret 未填时，部署步骤自动判空跳过，不产生失败记录；填好后下次 push 即自动部署。
+3. 模型 Key 仍在云函数控制台环境变量配，不进 Secret；首次部署创建函数后，按第 4 步补六组变量。
+
+> 流水线骨架未经 Runner 实跑（沙箱无凭据、npm 镜像不通）；首次触发若有命令/参数差异，看 Actions 日志对照 `tcb fn deploy` 文档微调。
 
 ## 6. 地址填回主站（改两行常量，推送）
 
