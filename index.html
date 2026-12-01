@@ -77,7 +77,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .icon-btn:hover{background:var(--paper2);color:var(--ink)}
 
 /* ---------- 视图 ---------- */
-.view{display:none;padding:30px 0 64px}
+.view{display:none;padding:24px 0 44px}
 .view.on{display:block}
 /* 合并成两页后：同组的分区首尾相接，用一条细线和缩小的一级标题分开 */
 .view{scroll-margin-top:64px}
@@ -113,7 +113,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 html.is-embed .envbar{display:none}
 .page-head{margin-bottom:26px}
 .page-h1{font-size:clamp(24px,5.4vw,38px);font-weight:700;letter-spacing:-.025em;line-height:1.2}
-.page-lead{font-size:14.5px;color:var(--ink2);max-width:56ch;margin-top:9px}
+.page-lead{font-size:14px;color:var(--ink2);max-width:56ch;margin-top:7px}
 
 /* ---------- Hero ---------- */
 .hero{display:grid;gap:26px;margin-bottom:34px}
@@ -136,11 +136,11 @@ html.is-embed .envbar{display:none}
 .seg.shared{background:var(--amber);border-bottom-color:var(--amber);height:100%}
 
 /* ---------- 双入口 ---------- */
-.entries{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:38px}
-.entry{background:var(--card);padding:22px 20px 20px;display:flex;flex-direction:column;gap:8px;transition:background .16s;text-align:left;width:100%}
+.entries{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:26px}
+.entry{background:var(--card);padding:18px 18px 16px;display:flex;flex-direction:column;gap:7px;transition:background .16s;text-align:left;width:100%}
 .entry:hover{background:#fff}
 .entry-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--ink3)}
-.entry-t{font-size:20px;font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.entry-t{font-size:17px;font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
 .entry-d{font-size:13.5px;color:var(--ink2);flex:1}
 .entry-go{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--green);margin-top:4px}
 
@@ -462,8 +462,8 @@ iframe.preview{width:100%;height:440px;border:0;display:block;background:#fff}
 .link-acts a.btn{display:inline-flex}
 
 /* ---------- 学校门户 ---------- */
-.portal-group{margin-bottom:34px}
-.group-h{display:flex;align-items:baseline;gap:10px;margin-bottom:2px;padding-bottom:10px;border-bottom:1px solid var(--line2)}
+.portal-group{margin-bottom:24px}
+.group-h{display:flex;align-items:baseline;gap:10px;margin-bottom:2px;padding-bottom:8px;border-bottom:1px solid var(--line2)}
 .group-h h3{font-size:15px;font-weight:700;letter-spacing:-.01em}
 .group-h span{font-size:12px;color:var(--ink3)}
 .portal-list{display:grid;gap:0}
@@ -622,7 +622,7 @@ body::after{width:40vw;height:40vw;right:-12vw;top:16vh;background:rgba(46,83,72
 .ai-g,.p-list{overflow:hidden}
 .entries{background:transparent;border:0;box-shadow:none;gap:14px}
 .view:not(.folded) > .wrap > .fold-head{background:transparent;border-color:transparent;box-shadow:none}
-.entry{padding:24px 22px 22px;transition:transform .18s,box-shadow .18s,background .18s}
+.entry{padding:18px 18px 16px;transition:transform .18s,box-shadow .18s,background .18s}
 .entry:hover{background:#fff;transform:translateY(-2px);box-shadow:var(--sh-3)}
 .shared-card{padding:20px 20px 18px}
 .shared-card::before{width:4px}
@@ -658,19 +658,19 @@ body::after{width:40vw;height:40vw;right:-12vw;top:16vh;background:rgba(46,83,72
 ::-webkit-scrollbar-track{background:transparent}
 
 /* ---------- 首页：工具型首屏（三处入口，去掉展览式统计） ---------- */
-.home-lead{margin:6px 0 22px}
-.home-lead h1{font-size:clamp(26px,6.4vw,40px);font-weight:700;letter-spacing:-.03em;line-height:1.18}
+.home-lead{margin:4px 0 16px}
+.home-lead h1{font-size:clamp(24px,5.4vw,32px);font-weight:700;letter-spacing:-.03em;line-height:1.18}
 .home-lead h1 em{font-style:normal;color:var(--warm2)}
-.home-lead p{font-size:14px;color:var(--ink2);margin-top:10px;max-width:52ch}
-.quick-grid{display:grid;gap:12px;margin:0 0 26px}
+.home-lead p{font-size:14px;color:var(--ink2);margin-top:8px;max-width:52ch}
+.quick-grid{display:grid;gap:12px;margin:0 0 18px}
 @media (min-width:720px){.quick-grid{grid-template-columns:1fr}}
-.quick{display:flex;flex-direction:column;gap:5px;text-align:left;padding:20px 18px 18px;background:#fff;
+.quick{display:flex;flex-direction:column;gap:5px;text-align:left;padding:16px 18px 15px;background:#fff;
   border:1px solid rgba(198,182,166,.42);border-radius:var(--r-lg);box-shadow:var(--sh-2);
   transition:transform .18s,box-shadow .18s,border-color .18s}
 .quick:hover{transform:translateY(-2px);box-shadow:var(--sh-3);border-color:rgba(62,125,95,.45)}
 .quick:active{transform:translateY(0)}
 .quick .q-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--warm2);text-transform:uppercase}
-.quick .q-t{font-size:19px;font-weight:700;letter-spacing:-.02em;color:var(--ink);line-height:1.3}
+.quick .q-t{font-size:17px;font-weight:700;letter-spacing:-.02em;color:var(--ink);line-height:1.3}
 .quick .q-d{font-size:13px;color:var(--ink2);line-height:1.5}
 
 /* 学号直达条：记住一次，下次一键到自己的库 */
@@ -693,7 +693,7 @@ body::after{width:40vw;height:40vw;right:-12vw;top:16vh;background:rgba(46,83,72
 .line-link .ll-arrow{margin-left:auto;color:var(--warm2);font-size:13px}
 
 /* 次要路口：一排小胶囊，靠边不抢戏 */
-.mini-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.mini-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .mini-nav a,.mini-nav button{display:inline-flex;align-items:baseline;gap:7px;padding:8px 13px;border-radius:999px;
   background:rgba(255,255,255,.6);border:1px solid rgba(198,182,166,.4);color:var(--ink2);
   font-size:12.5px;line-height:1.3;text-decoration:none;cursor:pointer;font-family:inherit;
@@ -1183,7 +1183,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
   <div class="wrap">
     <div class="page-head">
       <h1 class="page-h1">班级云库</h1>
-      <p class="page-lead">共享库在前，成员文件夹在后。名册不含姓名，用<b>学号后三位</b>或端口序号定位自己那一格；共享库可直接点「预览」在浏览器窗口里看，点成员卡可查看详情、复制链接。</p>
+      <p class="page-lead">名册不含姓名，按<b>学号后三位</b>或序号定位自己那一格；成员卡可预览、复制链接。</p>
       <p class="page-note dev-note"></p>
     </div>
 
@@ -1247,7 +1247,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
   <div class="wrap">
     <div class="page-head">
       <h1 class="page-h1">学校入口</h1>
-      <p class="page-lead">校内办事入口、官网和 FTP 仓库，按「要不要先连校内网」分成两组。资源站（知网、理论库、文库那些）在资料库里。校外一律先走 VPN，否则内网系统打不开。</p>
+      <p class="page-lead">按是否要先连校内网分两组；校外先走 VPN，内网系统才打得开。资源站在资料库里。</p>
     </div>
 
     <div class="portal-alert">
@@ -1274,7 +1274,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
   <div class="wrap">
     <div class="page-head">
       <h1 class="page-h1">资料库</h1>
-      <p class="page-lead">两块：上面是三个 WPS 源库（专业学习、学校事宜、共享社区），下面是学校资源访问控制系统里那 23 个资源站。想看手机版式就点「扫码」，要单独开一页就点「在 WPS 中打开」。</p>
+      <p class="page-lead">上排三个 WPS 源库，下排 23 个校内资源站；扫码看手机版，「在 WPS 中打开」单独成页。</p>
     <p class="page-note dev-note"></p>
 
     </div>
@@ -1300,7 +1300,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
   <div class="wrap">
     <div class="page-head">
       <h1 class="page-h1">写材料</h1>
-      <p class="page-lead">班级常用文书与活动配套表的骨架和填写要点：通知、新闻稿、总结、申请书、活动方案，以及分工 / 物资 / 签到 / 收尾配套表。这里只给框架和提醒，不替人写成稿；对外发布的口径由班委和本人确认，正式材料以学校官方通知为准。</p>
+      <p class="page-lead">通知、新闻稿、总结、申请书、活动方案及活动配套表的骨架与要点；只给框架不成稿，对外口径由班委和本人确认。</p>
     </div>
     <div class="tpl-list" id="tplList"></div>
     <p class="portal-xlink">模板里的〔〕是占位提示，换成实际内容再用；写完的材料按归档要求存进共享库对应目录。</p>
@@ -1312,7 +1312,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
   <div class="wrap">
     <div class="page-head">
       <h1 class="page-h1">通知待办</h1>
-      <p class="page-lead">近期要办的事按截止时间排在这里。勾「已办」只记在这台设备上，不上传；正式通知以班群和学校官方为准，这里只是提醒和指引。</p>
+      <p class="page-lead">按截止时间排列；勾已办只存本机，正式通知以班群和官方为准。</p>
     </div>
     <div class="notice-stats" id="noticeStats"></div>
     <div class="notice-list" id="noticeList"></div>
@@ -1325,7 +1325,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
   <div class="wrap">
     <div class="page-head">
       <h1 class="page-h1">收集台账</h1>
-      <p class="page-lead">收名单、回执、信息汇总时先用这里的表头骨架；下面的台账记最小条目（尾号 / 事项 / 状态 / 备注），默认从云端读取，本站打开改动即写回云端，令牌仅外部直连备用，也可导出 JSON。姓名不进网页，签到与实名名单只在线下或纸质表填写。</p>
+      <p class="page-lead">表头骨架加最小台账（尾号 / 事项 / 状态 / 备注），云端读写、可导出 JSON；姓名不进网页，实名名单走线下。</p>
     </div>
 
     <div class="task">
@@ -1362,7 +1362,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
   <div class="wrap">
     <div class="page-head">
       <h1 class="page-h1">档案与交接</h1>
-      <p class="page-lead">班级档案按学期和类别归位，换届交接时照清单逐项对点。目录是静态骨架，位置对照共享库实际目录补；清单可导出 JSON 留给下一任。云端归档排阶段二。</p>
+      <p class="page-lead">档案按学期和类别归位，换届照清单逐项对点；清单可导出 JSON 留给下一任。</p>
     </div>
 
     <div class="task">
@@ -1388,7 +1388,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
   <div class="wrap">
     <div class="page-head">
       <h1 class="page-h1">班级群聊</h1>
-      <p class="page-lead">打开门户就能直接聊，消息存云端、任何设备看到同一份，不用同 WiFi、不另起中继。本站打开自动收发、免令牌；页面每隔几秒自动拉新消息。</p>
+      <p class="page-lead">打开就能聊，消息存云端多端一致，不用同 WiFi；页面每隔几秒自动拉新。</p>
     </div>
 
     <div class="task">
@@ -1413,7 +1413,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
   <div class="wrap">
     <div class="page-head">
       <h1 class="page-h1">更多</h1>
-      <p class="page-lead">不常直接挂在首页的工具和设置都收在这里，按分类点开。首页只留交作业、班级云库和资料这几个最高频的入口。</p>
+      <p class="page-lead">首页没放的工具和设置都收在这里，按分类点开。</p>
     </div>
 
     <div class="portal-group">
@@ -1489,7 +1489,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
   <div class="wrap">
     <div class="page-head">
       <h1 class="page-h1">权限怎么分</h1>
-      <p class="page-lead">三层结构，从全班到个人逐层收窄。评奖评优需要的材料，全部落在第 1 层与第 2 层。</p>
+      <p class="page-lead">从全班到个人三层收窄；评奖评优材料落在前两层。</p>
     </div>
 
     <div class="layer">
@@ -1534,7 +1534,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
   <div class="wrap">
     <div class="page-head">
       <h1 class="page-h1">高级功能</h1>
-      <p class="page-lead">先有一个站内 AI 实验旁路（云端对话 / 本地推理）。下面分两类：一类是办事帮手——42 个免 Key 的 AI 入口、查「谁没交」的传输助手、直通学委的意见箱，以及批量重命名、图片压缩、文本清洗三件本地小工具；另一类是折腾与做法指引——一台真跑的 x86 虚拟机、远程协助的三条路、手机与电脑互相看界面的正确做法，以及需先在本机跑中继脚本的局域网临时聊天室。除聊天室要本机起一个中继脚本外，其余工具本身都在浏览器里跑；只有「问问」的联网兜底走一个云端函数代理，班级文件仍不经过本站。</p>
+      <p class="page-lead">办事帮手：免 Key AI 入口、传输助手、意见箱和三件本地小工具；折腾指引：虚拟机、远程协助、投屏做法与局域网聊天室。除聊天室需本机起中继外，都在浏览器里跑。</p>
     </div>
 
     <div class="task">
@@ -1801,7 +1801,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
   <div class="wrap">
     <div class="page-head">
       <h1 class="page-h1">部署与维护</h1>
-      <p class="page-lead">页面主体是单文件静态页，上传到 GitHub 仓库开 Pages 即可访问；「问问」的联网兜底另挂了一个云端函数代理（源码在 <span class="mono">proxy/tcb/</span>），不挂它也能用离线规则。</p>
+      <p class="page-lead">主体是单文件静态页，开 GitHub Pages 即可访问；联网兜底另挂云端函数代理（<span class="mono">proxy/tcb/</span>），不挂也能用离线规则。</p>
     </div>
 
     <div class="maint-block">
@@ -5082,8 +5082,8 @@ route();
   var today = (now.getMonth() + 1) + " 月 " + now.getDate() + " 日 周" + wk;
   var lines = [
     today + " · " + greet + "，45 个格子都在",
-    "资料库在左边那张卡，学校系统在右边那张",
-    "共享库和你那一格，收在下面那一行"
+    "交作业、进云库、找材料，点上面胶囊",
+    "输学号后三位，直达你那一格"
   ];
   var i = 0;
   el.style.transition = "opacity .26s";
