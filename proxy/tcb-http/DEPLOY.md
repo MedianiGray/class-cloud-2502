@@ -116,8 +116,8 @@ tcb fn deploy classCloudHttp --httpFn --path /proxy2 --force --yes -e class-clou
 
 | 常量 | 位置 | 填值 |
 | --- | --- | --- |
-| `AI_BACKEND_STREAM` | 约 5371 行，聊天 SSE | `<根地址>/chat` |
-| `BACKEND_STREAM` | 设置框 IIFE 内，约 5595 行，池状态/用量 | `<根地址>`（**不含** `/pool`） |
+| `AI_BACKEND_STREAM` | 搜 `AI_BACKEND_STREAM = ""`（聊天 SSE，旧 `AI_BACKEND` 旁） | `<根地址>/chat` |
+| `BACKEND_STREAM` | 设置框 IIFE 内，搜 `BACKEND_STREAM = ""`（池状态/用量，旧 `BACKEND` 旁） | `<根地址>`（**不含** `/pool`） |
 
 - 两个常量留空时，仍走旧事件函数 `/proxy` 整段兜底，线上行为不变；旧函数不删。
 - 改完提交推送，等 GitHub Pages 发布后强刷（清站点缓存）再验证。
