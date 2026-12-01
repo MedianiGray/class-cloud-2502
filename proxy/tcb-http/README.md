@@ -14,7 +14,7 @@
 | `package.json` | 包描述，CommonJS 入口 `index.js` |
 | `scf_bootstrap` | 启动脚本，无扩展名、LF 换行，内容 `#!/bin/bash` + `node index.js`，需可执行权限 |
 | `cloudbaserc.json` | CLI 声明式部署配置：函数名 / HTTP 类型 / 运行时 / 网关路径 `/proxy2` / 匿名访问；不含模型 Key |
-| `DEPLOY.md` | 手动控制台与 CLI 两条部署路线的逐步操作单、环境变量表、验收与排障 |
+| `DEPLOY.md` | 控制台手动 / 本机 CLI / GitHub Actions 三条部署路线的逐步操作单、环境变量表、验收与排障 |
 
 ## 路由契约
 
@@ -54,7 +54,7 @@ node index.js
 
 - `GET http://127.0.0.1:9000/pool` 看池状态。
 - `POST http://127.0.0.1:9000/chat`，请求头 `Origin: https://medianigray.github.io`，看 `data:` 分块陆续到达而非整段一次性返回。
-- 2026-11-29 本机自测：硅基流式多帧增量 + `done:true` 正常；非本站 Origin 403；OPTIONS 预检 204；其余四家本机未配 Key，`hasKey:false` 属预期。
+- 2026-11-29 本机自测：硅基流式多帧增量 + `done:true` 正常；`/chat` 非本站 Origin 403；OPTIONS 预检 204；其余四家本机未配 Key，`hasKey:false` 属预期。`/pool` 只读自查、不做 Origin 403（与旧函数一致），非本站也回 200 但 CORS 头不放行。
 
 ## 部署到 CloudBase（控制台，本人操作）
 

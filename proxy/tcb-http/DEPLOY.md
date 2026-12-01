@@ -111,14 +111,15 @@ tcb fn deploy classCloudHttp --force --yes -e class-cloud-d0gpmd6vg58eab7aa
 1. 池状态：浏览器/控制台请求 `<根地址>/pool`，返回 `{ "pool": […], "today": 今日本来源已用次数, "limit": 40 }`，不暴露 key。
 2. 流式对话：POST `<根地址>/chat`，body `{"messages":[{"role":"user","content":"你好"}]}`，响应 `content-type: text/event-stream`，`data:` 分块陆续到达，末尾 `{"done":true}`。
 3. 主站设置框额度区出现「今日已用 n/40 次」；提问逐字流出。
-4. 非本站 Origin 请求回 403；OPTIONS 预检回 204。
+4. `/chat` 非本站 Origin 回 403；OPTIONS 预检回 204。`/pool` 为只读自查（不暴露 key），与旧函数一致不做 Origin 403：非本站也回 200，但 CORS 头不放行，浏览器跨域读不到；curl 直读属预期。
 
 ## 8. 回退与排障
 
 - **流式有问题**：把第 6 步两个常量清空，即回到旧事件函数整段链路，旧函数保留兜底。
 - **函数起不来**：查 `scf_bootstrap` 是否 LF + 可执行、zip 是否根目录三文件、运行时是否 Node 18.x。
-- **403**：Origin 不在放行名单。放行仅 `https://medianigray.github.io`、`127.0.0.1:8766`、`localhost:8766`。
-- **500「没配任何模型 key」**：环境变量未生效或 Key 为空。
+- **403（仅 `/chat`）**：Origin 不在放行名单。放行仅 `https://medianigray.github.io`、`127.0.0.1:8766`、`localhost:8766`。`/pool` 只读不做 Origin 403（见验收点 4）。
+- **500「没配任何模型 key」**：环境变量未生效或 Key 为空。若用 CLI / Actions 部署过，先回控制台核对六组 Key 是否还在——旧版 CLI（<2.12.0）部署会全量覆盖线上环境变量，配置文件里又不含 Key，可能被清空；重新补上即可。
+- **长回答中途断流**：函数超时默认 60s（`cloudbaserc.json` 的 `timeout`，范围 1–900s）；模型响应慢被截断时调大该值重新部署。
 - **用量不显示**：确认 `BACKEND_STREAM` 已指向新函数根路径；旧事件函数不回 `today/limit` 字段，前端判空后保留占位文案。
 
 ## 9. 不在本包范围
