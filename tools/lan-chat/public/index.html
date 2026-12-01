@@ -136,7 +136,10 @@ body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMac
     }
   }
 
+  var polling = false;
   function poll(){
+    if (polling) return; // 上一次未完成则跳过，避免弱网下请求重叠堆积
+    polling = true;
     fetch("/api/messages?since=" + lastId, { cache: "no-store" })
       .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
       .then(function(d){
@@ -150,7 +153,8 @@ body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMac
       .catch(function(){
         statusEl.textContent = "连不上中继";
         statusEl.className = "status off";
-      });
+      })
+      .finally(function(){ polling = false; });
   }
 
   function send(){
@@ -184,8 +188,18 @@ body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMac
   textInput.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); send(); } });
   nickInput.addEventListener("change", function(){ try{ localStorage.setItem("lan-chat-name", nickInput.value.trim()); }catch(e){} });
 
+  var timer = null;
+  function schedule(){
+    if (timer) clearInterval(timer);
+    timer = setInterval(poll, document.hidden ? 10000 : 1500); // 后台标签降频省电
+  }
+  document.addEventListener("visibilitychange", function(){
+    if (!document.hidden) poll(); // 回到前台立即拉取，补回后台期间的消息
+    schedule();
+  });
+
   poll();
-  setInterval(poll, 1500);
+  schedule();
 })();
 </script>
 </body>
