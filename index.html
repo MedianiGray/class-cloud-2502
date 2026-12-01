@@ -1310,7 +1310,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
   <div class="wrap">
     <div class="page-head">
       <h1 class="page-h1">收集台账</h1>
-      <p class="page-lead">收名单、回执、信息汇总时先用这里的表头骨架；下面的台账记最小条目（尾号 / 事项 / 状态 / 备注），默认从云端读取，填了写回令牌才会把本机改动同步上云，否则只存这台设备，可导出 JSON。姓名不进网页，签到与实名名单只在线下或纸质表填写。</p>
+      <p class="page-lead">收名单、回执、信息汇总时先用这里的表头骨架；下面的台账记最小条目（尾号 / 事项 / 状态 / 备注），默认从云端读取，本站打开改动即写回云端，令牌仅外部直连备用，也可导出 JSON。姓名不进网页，签到与实名名单只在线下或纸质表填写。</p>
     </div>
 
     <div class="task">
@@ -1321,7 +1321,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
     </div>
 
     <div class="task">
-      <div class="task-h"><span class="task-t">台账</span><span class="task-meta">云端读取 · 令牌写回 · 可导出</span></div>
+      <div class="task-h"><span class="task-t">台账</span><span class="task-meta">云端读写 · 本站免令牌 · 可导出</span></div>
       <div class="task-b">
         <div class="ledger-form">
           <div class="p-grid">
@@ -1818,7 +1818,7 @@ const MEMBERS = [
       <h3>七、改什么，改哪里</h3>
       <p>页面是单文件，所有可改项都在 <span class="mono">index.html</span> 末尾的脚本区。</p>
       <div class="steps">
-        <div class="step"><span class="step-n">01</span><div><b>加人 / 删人</b>　<span class="mono">MEMBERS</span> 数组；<span class="mono">no</span> 只填学号后三位，<span class="mono">slug</span> 取 WPS 文件夹地址末尾那段。加一行即可，成员索引、端口色块、学号直达都会自动跟着变。班委分工改旁边的 <span class="mono">OFFICERS</span> 数组：<span class="mono">role</span> 职务、<span class="mono">duty</span> 职责、<span class="mono">channel</span> 对接出口；不填姓名，负责人留空由班委补。通知待办改 <span class="mono">NOTICES</span> 数组：<span class="mono">id</span> 稳定键、<span class="mono">title</span> 事项、<span class="mono">due</span> 截止（<span class="mono">YYYY-MM-DD</span>，留空表示待定）、<span class="mono">src</span> 来源、<span class="mono">link</span> 出口；已办勾选只存本机 <span class="mono">cl_notice_done_v1</span>，不上传。收集表表头骨架在 <span class="mono">LEDGER_TPLS</span> 数组；台账条目云端存 <span class="mono">ledger</span> 集合、本地缓存 <span class="mono">cl_ledger_v1</span>（尾号 / 事项 / 状态 / 备注），可导出 JSON。档案目录在 <span class="mono">ARCHIVE_DIRS</span>，交接清单在 <span class="mono">HANDOVER</span>，交接勾选云端存 <span class="mono">handover</span> 集合、本地缓存 <span class="mono">cl_handover_v1</span>，清单可导出 JSON。写回需 <span class="mono">LEDGER_TOKEN</span>，前端令牌存本机 <span class="mono">cl_ledger_token</span>。</div></div>
+        <div class="step"><span class="step-n">01</span><div><b>加人 / 删人</b>　<span class="mono">MEMBERS</span> 数组；<span class="mono">no</span> 只填学号后三位，<span class="mono">slug</span> 取 WPS 文件夹地址末尾那段。加一行即可，成员索引、端口色块、学号直达都会自动跟着变。班委分工改旁边的 <span class="mono">OFFICERS</span> 数组：<span class="mono">role</span> 职务、<span class="mono">duty</span> 职责、<span class="mono">channel</span> 对接出口；不填姓名，负责人留空由班委补。通知待办改 <span class="mono">NOTICES</span> 数组：<span class="mono">id</span> 稳定键、<span class="mono">title</span> 事项、<span class="mono">due</span> 截止（<span class="mono">YYYY-MM-DD</span>，留空表示待定）、<span class="mono">src</span> 来源、<span class="mono">link</span> 出口；已办勾选只存本机 <span class="mono">cl_notice_done_v1</span>，不上传。收集表表头骨架在 <span class="mono">LEDGER_TPLS</span> 数组；台账条目云端存 <span class="mono">ledger</span> 集合、本地缓存 <span class="mono">cl_ledger_v1</span>（尾号 / 事项 / 状态 / 备注），可导出 JSON。档案目录在 <span class="mono">ARCHIVE_DIRS</span>，交接清单在 <span class="mono">HANDOVER</span>，交接勾选云端存 <span class="mono">handover</span> 集合、本地缓存 <span class="mono">cl_handover_v1</span>，清单可导出 JSON。写回本站来源由后端 Origin 白名单免令牌放行，<span class="mono">LEDGER_TOKEN</span> 仅外部直连备用，前端令牌存本机 <span class="mono">cl_ledger_token</span>。</div></div>
         <div class="step"><span class="step-n">02</span><div><b>换口令</b>　<span class="mono">GATE_CODE</span>。现在是纯前端校验，挡的是随手点开的人，不是安全措施；换了之后记得在班群说明。</div></div>
         <div class="step"><span class="step-n">03</span><div><b>学校入口 / 校内资源</b>　<span class="mono">PORTALS</span> / <span class="mono">RESOURCES</span> 两个数组。</div></div>
         <div class="step"><span class="step-n">04</span><div><b>分区顺序与折叠</b>　<span class="mono">GROUPS</span>（分组）、<span class="mono">SUBS</span>（分区中文名）、<span class="mono">ALIAS</span>（旧链接兼容）。改顺序只动 <span class="mono">GROUPS</span>，不要改 <span class="mono">id</span>。</div></div>
@@ -2902,7 +2902,8 @@ const LEDGER_TPLS = [
 const LEDGER_STATE = { todo:"待办", doing:"进行", done:"完成" };
 const LEDGER_NEXT = { todo:"doing", doing:"done", done:"todo" };
 
-/* 云端台账/归档（#189）：GET 只读开放；写需本人在设置里填写令牌，留空则纯本地、不发写请求。
+/* 云端台账/归档（#189）：GET 只读开放；本站来源由后端 Origin 白名单免令牌写回，
+   令牌仅外部直连备用——本机存了令牌才带头，留空本站写回不受影响。
    双层缓存：内存缓存供同步读取（事件/渲染层不改），本地 localStorage 兜底离线；启动后异步拉云端覆盖。 */
 const LEDGER_API = "https://class-cloud-d0gpmd6vg58eab7aa.service.tcloudbase.com/proxy2";
 const LEDGER_TOKEN_KEY = "cl_ledger_token";
@@ -2988,7 +2989,7 @@ function renderLedger(){
   if (!host) return;
   const arr = ledgerItems();
   if (!arr.length) {
-    host.innerHTML = '<div class="empty"><h4>台账暂无条目</h4><p>在上面记一条：尾号、事项、备注，状态默认待办。填了写回令牌才会同步到云端，否则只存这台设备。</p></div>';
+    host.innerHTML = '<div class="empty"><h4>台账暂无条目</h4><p>在上面记一条：尾号、事项、备注，状态默认待办；本站打开即写回云端，令牌仅外部直连备用。</p></div>';
     return;
   }
   const rank = { todo:0, doing:1, done:2 };
@@ -4854,8 +4855,8 @@ route();
     <section class="set-sec">
       <h4>台账与归档云端</h4>
       <div class="set-api on">
-        <label>写回令牌（仅本人填写）<input id="setLedgerToken" class="set-input" type="password" autocomplete="off" placeholder="留空：台账 / 交接勾选只存本机，不上云写入"></label>
-        <span class="set-note">台账、交接勾选默认从云端读取；填好令牌后，本机改动才会写回云端。令牌只存在这台设备的浏览器里，不进页面源码；留空即纯本地，不发写请求。</span>
+        <label>写回令牌（外部直连备用，可留空）<input id="setLedgerToken" class="set-input" type="password" autocomplete="off" placeholder="留空：本站打开即可写回云端"></label>
+        <span class="set-note">台账、交接勾选默认从云端读取；本站（medianigray.github.io）由后端来源白名单放行，不填令牌也能写回。令牌只存这台设备浏览器、不进页面源码；仅从外部脚本或非本站页面直连接口时才需要填。</span>
       </div>
     </section>
     <section class="set-sec">
@@ -5082,7 +5083,7 @@ route();
       a: "写材料那页放了常用文书和活动配套表的骨架与填写要点：通知、新闻稿、总结、申请书、活动方案，以及分工 / 物资 / 签到 / 收尾配套表。复制骨架换成实际内容即可；这里只给框架，成稿和对外口径由班委和本人确认。",
       act: { t: "去写材料", h: "#/templates" } },
     { k: ["台账", "收集表", "回执", "登记表", "信息汇总", "汇总表", "没交齐", "收缴登记", "报名表", "统计表", "名单表", "收集信息"],
-      a: "收集台账页放了名单、回执、信息汇总三类表头骨架，可复制；下面的台账记尾号、事项、状态和备注，默认云端读取，填令牌后写回云端，也能导出 JSON。姓名不进网页，实名名单只在线下表单填。",
+      a: "收集台账页放了名单、回执、信息汇总三类表头骨架，可复制；下面的台账记尾号、事项、状态和备注，默认云端读取，本站打开即写回云端，也能导出 JSON。姓名不进网页，实名名单只在线下表单填。",
       act: { t: "去收集台账", h: "#/ledger" } },
     { k: ["档案", "交接", "换届", "归档", "存档", "下一任", "留给下一任", "往届", "历史记录"],
       a: "档案与交接页按学期和类别列了档案目录，换届交接清单逐项写清资料位置、账号归属、责任人和遗留待办，可导出 JSON 留给下一任。账号密码不在网页里存，走线下或官方渠道交接。",

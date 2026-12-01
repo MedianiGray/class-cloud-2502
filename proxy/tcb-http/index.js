@@ -362,7 +362,8 @@ const server = require("node:http").createServer(async function (req, res) {
     }
     if (path.indexOf("/ledger") === 0 || path.indexOf("/handover") === 0) {
       return ledgerMod.handleLedger({
-        req, res, url, readBody, sendJson, cors, service: ledgerService
+        req, res, url, readBody, sendJson, cors, service: ledgerService,
+        allowedOrigins: ALLOWED_ORIGINS
       });
     }
     return sendJson(res, 404, { e: "not found" }, cors);

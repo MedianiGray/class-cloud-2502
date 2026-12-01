@@ -61,7 +61,7 @@
 │   └── mobile-preview.zip # 历史遗留：UA 切换桥扩展，未挂门面入口，勿删
 ├── proxy/
 │   ├── tcb/index.js      # 现行：腾讯云开发云函数（/proxy/chat 对话兜底；/proxy/wps 换端代取当前未启用）
-│   ├── tcb-http/         # 已上线：HTTP（Web）云函数 classCloudHttp（网关 /proxy2），AI 代理 SSE 流式 + 池状态/用量；旧事件函数 proxy 保留整段兜底。文件：index.js（/pool + /chat SSE + 挂载台账路由）/ ledger.js（台账/归档在线存储：存储适配+业务+HTTP 三层，mem 内存 / tcb node-sdk 双实现，写令牌默认安全）/ ledger.test.js（业务单测 7 组）/ ledger.http.test.js（HTTP 测试 11 项）/ package.json / scf_bootstrap / README.md（路由帧契约）/ cloudbaserc.json（CLI 声明式配置）/ DEPLOY.md（部署单与排障）；@cloudbase/node-sdk 为 optionalDependencies、deploy.zip 本地打包 gitignore 不入库
+│   ├── tcb-http/         # 已上线：HTTP（Web）云函数 classCloudHttp（网关 /proxy2），AI 代理 SSE 流式 + 池状态/用量；旧事件函数 proxy 保留整段兜底。文件：index.js（/pool + /chat SSE + 挂载台账路由）/ ledger.js（台账/归档在线存储：存储适配+业务+HTTP 三层，mem 内存 / tcb node-sdk 双实现，写回 Origin 白名单免令牌、令牌外部备用）/ ledger.test.js（业务单测 7 组）/ ledger.http.test.js（HTTP 测试 14 项）/ package.json / scf_bootstrap / README.md（路由帧契约）/ cloudbaserc.json（CLI 声明式配置）/ DEPLOY.md（部署单与排障）；@cloudbase/node-sdk 为 optionalDependencies、deploy.zip 本地打包 gitignore 不入库
 │   ├── wps-proxy.js      # 历史试错：Cloudflare Worker，未启用
 │   ├── pet-ai.js         # 历史试错：桌宠对话后端，未启用
 │   ├── deno/             # 历史试错：Deno Deploy，停注册，未启用
@@ -246,5 +246,5 @@ git commit -m "revert index.html" && git push
 - 数据固化在脚本里而不是 `fetch` JSON，因为 `file://` 下不能读本地文件
 - 移动端优先设计，断点 640 / 1024
 - 页内 hash 路由：`#/main` 组（概览 / 成员索引 / 资料库，首页只留高频入口）；`#/more` 起归入「更多」组（通知待办 / 写材料 / 学校入口 / 收集台账 / 档案交接 / 权限说明 / 高级功能 / 部署维护，首项为聚合概览）；旧地址如 `#/home`、`#/library`、`#/desk`、`#/lessons`、`#/notice`、`#/templates`、`#/portal`、`#/ledger`、`#/archive` 仍然直达，会落到对应视图
-- 状态存在 `localStorage`：口令通过、环境提示条、助手后端/偏好/强度/温度/自定义配置、朗读开关/音色/语速/音调/发音方式、桌宠形象/台词/显隐、强调色、底色、字号、卡片密度、对话历史、通知已办等，全部只在本机；台账条目与交接勾选走云端文档集合（`ledger` / `handover`），localStorage 仅作离线缓存，写回需本人在设置里填写令牌，留空则纯本机
+- 状态存在 `localStorage`：口令通过、环境提示条、助手后端/偏好/强度/温度/自定义配置、朗读开关/音色/语速/音调/发音方式、桌宠形象/台词/显隐、强调色、底色、字号、卡片密度、对话历史、通知已办等，全部只在本机；台账条目与交接勾选走云端文档集合（`ledger` / `handover`），localStorage 仅作离线缓存；本站来源由后端 Origin 白名单放行、免令牌写回，令牌仅外部直连备用、留空不影响本站写回
 - 不用 emoji，图标为内联 SVG；PWA 图标是 `System.Drawing` 画的 PNG，无第三方依赖

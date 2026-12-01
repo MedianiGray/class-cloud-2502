@@ -8,7 +8,12 @@
  *   3. HTTP 层 handleLedger：把路由映射到 service，写入口走令牌（默认安全）。
  *
  * 安全口径：浏览器不下发数据库 SDK / 连接串；集合权限「所有用户不可读写」，
- * 仅函数内管理端访问。写令牌 LEDGER_TOKEN 为空时写接口默认拒绝，GET 只读可用。
+ * 仅函数内管理端访问。GET 只读可用；写入口按来源分两档：
+ *   - 白名单 Origin（本站 GitHub Pages / 本机调试）免令牌放行，设备端无需填令牌；
+ *   - 其余来源（外部直连、无 Origin 的脚本）仍须带正确 x-ledger-token。
+ * 注意：Origin 头可被脚本伪造，白名单只挡「随手外部直连」，不防刻意伪造；
+ * 台账/交接为非敏感数据、单人维护阶段，故采用这一档偏弱的放行。
+ * 写令牌 LEDGER_TOKEN 为空且来源不在白名单时，写接口默认拒绝。
  *
  * 集合：ledger（台账条目）、handover（归档勾选，单文档 {id:"singleton",map:{}}）。
  */
@@ -183,13 +188,17 @@ function httpError(status, message) {
 function handleLedger(deps) {
   const { req, res, url, readBody, sendJson, cors } = deps;
   const service = deps.service;
+  const allowedOrigins = deps.allowedOrigins || [];
   const method = (req.method || "GET").toUpperCase();
   const segments = url.pathname.split("/").filter(Boolean); // e.g. ["ledger","123","status"]
   const resource = segments[0];
 
   function canWrite() {
+    const origin = String(req.headers.origin || "").replace(/\/+$/, "");
+    // 本站来源免令牌放行；Origin 可被脚本伪造，仅作弱防护（见文件头安全口径）
+    if (allowedOrigins.indexOf(origin) >= 0) return true;
     const token = process.env.LEDGER_TOKEN || "";
-    if (!token) return false; // 未配令牌：默认不开放写入
+    if (!token) return false; // 未配令牌：非本站来源默认不开放写入
     return req.headers["x-ledger-token"] === token;
   }
 

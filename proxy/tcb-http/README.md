@@ -71,4 +71,4 @@ node index.js
 ## 边界与未做
 
 - **已上线（2026-12-01）**：函数 `classCloudHttp` 挂 `/proxy2`，五家纯 Key 已配、`/pool` 与 `/chat` SSE 实测通过；主站 `AI_BACKEND_STREAM` / `BACKEND_STREAM` 已填新函数地址。旧事件函数 `proxy` 保留整段兜底，常量清空即回退。`AI_POOL` 未通过 CLI 下发（JSON 串被二次解析报错），走代码内置默认池；详见 DEPLOY.md。
-- 数据库台账写回（#189）不在本包；本包只做 AI 代理流式与池状态。
+- **台账/归档写回（#189，已上线）**：`ledger.js` 挂 `/ledger`、`/handover`，存储 mem/tcb 双实现。写回鉴权两档：白名单 Origin（本站 / 本机调试）免令牌放行；其余来源仍须带正确 `x-ledger-token`，令牌留作外部直连备用。

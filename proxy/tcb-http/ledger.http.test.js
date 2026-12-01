@@ -5,6 +5,8 @@
 const http = require("node:http");
 const { createMemStore, createLedgerService, handleLedger } = require("./ledger");
 
+const ALLOWED = ["https://medianigray.github.io", "http://127.0.0.1:8766", "http://localhost:8766"];
+
 function readBody(req) {
   return new Promise((resolve, reject) => {
     let b = "";
@@ -25,7 +27,7 @@ function startServer(token) {
   const server = http.createServer((req, res) => {
     const url = new URL(req.url, "http://localhost");
     if (!/^\/(ledger|handover)/.test(url.pathname)) { res.writeHead(404); res.end(); return; }
-    handleLedger({ req, res, url, readBody, sendJson, cors: {}, service });
+    handleLedger({ req, res, url, readBody, sendJson, cors: {}, service, allowedOrigins: ALLOWED });
   });
   return new Promise((resolve) => server.listen(0, "127.0.0.1", () => {
     resolve({ base: "http://127.0.0.1:" + server.address().port, close: () => server.close() });
@@ -47,6 +49,15 @@ function check(name, cond, extra) {
   check("无令牌 POST 被 403 拒绝", r.status === 403);
   r = await fetch(locked.base + "/handover");
   check("无令牌 GET handover 200", r.status === 200);
+  // 白名单 Origin 免令牌放行；非白名单 Origin 无令牌仍拒绝
+  r = await fetch(locked.base + "/ledger", {
+    method: "POST", headers: { "origin": "https://medianigray.github.io" }, body: JSON.stringify({ item: "本站来源免令牌" })
+  });
+  check("本站 Origin 免令牌 POST 200", r.status === 200);
+  r = await fetch(locked.base + "/ledger", {
+    method: "POST", headers: { "origin": "http://evil.example.com" }, body: JSON.stringify({ item: "外部来源" })
+  });
+  check("外部 Origin 无令牌 403", r.status === 403);
   locked.close();
 
   // —— 配令牌：错令牌拒绝，正确令牌放行全链路 ——
@@ -61,6 +72,11 @@ function check(name, cond, extra) {
   });
   check("正确令牌 POST 新增 200", r.status === 200);
   const entry = (await r.json()).entry;
+
+  r = await fetch(open.base + "/ledger", {
+    method: "POST", headers: { "origin": "http://evil.example.com", "x-ledger-token": "secret-123" }, body: JSON.stringify({ item: "外部带令牌" })
+  });
+  check("外部 Origin 带正确令牌 200", r.status === 200);
 
   r = await fetch(open.base + `/ledger/${entry.id}/status`, {
     method: "POST", headers: { "x-ledger-token": "secret-123" }, body: JSON.stringify({ status: "done" })
