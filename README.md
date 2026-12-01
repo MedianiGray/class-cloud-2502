@@ -68,7 +68,7 @@
 │   ├── netlify/          # 历史试错：Netlify Functions，访问保护受限，未启用
 │   └── cloudbase-wps/    # 历史试错：早期 Cloudbase 换端方案
 ├── tools/
-│   └── lan-chat/         # 局域网聊天室：零依赖 Node 中继 server.js + public/index.html，同 WiFi 多人临时沟通；data.json 运行时落盘、gitignore 不入库
+│   └── lan-chat/         # 局域网聊天室：零依赖 Node 中继 server.js + public/index.html，同 WiFi 多人临时沟通；smoke-test.js 自拉起做 14 项边界回归；data.json 运行时落盘、gitignore 不入库
 ├── scripts/
 │   └── health-check.js   # 零依赖静态健康检查：内联脚本编译/本地 JS 语法/资源引用/锚点/重复 id/调试残留/XSS 转义/数据数组完整性；node scripts/health-check.js，有问题退出码 1
 └── README.md

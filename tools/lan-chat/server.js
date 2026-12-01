@@ -68,7 +68,13 @@ function readBody(req) {
     const chunks = [];
     req.on("data", (c) => {
       size += c.length;
-      if (size > 64 * 1024) { reject(new Error("body too large")); req.destroy(); return; }
+      if (size > 64 * 1024) {
+        const err = new Error("请求体超过 64KB 上限");
+        err.statusCode = 413;
+        req.pause(); // 停止继续投递，避免内存继续增长；交由上层发 413 后正常关闭
+        reject(err);
+        return;
+      }
       chunks.push(c);
     });
     req.on("end", () => resolve(Buffer.concat(chunks).toString("utf8")));
@@ -100,7 +106,10 @@ const MIME = {
 function serveStatic(res, urlPath) {
   let rel = urlPath === "/" ? "index.html" : urlPath.replace(/^\/+/, "");
   const fp = path.join(PUBLIC_DIR, rel);
-  if (!fp.startsWith(PUBLIC_DIR)) { sendJson(res, 403, { e: "forbidden" }); return; }
+  if (fp !== PUBLIC_DIR && !fp.startsWith(PUBLIC_DIR + path.sep)) {
+    sendJson(res, 403, { e: "forbidden" });
+    return;
+  }
   fs.readFile(fp, (err, buf) => {
     if (err) { sendJson(res, 404, { e: "not found" }); return; }
     const ext = path.extname(fp).toLowerCase();
@@ -141,7 +150,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === "GET") return serveStatic(res, route);
     return sendJson(res, 405, { e: "method not allowed" });
   } catch (e) {
-    return sendJson(res, 500, { e: e.message || "服务器错误" });
+    return sendJson(res, e.statusCode || 500, { e: e.message || "服务器错误" });
   }
 });
 

@@ -73,7 +73,10 @@ for (const f of allFiles) {
 }
 
 /* 3. 调试残留：服务端启动日志（lan-chat/server.js）允许 console，其余自写代码不允许 */
-const ALLOW_CONSOLE = [path.join(ROOT, "tools/lan-chat/server.js")];
+const ALLOW_CONSOLE = [
+  path.join(ROOT, "tools/lan-chat/server.js"),
+  path.join(ROOT, "tools/lan-chat/smoke-test.js")
+];
 const DEBUG_RE = /console\.log|debugger|TODO|FIXME/;
 for (const f of allFiles) {
   if (!/\.(html|js)$/.test(f) || SKIP_JS.test(f)) continue;
