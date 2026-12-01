@@ -3257,6 +3257,8 @@ cloudHandoverPull();
   let seen = new Set();
   let msgs = [];
   let lastId = 0;
+  let alignCount = 0;
+  const ALIGN_EVERY = 5; // 每 5 轮增量后全量对齐一次，剔除已删消息
   let timer = null;
 
   try { nameEl.value = localStorage.getItem(NAME_KEY) || ""; } catch(e){}
@@ -3277,6 +3279,22 @@ cloudHandoverPull();
     }).join("");
     listEl.scrollTop = listEl.scrollHeight;
   }
+  async function alignAll(){
+    try {
+      const r = await fetch(LEDGER_API + "/messages", { cache:"no-store" });
+      if (!r.ok) return;
+      const arr = (await r.json()).messages || [];
+      const cloudIds = new Set(arr.map(function(m){ return String(m.id); }));
+      msgs = msgs.filter(function(m){ return cloudIds.has(String(m.id)); }); // 剔除云端已删
+      arr.forEach(function(m){
+        const id = String(m.id);
+        if (!seen.has(id)) { seen.add(id); msgs.push(m); } // 兜底补齐增量遗漏
+      });
+      msgs.sort(function(a,b){ return Number(a.id) - Number(b.id); });
+      if (arr.length) lastId = Math.max.apply(null, arr.map(function(m){ return Number(m.id); }));
+      render();
+    } catch(e){}
+  }
   async function pull(){
     try {
       const r = await fetch(LEDGER_API + "/messages" + (lastId ? "?since=" + lastId : ""), { cache:"no-store" });
@@ -3291,6 +3309,8 @@ cloudHandoverPull();
         const n = Number(id); if (n > lastId) lastId = n;
       });
       if (added) render();
+      alignCount++;
+      if (alignCount >= ALIGN_EVERY) { alignCount = 0; await alignAll(); }
       if (stateEl) stateEl.textContent = "自动刷新中";
     } catch(e){ if (stateEl) stateEl.textContent = "网络断开，稍后重试"; }
   }
@@ -3313,7 +3333,7 @@ cloudHandoverPull();
   textEl.addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); send(); } });
   document.addEventListener("visibilitychange", function(){
     if (document.hidden) { if (timer) { clearInterval(timer); timer = null; } }
-    else if (!timer) { pull(); timer = setInterval(pull, 3500); }
+    else if (!timer) { alignAll(); timer = setInterval(pull, 3500); }
   });
   render();
   pull();
