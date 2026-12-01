@@ -247,6 +247,20 @@ html.is-embed .envbar{display:none}
 .arch-meta b{color:var(--ink2);font-weight:600}
 @media (max-width:560px){ .arch-row{grid-template-columns:1fr;gap:4px} }
 
+/* 门户群聊 */
+.msg-list{display:flex;flex-direction:column;gap:9px;max-height:420px;overflow-y:auto;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md)}
+.msg-empty{padding:30px 6px;text-align:center;color:var(--ink3);font-size:13.5px}
+.msg-card{border:1px solid var(--line);background:var(--bg,#f7f7f5);padding:10px 12px;border-radius:var(--r-md);min-width:0}
+.msg-h{display:flex;align-items:baseline;gap:9px;margin-bottom:3px}
+.msg-who{font-size:13.5px;font-weight:700;color:var(--ink2)}
+.msg-at{font-size:11.5px;color:var(--ink3);font-family:var(--mono)}
+.msg-body{font-size:14px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.msg-form{margin-top:12px;display:flex;flex-direction:column;gap:9px}
+.msg-name{font-size:13px;color:var(--ink3);display:flex;flex-direction:column;gap:5px;max-width:220px}
+.msg-send{display:flex;gap:9px;align-items:center}
+.msg-send .p-in{flex:1;min-width:0}
+@media (max-width:560px){ .msg-list{max-height:54vh} }
+
 .member-grid{display:block;border-top:1px solid var(--line2)}
 .cell{display:flex;align-items:center;gap:11px;padding:10px 2px;border-bottom:1px solid var(--line);min-height:54px;cursor:pointer;transition:background .13s}
 .cell:hover{background:#fff}
@@ -1368,6 +1382,31 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
   </div>
 </section>
 
+<!-- ===== 视图：班级群聊（门户在线留言） ===== -->
+<section class="view" id="view-chat">
+  <div class="wrap">
+    <div class="page-head">
+      <h1 class="page-h1">班级群聊</h1>
+      <p class="page-lead">打开门户就能直接聊，消息存云端、任何设备看到同一份，不用同 WiFi、不另起中继。本站打开自动收发、免令牌；页面每隔几秒自动拉新消息。</p>
+    </div>
+
+    <div class="task">
+      <div class="task-h"><span class="task-t">消息</span><span class="task-meta" id="msgState">自动刷新中</span></div>
+      <div class="task-b">
+        <div class="msg-list" id="msgList" aria-live="polite"></div>
+        <div class="msg-form">
+          <label class="msg-name">昵称<input id="msgName" class="p-in" maxlength="20" placeholder="留空显示同学"></label>
+          <div class="msg-send">
+            <input id="msgText" class="p-in" maxlength="400" placeholder="说点什么…">
+            <button class="btn btn-sm" id="msgSend">发送</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="portal-xlink">这里只做班级留言与对接，不替代官方通知与正式渠道；文明发言，内容做长度限制。</p>
+  </div>
+</section>
+
 <!-- ===== 视图：更多（聚合分类） ===== -->
 <section class="view" id="view-more">
   <div class="wrap">
@@ -1379,6 +1418,12 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
     <div class="portal-group">
       <div class="group-h"><h3>班级事务</h3><span>提醒 · 材料 · 办事入口</span></div>
       <div class="entries">
+        <button class="entry" data-go="#/chat">
+          <span class="entry-k">CHAT</span>
+          <span class="entry-t">班级群聊</span>
+          <span class="entry-d">打开门户直接聊，消息存云端多端可见</span>
+          <span class="entry-go">打开</span>
+        </button>
         <button class="entry" data-go="#/notice">
           <span class="entry-k">NOTICE</span>
           <span class="entry-t">通知待办</span>
@@ -3200,6 +3245,81 @@ function renderArchive(){
 renderArchive();
 cloudHandoverPull();
 
+/* ==================== 门户群聊（消息，#190） ==================== */
+(function(){
+  const listEl = document.getElementById("msgList");
+  if (!listEl) return;
+  const nameEl = document.getElementById("msgName");
+  const textEl = document.getElementById("msgText");
+  const sendBtn = document.getElementById("msgSend");
+  const stateEl = document.getElementById("msgState");
+  const NAME_KEY = "cl_msg_name";
+  let seen = new Set();
+  let msgs = [];
+  let lastId = 0;
+  let timer = null;
+
+  try { nameEl.value = localStorage.getItem(NAME_KEY) || ""; } catch(e){}
+
+  function msgTime(at){
+    const d = new Date(Number(at));
+    if (isNaN(d.getTime())) return "";
+    return pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+  }
+  function render(){
+    if (!msgs.length) { listEl.innerHTML = '<div class="msg-empty">还没有消息，发第一条吧。</div>'; return; }
+    listEl.innerHTML = msgs.map(function(m){
+      return '<div class="msg-card">' +
+        '<div class="msg-h"><span class="msg-who">' + escHtml(m.name || "同学") + '</span>' +
+        '<span class="msg-at">' + msgTime(m.at) + '</span></div>' +
+        '<div class="msg-body">' + escHtml(m.content) + '</div>' +
+      '</div>';
+    }).join("");
+    listEl.scrollTop = listEl.scrollHeight;
+  }
+  async function pull(){
+    try {
+      const r = await fetch(LEDGER_API + "/messages" + (lastId ? "?since=" + lastId : ""), { cache:"no-store" });
+      if (!r.ok) return;
+      const d = await r.json();
+      const arr = (d && d.messages) || [];
+      let added = false;
+      arr.forEach(function(m){
+        const id = String(m.id);
+        if (seen.has(id)) return;
+        seen.add(id); msgs.push(m); added = true;
+        const n = Number(id); if (n > lastId) lastId = n;
+      });
+      if (added) render();
+      if (stateEl) stateEl.textContent = "自动刷新中";
+    } catch(e){ if (stateEl) stateEl.textContent = "网络断开，稍后重试"; }
+  }
+  async function send(){
+    const content = textEl.value.trim();
+    if (!content) { textEl.focus(); return; }
+    const name = nameEl.value.trim();
+    try { localStorage.setItem(NAME_KEY, name); } catch(e){}
+    textEl.value = "";
+    try {
+      const r = await fetch(LEDGER_API + "/messages", {
+        method:"POST", headers: ledgerAuthHeaders(),
+        body: JSON.stringify({ name: name, content: content })
+      });
+      if (!r.ok) { textEl.value = content; toast("发送失败，稍后重试"); return; }
+      await pull();
+    } catch(e){ textEl.value = content; toast("网络异常，内容已保留"); }
+  }
+  sendBtn.addEventListener("click", send);
+  textEl.addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); send(); } });
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden) { if (timer) { clearInterval(timer); timer = null; } }
+    else if (!timer) { pull(); timer = setInterval(pull, 3500); }
+  });
+  render();
+  pull();
+  timer = setInterval(pull, 3500);
+})();
+
 function openRepo(r){
   openDetail({
     kind:"repo",
@@ -3273,7 +3393,7 @@ function initGate(){
    旧链接（#/desk、#/notice、#/templates、#/portal 等）仍可用，落到所属页并对准那个分区。 */
 const GROUPS = {
   main:  ["home", "library", "res"],
-  admin: ["more", "notice", "templates", "portal", "ledger", "archive", "access", "plus", "maint"]
+  admin: ["more", "chat", "notice", "templates", "portal", "ledger", "archive", "access", "plus", "maint"]
 };
 const ALIAS = {};
 Object.keys(GROUPS).forEach(function(g){ GROUPS[g].forEach(function(k){ ALIAS[k] = g; }); });
@@ -3281,7 +3401,7 @@ ALIAS.desk = "main";   /* 旧的「工作台」已经并进概览，老链接仍
 const GROUPS_NAMES = ["main", "admin"];
 const SUBS = {
   main:  [["home", "概览"], ["library", "成员索引"], ["res", "资料库"]],
-  admin: [["more", "更多"], ["notice", "通知待办"], ["templates", "写材料"], ["portal", "学校入口"], ["ledger", "收集台账"], ["archive", "档案交接"], ["access", "权限说明"], ["plus", "高级功能"], ["maint", "部署维护"]]
+  admin: [["more", "更多"], ["chat", "班级群聊"], ["notice", "通知待办"], ["templates", "写材料"], ["portal", "学校入口"], ["ledger", "收集台账"], ["archive", "档案交接"], ["access", "权限说明"], ["plus", "高级功能"], ["maint", "部署维护"]]
 };
 
 function paintDevNote(){

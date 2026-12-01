@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "test": "node ledger.test.js && node ledger.http.test.js"
+    "test": "node ledger.test.js && node ledger.http.test.js && node messages.test.js"
   },
   "author": "MedianiGray",
   "license": "Apache-2.0",

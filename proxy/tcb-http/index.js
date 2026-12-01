@@ -30,8 +30,11 @@
  */
 
 const ledgerMod = require("./ledger");
+const messagesMod = require("./messages");
 // 台账/归档 service 单例：LEDGER_STORAGE=mem 走内存（默认/本地），tcb 走 node-sdk 集合
 const ledgerService = ledgerMod.createLedgerService(ledgerMod.createStore());
+// 门户群聊 service 单例：复用同一存储适配，集合 messages
+const messageService = messagesMod.createMessageService(ledgerMod.createStore());
 
 const SF_KEY_FALLBACK = ""; // 想直接写死就填 sk-…，留空则读环境变量
 
@@ -363,6 +366,12 @@ const server = require("node:http").createServer(async function (req, res) {
     if (path.indexOf("/ledger") === 0 || path.indexOf("/handover") === 0) {
       return ledgerMod.handleLedger({
         req, res, url, readBody, sendJson, cors, service: ledgerService,
+        allowedOrigins: ALLOWED_ORIGINS
+      });
+    }
+    if (path.indexOf("/messages") === 0) {
+      return messagesMod.handleMessages({
+        req, res, url, readBody, sendJson, cors, service: messageService,
         allowedOrigins: ALLOWED_ORIGINS
       });
     }

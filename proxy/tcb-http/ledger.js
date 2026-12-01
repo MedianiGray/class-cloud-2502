@@ -62,7 +62,7 @@ function createTcbStore() {
   function ensure() {
     if (!ensurePromise) {
       ensurePromise = (async () => {
-        for (const coll of ["ledger", "handover"]) {
+        for (const coll of ["ledger", "handover", "messages"]) {
           try {
             if (typeof db.createCollection === "function") await db.createCollection(coll);
           } catch (e) {
