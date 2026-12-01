@@ -1,0 +1,96 @@
+# 部署操作单 · 新 HTTP 流式函数（#188）
+
+> 代码与前端 reader 已前置上线；本单只覆盖「在腾讯云新建函数 → 上传包 → 配变量 → 挂路径 → 地址填回主站」。
+> 账号登录、实名、付款、证书由本人在浏览器/官方流程办理，脚本不代办。控制台菜单名与位置以当前界面为准，步骤基于 2026-11-29 实测与代码现状。
+
+## 1. 准备代码包
+
+目录 `proxy/tcb-http/` 三个文件：`index.js`、`package.json`、`scf_bootstrap`。`deploy.zip` 被 gitignore，clone 后需重打。
+
+Linux / Mac / WSL：
+
+```bash
+cd proxy/tcb-http
+chmod +x scf_bootstrap
+rm -f deploy.zip
+zip deploy.zip index.js package.json scf_bootstrap
+```
+
+Windows PowerShell：
+
+```powershell
+cd proxy\tcb-http
+Compress-Archive index.js,package.json,scf_bootstrap deploy.zip
+```
+
+打包硬性要求（平台校验点）：
+
+- zip **根目录就是这三个文件**，不要套一层外层文件夹；
+- `scf_bootstrap` 为 **LF 换行**、可执行位 755（内容 `#!/bin/bash` + `node index.js`）；
+- 校验：`unzip -l deploy.zip` 应见三文件在根，无目录前缀。
+
+## 2. 登录控制台（本人）
+
+- 用**桌面真实浏览器**打开腾讯云 CloudBase（云开发）控制台。
+- 实测卡点：内置产品浏览器 sandbox 下，新版控制台「新建云函数」下拉事件挂不上、`#/scf/create` 被重定向回列表、刷新主体空白；旧版登录态未同步。**不要在 sandbox 浏览器里新建函数。**
+
+## 3. 新建 HTTP 云函数
+
+1. 云函数 → 新建 → 类型选 **HTTP 云函数 / Web 函数**（不是事件函数；函数类型创建后不可与事件函数互转）。
+2. 名称另起，如 `classCloudHttp`；运行时 **Node.js 18.x**。
+3. 上传方式选本地上传 zip，选第 1 步打好的 `deploy.zip`。
+4. 启动由 `scf_bootstrap` 提供（`node index.js`），服务监听平台固定的 `0.0.0.0:9000`，控制台无需另填启动命令。
+
+## 4. 配环境变量
+
+函数配置 → 环境变量，按下表填写；Key 从旧 `proxy` 函数环境变量逐项抄，明文不进仓库、不写进页面源码。
+
+| 变量名 | 用途 | 可否先空 |
+| --- | --- | --- |
+| `SF_KEY` | 硅基流动，优先兜底 | 可先只配这一家上线 |
+| `BL_KEY` | 阿里百炼 qwen-flash | 可空 |
+| `QF_KEY` | 百度千帆 ernie-5.5-flash-preview | 可空 |
+| `MS_KEY` | 魔搭 ModelScope Qwen3.5-27B | 可空 |
+| `AI_KEY` | 智谱 GLM glm-4-flash | 可空 |
+| `AI_POOL` | 可选，JSON 数组整体覆盖默认池 | 可空 |
+| `AI_BASE` / `AI_MODEL` | 可选，老部署兼容分支 | 可空 |
+
+`AI_POOL` 一旦存在即整体覆盖默认池；只配 `SF_KEY` 单家即可先跑通兜底。
+
+## 5. 挂 HTTP 访问路径、拿地址
+
+- HTTP 访问服务 / 触发器给新函数配挂载路径，如 `/proxy2`。
+- 拿到完整根地址，形如 `https://<env>-<id>.ap-shanghai.app.tcloudbase.com/proxy2`。
+- 函数内只认 `/pool`、`/chat` 两条路由，平台会剥掉挂载前缀。
+
+## 6. 地址填回主站（改两行常量，推送）
+
+文件 `index.html`：
+
+| 常量 | 位置 | 填值 |
+| --- | --- | --- |
+| `AI_BACKEND_STREAM` | 约 5371 行，聊天 SSE | `<根地址>/chat` |
+| `BACKEND_STREAM` | 设置框 IIFE 内，约 5595 行，池状态/用量 | `<根地址>`（**不含** `/pool`） |
+
+- 两个常量留空时，仍走旧事件函数 `/proxy` 整段兜底，线上行为不变；旧函数不删。
+- 改完提交推送，等 GitHub Pages 发布后强刷（清站点缓存）再验证。
+
+## 7. 验收检查点
+
+1. 池状态：浏览器/控制台请求 `<根地址>/pool`，返回 `{ "pool": […], "today": 今日本来源已用次数, "limit": 40 }`，不暴露 key。
+2. 流式对话：POST `<根地址>/chat`，body `{"messages":[{"role":"user","content":"你好"}]}`，响应 `content-type: text/event-stream`，`data:` 分块陆续到达，末尾 `{"done":true}`。
+3. 主站设置框额度区出现「今日已用 n/40 次」；提问逐字流出。
+4. 非本站 Origin 请求回 403；OPTIONS 预检回 204。
+
+## 8. 回退与排障
+
+- **流式有问题**：把第 6 步两个常量清空，即回到旧事件函数整段链路，旧函数保留兜底。
+- **函数起不来**：查 `scf_bootstrap` 是否 LF + 可执行、zip 是否根目录三文件、运行时是否 Node 18.x。
+- **403**：Origin 不在放行名单。放行仅 `https://medianigray.github.io`、`127.0.0.1:8766`、`localhost:8766`。
+- **500「没配任何模型 key」**：环境变量未生效或 Key 为空。
+- **用量不显示**：确认 `BACKEND_STREAM` 已指向新函数根路径；旧事件函数不回 `today/limit` 字段，前端判空后保留占位文案。
+
+## 9. 不在本包范围
+
+- 在线台账 / 共享 / 归档写回：等云数据库集合开好、函数可重新部署后再写后端。
+- 扩展上架：开发者账号、实名、付款、正式视觉与商店截图由本人侧办理。

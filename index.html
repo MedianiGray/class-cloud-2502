@@ -5592,6 +5592,8 @@ route();
 /* ===== 统一设置框：模型后端 / 语音 / 桌宠，参数都收在这一层 ===== */
 (function(){
   var BACKEND = "https://class-cloud-d0gpmd6vg58eab7aa-1533844902.ap-shanghai.app.tcloudbase.com/proxy";
+  /* 新 HTTP 函数根路径（不含 /pool）；部署挂好后填这里，用量 today/limit 才从新函数读。留空回退旧事件函数 */
+  var BACKEND_STREAM = "";
   function $(id){ return document.getElementById(id); }
   var scrim = $("setScrim"), modal = $("setModal"), closeBtn = $("setClose");
   if (!modal) return;
@@ -5808,7 +5810,7 @@ route();
       c.setAttribute("aria-pressed", on ? "true" : "false");
     });
   }
-  fetch(BACKEND + "/pool", { cache: "no-store" }).then(function(r){ return r.json(); }).then(function(d){
+  fetch((BACKEND_STREAM || BACKEND) + "/pool", { cache: "no-store" }).then(function(r){ return r.json(); }).then(function(d){
     var list = (d && d.pool) || (d && d.list) || [];
     prefBox.innerHTML = "";
     list.forEach(function(it){
