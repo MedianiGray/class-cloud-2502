@@ -5006,7 +5006,7 @@ route();
       <h4>台账与归档云端</h4>
       <div class="set-api on">
         <label>写回令牌（外部直连备用，可留空）<input id="setLedgerToken" class="set-input" type="password" autocomplete="off" placeholder="留空：本站打开即可写回云端"></label>
-        <span class="set-note">台账、交接勾选默认从云端读取；本站（medianigray.github.io）由后端来源白名单放行，不填令牌也能写回。令牌只存这台设备浏览器、不进页面源码；仅从外部脚本或非本站页面直连接口时才需要填。</span>
+        <span class="set-note">台账、交接勾选默认从云端读取；本站由后端来源白名单放行，不填令牌也能写回。令牌只存本机浏览器、不进源码；仅外部脚本或非本站页面直连接口时才需要填。</span>
       </div>
     </section>
     <section class="set-sec">
@@ -5027,7 +5027,7 @@ route();
         <select id="setVoice" class="set-select" aria-label="音色"></select>
         <button class="btn btn-sm ghost" id="setVoiceTest" type="button">试听</button>
       </div>
-      <span class="set-note">「系统本机语音」音色来自这台设备，女声 / 童音排前面；「本地神经音」在浏览器内离线合成，运行时与约 6MB 中文音色均站内携带、本地读取，合成感偏机械。本地神经音不使用下方音色与音调，语速仍生效。想要更多可爱的系统音色：打开 Windows「设置 → 时间和语言 → 语音」，点「添加语音」加装中文自然语音包，装完回到本页刷新即可在音色列表看到。</span>
+      <span class="set-note">「系统本机语音」音色来自这台设备，女声 / 童音排前面；「本地神经音」浏览器内离线合成，运行时与约 6MB 中文音色站内携带、本地读取，合成感偏机械，不用下方音色与音调，语速仍生效。要更多系统音色：Windows「设置 → 时间和语言 → 语音」→「添加语音」装中文自然语音包，回本页刷新即可在列表看到。</span>
       <div class="set-row">
         <span class="set-label">语速</span>
         <input id="setRate" type="range" min="0.6" max="1.6" step="0.05" value="1.0" aria-label="语速">
@@ -5047,7 +5047,7 @@ route();
         <span class="set-label">本地临近 / 过期提醒</span>
         <button class="set-switch" id="setNotify" type="button" role="switch" aria-label="本地临近/过期提醒"></button>
       </div>
-      <span class="set-note">只在本页面打开或装成桌面应用的前台时检测：临近（3 天内）/ 已过期且未办的条目弹一次系统通知，当天不重复。浏览器关闭不会后台推送，离线推送排阶段二；不联网、不收集数据。</span>
+      <span class="set-note">只在本页打开或装成桌面应用的前台时检测：临近（3 天内）/ 已过期未办条目弹一次系统通知，当天不重复。浏览器关闭不后台推送，离线推送排阶段二；不联网、不收集数据。</span>
     </section>
     <section class="set-sec">
       <h4>桌宠</h4>
