@@ -65,7 +65,7 @@ Compress-Archive index.js,package.json,scf_bootstrap deploy.zip
 
 ## 5b. 路线 B：CloudBase CLI 声明式部署（可选，替代第 2–5 步手动点控制台）
 
-函数形态、运行时、网关路径、匿名访问已固化在同目录 `cloudbaserc.json`（函数名 `classCloudHttp`、`type: HTTP`、Node 18.15、超时 60s、内存 256MB、`public: true`、`gatewayPath: /proxy2`、无第三方依赖）。首次部署即由 CLI 创建函数并配好访问。
+函数形态、运行时、网关路径、匿名访问已固化在同目录 `cloudbaserc.json`（函数名 `classCloudHttp`、`type: HTTP`、Node 18.15、超时 60s、内存 256MB、`public: true`、`gatewayPath: /proxy2`、无第三方依赖）。经 CLI 3.9.5 源码核实：`type / gatewayPath / public` 三项均由配置文件读取，命令行 `--httpFn --path /proxy2` 为冗余兜底；首次部署即由 CLI 创建函数并配好访问。
 
 1. 本机装 Node 18+，全局安装 CLI：`npm i -g @cloudbase/cli`。
 2. 登录（二选一，均本人操作，凭据不入仓库）：
@@ -79,6 +79,8 @@ tcb fn deploy classCloudHttp --httpFn --path /proxy2 --force --yes -e class-clou
 ```
 
 > `--httpFn` 显式声明 HTTP 函数（不带则默认建成事件函数、无法走 HTTP 地址，且类型创建后不可互转）；`--path /proxy2` 自动收敛网关路由；`--force --yes` 覆盖同名函数并跳过交互确认。
+>
+> CLI 3.9.5 配置口径（已对照官方 schema 与本机 CLI 源码核实）：`type / gatewayPath / public / installDependency / memorySize / timeout / runtime / dir` 字段均合法；`timeout / memorySize` 无命令行 flag，只取 `cloudbaserc.json`；`runtime` 仅首次部署生效；配置文件缺 `envVariables` 字段时，部署后须回控制台核对六组 Key 未被清空（见第 8 节）。
 
 5. 部署完成拿到根地址（同第 5 步，`/proxy2`）；环境变量仍按第 4 步在控制台配六组 Key。
 
