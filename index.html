@@ -1098,13 +1098,13 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
       <span>GXAU · NET-ENG 2502</span>
     </div>
     <div class="gate-h1">班级云库</div>
-    <p class="gate-sub">网络工程技术（本）2502班 的班级工作协助门户：资料、入口、找人、问答都在这儿。输入<b>班级口令</b>进入。名册只存序号与学号后三位，姓名与完整学号都不落库、不上网。</p>
+    <p class="gate-sub">2502 班的班级工作协助门户：资料、入口、找人、问答都在这。输入<b>班级口令</b>进入；名册只存序号与学号后三位，姓名与完整学号不落库。</p>
     <input id="gateInput" type="text" inputmode="numeric" autocomplete="off" placeholder="班级口令" aria-label="班级口令">
     <div class="gate-err" id="gateErr"></div>
     <div class="gate-actions">
       <button class="btn" id="gateGo">进入</button>
     </div>
-    <p class="gate-note">口令仅用于挡住陌生访客与搜索引擎，不是真正的安全边界。文档的实际权限由 WPS 账号与分享设置决定，网页不复制任何文档内容。</p>
+    <p class="gate-note">口令只挡陌生访客与搜索引擎，不是真正的安全边界；文档权限由 WPS 账号与分享设置决定，网页不复制内容。</p>
   </div>
 </div>
 
@@ -1252,7 +1252,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
 
     <div class="portal-alert">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>
-      <div>FTP 地址在 Chrome / Edge / Firefox 里已经不再直接支持，点开会无反应。请改用 Windows 资源管理器的地址栏、或 FileZilla 这类客户端访问，并且必须在校园网内。</div>
+      <div>浏览器已不再直接支持 FTP 地址，请用 Windows 资源管理器地址栏或 FileZilla 访问，且须在校园网内。</div>
     </div>
 
     <div class="portal-group">
@@ -1265,7 +1265,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
       <div class="portal-list" id="portalB"></div>
     </div>
 
-    <p class="portal-xlink">这页只放「要登录去办事」的系统。校内那些资源站（知网、理论库、文库等 23 个）不在这儿，在 <a href="#/res">资料库</a> 那一栏 —— 它们算资料，不算入口。</p>
+    <p class="portal-xlink">本页只放要登录办事的系统；知网、文库等 23 个资源站属资料，见 <a href="#/res">资料库</a>。</p>
   </div>
 </section>
 
@@ -1281,7 +1281,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
 
     <div class="portal-alert">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>
-      <div>文件和清单都在 WPS 里，网页只给入口，不复制内容。浏览器窗口里看到的就是 WPS 的页面本身；要单独开一页，点「在 WPS 中打开」。</div>
+      <div>文件和清单都在 WPS 里，网页只给入口、不复制内容；要单独开一页，点「在 WPS 中打开」。</div>
     </div>
 
     <div id="resWrap"></div>
@@ -1289,8 +1289,8 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
     <div class="portal-group" style="margin-top:30px">
       <div class="group-h"><h3>校内资源站 · 23</h3><span>源自资源访问控制系统</span></div>
       <div class="portal-list" id="resSrc"></div>
-      <p class="portal-xlink">这些条目本身不直连：校外先登录资源访问控制系统，在站内点对应系统才会被代理进内网；校园网内把域名补成 https:// 就能开。点任意一条会先带你到门户登录页。</p>
-      <p class="portal-xlink">条目状态：没标角标的默认可用；标「待核实」的先找班委确认再用；标「已过期」的不再作为入口，下面会写替代去向。状态由班委核对后标注，正式以班群和学校官方为准。</p>
+      <p class="portal-xlink">条目不直连：校外先登录资源访问控制系统，站内点对应系统才代理进内网；校园网内把域名补成 https:// 即可开。</p>
+      <p class="portal-xlink">状态：无角标默认可用；「待核实」先找班委确认；「已过期」不再作为入口，下方写替代去向。标注由班委核对，正式以班群和官方为准。</p>
     </div>
   </div>
 </section>
@@ -1523,8 +1523,8 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
 
     <div class="maint-block" style="margin-top:28px">
       <h3>网页与文档的关系</h3>
-      <p>这套网页只做索引、指引和问答，不存文档正文。GitHub Pages 上只有匿名端口目录和链接，没有任何姓名、完整学号、文档正文、附件或成绩数据。真正的访问控制发生在 WPS：成员点开链接后，WPS 会先校验他的账号与权限，没权限的人看到的只是一张「无权访问」的提示。因此就算网页链接被转发出去，文件本身也不会泄露。</p>
-      <p>这也是这套结构能长期用的原因：调整权限不用改代码，在 WPS 里点几下就行；网页不需要维护数据。</p>
+      <p>网页只做索引、指引和问答，不存文档正文；Pages 上只有匿名端口目录和链接，没有姓名、完整学号、正文、附件或成绩。访问控制在 WPS：点开链接先校验账号权限，无权者只看到「无权访问」，链接被转发文件也不泄露。</p>
+      <p>改权限不用改代码，在 WPS 里点几下即可；网页不维护数据。</p>
     </div>
   </div>
 </section>
@@ -1540,7 +1540,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
     <div class="task">
       <div class="task-h"><span class="task-t">站内 AI 实验（旁路）</span><span class="task-meta">静态实验 · 记录只存本机</span></div>
       <div class="task-b">
-        <p>两个跑在本站目录里的静态实验：云端 API 对话、浏览器本地推理。供通用模型折腾和能力验证，不承担班级办事责任；对话记录只留这台设备，填的 Key 不进代码。门面「问问」只答班级事务，通用对话来这里。</p>
+        <p>两个站内静态实验：云端 API 对话、浏览器本地推理；供通用模型折腾与验证，不担班级办事责任，记录只留本机、Key 不进代码。门面「问问」只答班级事务，通用对话来这里。</p>
         <div class="link-acts">
           <a class="btn btn-sm" href="ai-lab/index.html">打开实验目录</a>
         </div>
@@ -1550,11 +1550,11 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
     <div class="task">
       <div class="task-h"><span class="task-t">01 · AI 工具台</span><span class="task-meta">开箱即用 · 不用 Key</span></div>
       <div class="task-b">
-        <p>42 个入口按用途分七类，默认只露组名，用到哪组点开哪组。都不用申请密钥：标「免登录」的直接进；标「要登录」的注册个账号就有免费额度。</p>
+        <p>42 个入口分七类，默认只露组名，用到哪组点开哪组；都不用申请密钥：「免登录」直接进，「要登录」注册即有免费额度。</p>
         <div id="aiSites"></div>
-        <p style="font-size:12.5px;color:var(--ink3);margin:14px 0 0">多数 AI 网站禁止被别的网页嵌进来看，所以「内嵌试一下」常常是一片空白，这是对方的安全设置；点「打开」在新标签里用最稳。</p>
+        <p style="font-size:12.5px;color:var(--ink3);margin:14px 0 0">多数 AI 网站禁止被网页内嵌，「内嵌试一下」常空白，是对方安全设置；点「打开」新标签使用最稳。</p>
         <div style="margin-top:20px;border-top:1px dashed var(--line);padding-top:16px">
-          <p style="font-size:12.5px;color:var(--ink3);margin:0 0 10px">要自己接 API、跑通用模型对话（填接口地址、模型和 Key），统一收到旁路「云端对话实验」里，主站不再另铺一套填表界面；填的 Key 只存在你这台设备的浏览器，不进代码。门面「问问」只答班级事务，通用写作、折腾模型去旁路。</p>
+          <p style="font-size:12.5px;color:var(--ink3);margin:0 0 10px">要自己接 API 跑通用对话（填地址、模型、Key），统一收到旁路「云端对话实验」，主站不再另铺填表界面；Key 只存本机浏览器、不进代码。门面「问问」只答班级事务，通用写作与折腾模型去旁路。</p>
           <div class="link-acts">
             <a class="btn btn-sm" href="ai-lab/cloud-chat.html">打开云端对话实验</a>
           </div>
@@ -1568,7 +1568,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
         <p>按文件大小选一条路：几百 MB 走微信或 PairDrop，几十 KB 压进链接；最后可以把地址变成二维码，让手机扫进来。</p>
 
           <div class="eyebrow" style="margin:18px 0 8px">① 先把要发的文件过一遍</div>
-          <p style="font-size:12.5px;color:var(--ink3);margin:0 0 10px">把要交的文件拖进来，或一次多选：帮你数清楚有几个、多大、哪个超限、哪个格式不对；收作业时还能按文件名里的学号尾号念出「谁没交」，最后复制一份清单发群里。</p>
+          <p style="font-size:12.5px;color:var(--ink3);margin:0 0 10px">拖进来或一次多选：数清几个、多大、哪个超限、格式不对；收作业时按文件名尾号念出「谁没交」，复制清单发群。</p>
           <div class="p-drop" id="fDrop">把文件拖到这里，或 <label class="p-pick" tabindex="0">点这里选<input id="fPick" type="file" multiple aria-label="选择要清点的文件"></label></div>
           <div class="p-row">
             <label>单文件上限（MB）<input id="fMax" class="p-in" type="number" value="200"></label>
@@ -1579,7 +1579,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
             <button class="btn btn-sm ghost" id="fCopy">复制清单</button>
             <button class="btn btn-sm ghost" id="fClear">清空</button>
           </div>
-          <div class="p-out" id="fOut">拖文件进来就会列在这里。文件不上传，只在这台电脑的页面内存里过一遍。</div>
+          <div class="p-out" id="fOut">拖文件进来列在这里；文件不上传。</div>
         </div>
 
           <div class="eyebrow" style="margin:18px 0 8px">几百 MB 的大文件 · 两条路</div>
@@ -1609,7 +1609,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
           </div>
           <div id="qrBox" class="qr-box">扫码就能打开，尺寸随内容变长而变密。</div>
 
-        <p style="font-size:12.5px;color:var(--ink3);margin:16px 0 0">你在手机上？让电脑那边打开微信文件传输助手网页版，把文件拖进去，你在手机微信里收；或者两边都开 PairDrop，手机输电脑屏幕上的 6 位码。</p>
+        <p style="font-size:12.5px;color:var(--ink3);margin:16px 0 0">手机上用：电脑开微信文件传输助手网页版拖文件，手机微信收；或两边都开 PairDrop，手机输电脑屏幕上的 6 位码。</p>
 
       </div>
     </div>
@@ -1632,20 +1632,20 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
     <div class="task">
       <div class="task-h"><span class="task-t">04 · 模拟电脑</span><span class="task-meta">真 x86 虚拟机 · v86</span></div>
       <div class="task-b">
-        <p>不是皮肤：浏览器里跑一台真的 x86 虚拟机（v86，BSD 许可，2012 年维护至今）。点启动开一个全屏窗口，你会看到 Linux 2.6 的引导日志一路滚过去，最后停在 <b class="mono">/root#</b> 提示符 —— 那里能敲真命令，不是画的。</p>
+        <p>浏览器里跑一台真 x86 虚拟机（v86，BSD 许可）。启动后全屏窗口看到 Linux 2.6 引导日志，停在 <b class="mono">/root#</b> 提示符，能敲真命令，不是画的。</p>
         <div class="link-acts">
           <button class="btn btn-sm" id="vmGo">启动 Linux</button>
           <button class="btn btn-sm ghost" id="vmWin">换 Windows 98</button>
           <button class="btn btn-sm ghost" id="vmSite">打开 v86 官网</button>
         </div>
-        <p style="font-size:12.5px;color:var(--ink3);margin:12px 0 0">首次启动要下载 WebAssembly 和系统镜像，约 30–60 秒，之后就这只窗口能一直用。手机上不划算：虚拟机要键盘，手机只有触屏。</p>
+        <p style="font-size:12.5px;color:var(--ink3);margin:12px 0 0">首次启动下载 WASM 与系统镜像约 30–60 秒，之后窗口可一直用；手机不划算——虚拟机要键盘，手机只有触屏。</p>
       </div>
     </div>
 
     <div class="task">
       <div class="task-h"><span class="task-t">05 · 远程协助</span><span class="task-meta">帮同学看电脑，三条路</span></div>
       <div class="task-b">
-        <p>这里没有「远程控制」按钮，这是有意的：远程桌面的前提是<b>对方那台电脑正开着</b>，并且装了一个服务端。页面壳是 GitHub Pages 静态站，只另挂了一个对话兜底的云端函数；它不能常开别人的机器，也没有常驻服务端可挂，塞一个远程控制按钮进来只会跳到别人的网站。</p>
+        <p>这里没有「远程控制」按钮，是有意的：远程桌面需对方电脑常开并装服务端；静态站挂不了常驻服务端，塞按钮只会跳到别人网站。</p>
         <p style="font-size:13px;color:var(--ink2);margin:0 0 4px">真要连，按场景选：</p>
         <ul style="font-size:13px;color:var(--ink2);line-height:1.9;margin:0 0 14px;padding-left:18px">
           <li><b>临时帮一次</b>：Windows 自带「快速助手」，双方按 <span class="mono">Win + Ctrl + Q</span>，输一次性验证码即可，什么都不用装。</li>
@@ -1663,7 +1663,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
     <div class="task">
       <div class="task-h"><span class="task-t">06 · 手机看电脑版 / 电脑看手机版</span><span class="task-meta">不用装东西，浏览器自己就能切</span></div>
       <div class="task-b">
-        <p>WPS 给你哪套界面，只看你浏览器报上去的身份（User-Agent）。网页没有权限改它 —— 这是浏览器的硬限制，任何网站都做不到，所以「在页面上点一下换界面」这种按钮不可能真的生效。</p>
+        <p>WPS 给哪套界面只看浏览器上报的身份（User-Agent）；网页无权改它，这是浏览器硬限制，任何网站都做不到，页面上的「换界面」按钮不可能真生效。</p>
         <p style="font-size:13px;color:var(--ink2);margin:0 0 6px">能做的是让浏览器自己去说。对照你正在用的环境，一次设好，之后一直有效：</p>
         <ul style="font-size:13px;color:var(--ink2);line-height:1.9;margin:0 0 14px;padding-left:18px">
           <li><b>手机 · 微信或 QQ 里点开的</b>：内置浏览器没有桌面版开关。先点右上角「…」→「在浏览器打开」，跳到 Chrome、Edge 或夸克；再到那个浏览器的菜单里勾「请求桌面网站 / 电脑版网页」，刷新即可。</li>
@@ -1671,14 +1671,14 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
           <li><b>电脑 · Chrome、Edge 想看成手机版</b>：按 <span class="mono">F12</span>，再按 <span class="mono">Ctrl + Shift + M</span>，顶部会出现设备框，左边选 iPhone 或安卓机型，刷新一下。关掉开发者工具就恢复原样。</li>
           <li><b>电脑 · Firefox</b>：按 <span class="mono">Ctrl + Shift + M</span> 进响应式设计模式，顶部选机型即可。</li>
         </ul>
-        <p style="font-size:12.5px;color:var(--ink3);margin:12px 0 0">这些开关都在浏览器里，本站一个都碰不到，也不会记录你的设置。预览窗口里那颗<b>「换端」</b>只按你当前设备给对应做法，不会假装切换——换端要在服务端改 <span class="mono">User-Agent</span>，我们试过用云端代取，能拿到手机版的壳但文件列表是空的，所以没启用。想看真移动版，点地址栏右边 ▣ 扫码，手机打开就是 WPS 给的移动版。</p>
+        <p style="font-size:12.5px;color:var(--ink3);margin:12px 0 0">这些开关都在浏览器里，本站碰不到也不记录。预览窗里的「换端」只按当前设备给对应做法，不假装切换；换端要服务端改 <span class="mono">User-Agent</span>，云端代取只能拿到空壳，故未启用。想看真移动版，点地址栏 ▣ 扫码用手机打开。</p>
       </div>
     </div>
 
     <div class="task" id="task-rename">
       <div class="task-h"><span class="task-t">07 · 批量重命名</span><span class="task-meta">浏览器内改 · 打包新 zip 下载</span></div>
       <div class="task-b">
-        <p>把一堆文件按同一套规则一起改名：加前缀 / 后缀、查找替换、按序号编排。序号可按加入顺序或按文件名排序后编号。改名只在这台电脑的页面内存里进行，<b>本机原文件一个都不会动</b>；预览没问题后，打包成一个新的 zip 下载。</p>
+        <p>按同一套规则批量改名：加前缀 / 后缀、查找替换、序号编排（可按加入顺序或文件名排序）。只在本机页面内存处理，原文件不动，预览后打包新 zip 下载。</p>
 
         <div class="p-drop" id="rnDrop">把文件拖到这里，或 <label class="p-pick" tabindex="0">点这里选<input id="rnPick" type="file" multiple aria-label="选择要批量重命名的文件"></label></div>
 
@@ -1713,14 +1713,14 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
           <button class="btn btn-sm" id="rnZip">打包下载改名后的文件</button>
           <button class="btn btn-sm ghost" id="rnClear">清空</button>
         </div>
-        <div class="p-out" id="rnOut">拖文件进来就会在这里预览「原名 → 新名」。文件不上传，只在这台电脑的页面内存里过一遍。</div>
+        <div class="p-out" id="rnOut">拖文件进来预览「原名 → 新名」；文件不上传。</div>
       </div>
     </div>
 
     <div class="task" id="task-image">
       <div class="task-h"><span class="task-t">08 · 图片压缩</span><span class="task-meta">浏览器内压 · 打包新 zip 下载</span></div>
       <div class="task-b">
-        <p>活动照片、截图一批太大，发群或传库前先压一遍。压缩只在这台电脑的页面内存里进行，<b>原图不会被改动、也不上传</b>；压好后打包成一个新的 zip 下载。</p>
+        <p>照片、截图一批太大，发群或传库前先压一遍；只在本机内存处理，原图不动、不上传，压好打包新 zip 下载。</p>
 
         <div class="p-drop" id="icDrop">把图片拖到这里，或 <label class="p-pick" tabindex="0">点这里选<input id="icPick" type="file" multiple accept="image/*" aria-label="选择要压缩的图片"></label></div>
 
@@ -1739,7 +1739,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
           <button class="btn btn-sm" id="icZip">打包下载压缩后的图片</button>
           <button class="btn btn-sm ghost" id="icClear">清空</button>
         </div>
-        <div class="p-out" id="icOut">拖图片进来就会在这里预览每张的压缩前后大小。文件不上传，只在这台电脑的页面内存里过一遍。</div>
+        <div class="p-out" id="icOut">拖图片进来预览每张压缩前后大小；文件不上传。</div>
         <p style="font-size:12.5px;color:var(--ink3);margin:12px 0 0">选「按原图格式」时，PNG / WebP 保留透明，JPEG 铺白底；JPEG 本身会丢掉透明通道。GIF 动图原样保留、不参与缩放与转码，仍会打进同一个 zip；WebP 需较新浏览器支持。</p>
       </div>
     </div>
@@ -1747,7 +1747,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
     <div class="task" id="task-text">
       <div class="task-h"><span class="task-t">09 · 文本批处理</span><span class="task-meta">浏览器内清洗 · 复制或下载 txt</span></div>
       <div class="task-b">
-        <p>收上来的名单、签到、通知草稿粘贴进来，一次性去掉首尾空格、空行、重复行，再做查找替换。处理只在这台电脑的页面内存里进行，<b>不上传、不改本机文件</b>；结果可直接复制或下载成 txt。</p>
+        <p>名单、签到、草稿粘进来，去掉首尾空格、空行、重复行，再查找替换；只在本机内存处理、不上传，结果可复制或下载 txt。</p>
 
         <label>原文（每行一条）<textarea id="txIn" class="p-in p-ta" rows="6" placeholder="粘贴多行文本；也可以把 .txt 文件直接拖进来"></textarea></label>
 
@@ -1781,16 +1781,16 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
           <button class="btn btn-sm ghost" id="txDownload">下载 txt</button>
           <button class="btn btn-sm ghost" id="txClear">清空</button>
         </div>
-        <div class="p-out" id="txOut">粘贴文本后点「处理文本」，这里会预览清洗后的结果与前后行数。文本不上传，只在这台电脑的页面内存里过一遍。</div>
-        <p style="font-size:12.5px;color:var(--ink3);margin:12px 0 0">查找替换按普通文字匹配，不是正则表达式；去重按整行完全相同判定，保留第一次出现的那条。去行首编号剥掉行首 `1、` `1.` `1)` `（1）` `1-` `1：` 这类编号前缀（数字后须跟分隔符，年份等不会被误剥）；去括号备注删掉中英文圆括号及其内文字，括号内为空也剥，只处理单层括号。去不可见字符删掉零宽空格 / 零宽连接符 / 软连字符 / BOM 等隐形字符，全角空格与不间断空格归一为普通空格，避免隐形字符让两条看似相同的行去重失败。排序按中文字典序升序；编号在排序之后从 01 起加在行首，位数随行数自适应。「提取指定列」按分隔符把每行切成几列再取那一列，取不到该列的行按空行处理；分隔符按普通文字匹配。</p>
+        <div class="p-out" id="txOut">点「处理文本」后预览结果与前后行数；文本不上传。</div>
+        <p style="font-size:12.5px;color:var(--ink3);margin:12px 0 0">查找替换按普通文字匹配，非正则；去重按整行完全相同，保留首条。去行首编号剥 `1、1.1)（1）1-1：` 类前缀（数字后须跟分隔符，年份不误剥）；去括号备注删单层中英文圆括号及内文。去不可见字符清零宽 / 软连字符 / BOM 等隐形字符，全角与不间断空格归一普通空格。排序按中文字典序升序；编号在排序后从 01 起加行首，位数自适应。「提取指定列」按分隔符切列取那一列，取不到按空行处理。</p>
       </div>
     </div>
 
     <div class="task" id="task-lanchat">
       <div class="task-h"><span class="task-t">10 · 局域网聊天室</span><span class="task-meta">同 WiFi 多人 · 需启动中继</span></div>
       <div class="task-b">
-        <p>同一 WiFi / 局域网内临时凑一起聊：在一台电脑跑零依赖中继脚本，其他人浏览器开它的局域网地址收发消息。消息只存在中继机器，不接公网、不做账号；适合课间、实训课临时分组沟通，正式通知仍走班群或官方渠道。</p>
-        <p style="font-size:12.5px;color:var(--ink3);margin:12px 0 0">Pages 这个静态页本身连不到中继，也不单独挂页面入口——需先在一台电脑的仓库目录跑 <span class="mono">node tools/lan-chat/server.js</span>，再用终端打印的 <span class="mono">http://&lt;中继机IP&gt;:8788/</span> 打开；不发密码、身份证、成绩等敏感信息，也别把端口暴露到公网。步骤与边界见 <span class="mono">tools/lan-chat/README.md</span>。</p>
+        <p>同 WiFi / 局域网临时分组聊：一台电脑跑中继脚本，其他人浏览器开它的局域网地址收发；消息只存中继机，不接公网、不做账号，正式通知仍走班群或官方渠道。</p>
+        <p style="font-size:12.5px;color:var(--ink3);margin:12px 0 0">静态页连不到中继，也不单独挂入口：先在仓库目录跑 <span class="mono">node tools/lan-chat/server.js</span>，再用终端打印的 <span class="mono">http://&lt;中继机IP&gt;:8788/</span> 打开；不发密码、身份证、成绩等敏感信息，端口别暴露公网。步骤见 <span class="mono">tools/lan-chat/README.md</span>。</p>
       </div>
     </div>
   </div>
@@ -1831,21 +1831,21 @@ const MEMBERS = [
 
     <div class="maint-block">
       <h3>三、内嵌预览为什么可能空白</h3>
-      <p>「尝试内嵌预览」是在页面里用 iframe 打开 WPS 链接。WPS 与多数校内系统都设置了禁止外部页面嵌套的安全策略，这时预览区会显示拒绝或空白——这是对方的安全设置，不是页面故障，也无法绕过。遇到这种情况点「在 WPS 中打开」，浏览器新标签页里正常访问。</p>
-      <p>所以本页把内嵌预览定位为「顺手看一眼」，真正的阅览与编辑始终在 WPS 里完成，这样权限校验也始终由 WPS 负责。</p>
+      <p>「尝试内嵌预览」用 iframe 打开 WPS 链接；WPS 与多数校内系统禁止外部页面嵌套，预览区会拒绝或空白，这是对方安全设置、无法绕过。遇到就点「在 WPS 中打开」，新标签正常访问。</p>
+      <p>内嵌预览只作「顺手看一眼」，真正阅览编辑始终在 WPS 完成，权限校验也由 WPS 负责。</p>
     </div>
 
     <div class="maint-block">
       <h3>四、公开仓库的隐私问题</h3>
       <div class="warn-box">
-        GitHub Pages 免费版只能挂公开仓库，任何人都能打开这个网址、也能在仓库里看到源码。所以名册里<b>不存完整学号</b>：45 人的学号一律只保留后三位，完整学号只存在于班级 WPS 云库。除此之外还有两层降低暴露的手段：<b>noindex 阻止搜索引擎收录</b>、<b>口令门挡住随手点开的人</b>——这两层都不是真正的安全措施，只是降低被随手翻到的概率。<br><br>
-        如果还想更稳：① 用学校服务器或教育网空间托管（可做真实鉴权）；② 现在名册已经只保留「序号 + 尾号」，连姓名都没有；若连尾号也不想露，把 no 清空、只按端口序号对人即可。文档本身的权限是安全的，因为文件都在 WPS 里。
+        GitHub Pages 免费版只能挂公开仓库，任何人都能打开网址、看到源码。所以名册<b>不存完整学号</b>：45 人只留学号后三位，完整学号只在班级 WPS 云库。另有两层降低暴露：<b>noindex 阻止收录</b>、<b>口令门挡随手点开的人</b>；这两层都不是真正安全措施，只降低被翻到的概率。<br><br>
+        想更稳：① 用学校服务器或教育网空间托管（可做真实鉴权）；② 名册现只留「序号 + 尾号」、无姓名，若尾号也不想露，把 no 清空、只按端口序号对人。文档权限本身是安全的，文件都在 WPS 里。
       </div>
     </div>
 
     <div class="maint-block">
       <h3>五、给评奖评优留的位置</h3>
-      <p>这套结构先把「材料归位」做掉，评优就不靠临时翻聊天记录。建议每学期在共享库里固定四类目录：<span class="mono">01 通知归档 / 02 集体荣誉 / 03 个人材料 / 04 申报汇总</span>；个人证书扫描件各人放进自己的独立文件夹。学期末班委只需打开总目录，逐人核对即可，不必再逐个私聊收材料。</p>
+      <p>先把「材料归位」做掉，评优不靠临时翻聊天记录。建议每学期在共享库固定四类目录：<span class="mono">01 通知归档 / 02 集体荣誉 / 03 个人材料 / 04 申报汇总</span>；个人证书扫描件各人放自己文件夹。期末班委打开总目录逐人核对，不必逐个私聊收材料。</p>
     </div>
 
     <div class="maint-block">
