@@ -2952,7 +2952,6 @@ async function cloudLedgerPull(){
   } catch(e){ /* 云端不可达：保留本地缓存 */ }
 }
 async function cloudLedgerAdd(entry){
-  if (!ledgerToken()) return null;
   try {
     const r = await fetch(LEDGER_API + "/ledger", { method: "POST", headers: ledgerAuthHeaders(), body: JSON.stringify(entry) });
     if (!r.ok) return null;
@@ -2961,11 +2960,9 @@ async function cloudLedgerAdd(entry){
   } catch(e){ return null; }
 }
 async function cloudLedgerStatus(id, status){
-  if (!ledgerToken()) return;
   try { await fetch(LEDGER_API + "/ledger/" + encodeURIComponent(id) + "/status", { method: "POST", headers: ledgerAuthHeaders(), body: JSON.stringify({ status }) }); } catch(e){}
 }
 async function cloudLedgerRemove(id){
-  if (!ledgerToken()) return;
   try { await fetch(LEDGER_API + "/ledger/" + encodeURIComponent(id), { method: "DELETE", headers: ledgerAuthHeaders() }); } catch(e){}
 }
 
@@ -3129,7 +3126,6 @@ async function cloudHandoverPull(){
   } catch(e){ /* 云端不可达：保留本地缓存 */ }
 }
 async function cloudHandoverSave(map){
-  if (!ledgerToken()) return;
   try { await fetch(LEDGER_API + "/handover", { method: "POST", headers: ledgerAuthHeaders(), body: JSON.stringify({ map: map || {} }) }); } catch(e){}
 }
 
