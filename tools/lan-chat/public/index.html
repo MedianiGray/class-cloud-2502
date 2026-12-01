@@ -24,6 +24,8 @@ body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMac
 .nick-row input{flex:1;max-width:220px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:14px}
 .msgs{display:flex;flex-direction:column;gap:10px;min-height:300px}
 .empty{margin:auto;text-align:center;color:var(--ink3);font-size:13.5px;padding:40px 0}
+.newbar{align-self:center;margin:0 auto;padding:6px 14px;background:var(--green);color:#fff;border-radius:999px;font-size:12.5px;cursor:pointer;box-shadow:0 2px 8px rgba(46,83,72,.25);display:none}
+.newbar.show{display:inline-flex}
 .bubble{display:flex;flex-direction:column;gap:3px;max-width:78%}
 .bubble.me{align-self:flex-end;align-items:flex-end}
 .bubble.other{align-self:flex-start}
@@ -55,6 +57,7 @@ body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMac
       <input id="nick" maxlength="20" placeholder="给自己起个称呼" autocomplete="off">
     </div>
     <div class="msgs" id="msgs"><div class="empty">还没有消息，发第一条试试。</div></div>
+    <div class="newbar" id="newbar" role="button" tabindex="0" aria-label="回到底部查看新消息">↓ 新消息</div>
   </main>
 
   <footer class="composer">
@@ -73,8 +76,11 @@ body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMac
   var sendBtn = document.getElementById("send");
   var msgsEl = document.getElementById("msgs");
   var statusEl = document.getElementById("status");
+  var newbar = document.getElementById("newbar");
   var lastId = 0;
   var seen = {};
+  var unread = 0;
+  var stickBottom = true;
 
   try { nickInput.value = localStorage.getItem("lan-chat-name") || ""; } catch(e){}
 
@@ -86,17 +92,30 @@ body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMac
   function fmtTime(ts){
     var d = new Date(ts);
     var p = function(n){ return (n<10?"0":"")+n; };
-    return p(d.getHours()) + ":" + p(d.getMinutes());
+    var hm = p(d.getHours()) + ":" + p(d.getMinutes());
+    if (d.toDateString() === new Date().toDateString()) return hm;
+    return (d.getMonth()+1) + "/" + d.getDate() + " " + hm;
+  }
+  function nearBottom(){
+    return msgsEl.scrollHeight - msgsEl.scrollTop - msgsEl.clientHeight < 60;
+  }
+  function scrollToBottom(){
+    msgsEl.scrollTop = msgsEl.scrollHeight;
+    stickBottom = true;
+    unread = 0;
+    newbar.classList.remove("show");
   }
   function myName(){ return nickInput.value.trim(); }
 
   function render(list){
     var empty = msgsEl.querySelector(".empty");
+    var added = 0, hasMe = false;
     list.forEach(function(m){
       if (seen[m.id]) return;
       seen[m.id] = true;
       if (empty) { empty.remove(); empty = null; }
       var me = myName() && m.name === myName();
+      if (me) hasMe = true;
       var b = document.createElement("div");
       b.className = "bubble " + (me ? "me" : "other");
       var meta = document.createElement("div");
@@ -107,8 +126,14 @@ body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMac
       body.textContent = m.text;
       b.appendChild(meta); b.appendChild(body);
       msgsEl.appendChild(b);
+      added++;
     });
-    msgsEl.scrollTop = msgsEl.scrollHeight;
+    if (hasMe || stickBottom) { scrollToBottom(); }
+    else if (added > 0) {
+      unread += added;
+      newbar.textContent = "↓ " + unread + " 条新消息";
+      newbar.classList.add("show");
+    }
   }
 
   function poll(){
@@ -142,11 +167,18 @@ body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMac
     }).then(function(r){ if(!r.ok) return r.json().then(function(d){throw new Error(d.e||("HTTP "+r.status));}); return r.json(); })
       .then(function(d){
         textInput.value = "";
-        if (d.message) { seen[d.message.id]=true; if(d.message.id>lastId)lastId=d.message.id; render([d.message]); }
+        if (d.message) { if(d.message.id>lastId) lastId=d.message.id; render([d.message]); }
       })
       .catch(function(e){ alert("发送失败：" + (e.message||"网络")); })
       .finally(function(){ sendBtn.disabled = false; textInput.focus(); });
   }
+
+  msgsEl.addEventListener("scroll", function(){
+    stickBottom = nearBottom();
+    if (stickBottom) { unread = 0; newbar.classList.remove("show"); }
+  });
+  newbar.addEventListener("click", scrollToBottom);
+  newbar.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); scrollToBottom(); } });
 
   sendBtn.addEventListener("click", send);
   textInput.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); send(); } });
