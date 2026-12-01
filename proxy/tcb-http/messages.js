@@ -39,6 +39,12 @@ function createMessageService(store) {
       const msg = { id: String(id), name: name, content: content, at: Date.now() };
       await store.insert("messages", msg);
       return msg;
+    },
+
+    async remove(id) {
+      const ok = await store.remove("messages", String(id));
+      if (!ok) throw httpError(404, "消息不存在");
+      return { ok: true };
     }
   };
 }
@@ -74,6 +80,11 @@ function handleMessages(deps) {
       if (!canWrite()) return sendJson(res, 403, { e: "写入未开放或写令牌不正确" }, cors);
       const body = JSON.parse((await readBody(req)) || "{}");
       return sendJson(res, 200, { ok: true, message: await service.add(body) }, cors);
+    }
+    if (method === "DELETE") {
+      if (!canWrite()) return sendJson(res, 403, { e: "写入未开放或写令牌不正确" }, cors);
+      const segId = url.pathname.split("/").filter(Boolean)[1];
+      return sendJson(res, 200, await service.remove(segId), cors);
     }
     return sendJson(res, 405, { e: "method not allowed" }, cors);
   })().catch((e) => {

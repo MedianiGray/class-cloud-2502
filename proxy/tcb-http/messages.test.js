@@ -82,6 +82,17 @@ function check(name, cond, extra) {
     method: "POST", headers: { "x-ledger-token": "secret-123" }, body: "not-json"
   });
   check("坏 JSON 400", r.status === 400);
+  const posted = await (await fetch(open.base + "/messages", {
+    method: "POST", headers: { "x-ledger-token": "secret-123" }, body: JSON.stringify({ content: "待删" })
+  })).json();
+  r = await fetch(open.base + "/messages/" + posted.message.id, {
+    method: "DELETE", headers: { "x-ledger-token": "secret-123" }
+  });
+  check("DELETE 消息 200", r.status === 200);
+  r = await fetch(open.base + "/messages/" + posted.message.id, {
+    method: "DELETE", headers: { "x-ledger-token": "secret-123" }
+  });
+  check("再删 404", r.status === 404);
   r = await fetch(open.base + "/messages", { method: "PUT" });
   check("其他方法 405", r.status === 405);
   open.close();
