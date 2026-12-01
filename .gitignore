@@ -9,3 +9,5 @@ proxy/tcb/config.json
 proxy/**/config.json
 # 云函数部署 zip 为构建产物，随源码重打，不进仓库
 proxy/tcb-http/*.zip
+# 局域网聊天室运行时消息落盘，不进仓库
+tools/lan-chat/data.json

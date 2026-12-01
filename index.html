@@ -1488,7 +1488,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
   <div class="wrap">
     <div class="page-head">
       <h1 class="page-h1">高级功能</h1>
-      <p class="page-lead">先有一个站内 AI 实验旁路（云端对话 / 本地推理）。下面分两类：一类是办事帮手——42 个免 Key 的 AI 入口、查「谁没交」的传输助手、直通学委的意见箱，以及批量重命名、图片压缩、文本清洗三件本地小工具；另一类是折腾与做法指引——一台真跑的 x86 虚拟机、远程协助的三条路、手机与电脑互相看界面的正确做法。这些工具本身都在浏览器里跑；只有「问问」的联网兜底走一个云端函数代理，班级文件仍不经过本站。</p>
+      <p class="page-lead">先有一个站内 AI 实验旁路（云端对话 / 本地推理）。下面分两类：一类是办事帮手——42 个免 Key 的 AI 入口、查「谁没交」的传输助手、直通学委的意见箱，以及批量重命名、图片压缩、文本清洗三件本地小工具；另一类是折腾与做法指引——一台真跑的 x86 虚拟机、远程协助的三条路、手机与电脑互相看界面的正确做法，以及需先在本机跑中继脚本的局域网临时聊天室。除聊天室要本机起一个中继脚本外，其余工具本身都在浏览器里跑；只有「问问」的联网兜底走一个云端函数代理，班级文件仍不经过本站。</p>
     </div>
 
     <div class="task">
@@ -1737,6 +1737,17 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
         </div>
         <div class="p-out" id="txOut">粘贴文本后点「处理文本」，这里会预览清洗后的结果与前后行数。文本不上传，只在这台电脑的页面内存里过一遍。</div>
         <p style="font-size:12.5px;color:var(--ink3);margin:12px 0 0">查找替换按普通文字匹配，不是正则表达式；去重按整行完全相同判定，保留第一次出现的那条。去行首编号剥掉行首 `1、` `1.` `1)` `（1）` `1-` `1：` 这类编号前缀（数字后须跟分隔符，年份等不会被误剥）；去括号备注删掉中英文圆括号及其内文字，括号内为空也剥，只处理单层括号。去不可见字符删掉零宽空格 / 零宽连接符 / 软连字符 / BOM 等隐形字符，全角空格与不间断空格归一为普通空格，避免隐形字符让两条看似相同的行去重失败。排序按中文字典序升序；编号在排序之后从 01 起加在行首，位数随行数自适应。「提取指定列」按分隔符把每行切成几列再取那一列，取不到该列的行按空行处理；分隔符按普通文字匹配。</p>
+      </div>
+    </div>
+
+    <div class="task" id="task-lanchat">
+      <div class="task-h"><span class="task-t">10 · 局域网聊天室</span><span class="task-meta">同 WiFi 多人 · 需启动中继</span></div>
+      <div class="task-b">
+        <p>同一 WiFi / 局域网内临时凑一起聊：在一台电脑跑零依赖中继脚本，其他人浏览器开它的局域网地址收发消息。消息只存在中继机器，不接公网、不做账号；适合课间、实训课临时分组沟通，正式通知仍走班群或官方渠道。</p>
+        <div class="link-acts">
+          <a class="btn btn-sm" href="tools/lan-chat/public/index.html">打开聊天页面</a>
+        </div>
+        <p style="font-size:12.5px;color:var(--ink3);margin:12px 0 0">Pages 这个静态页本身连不到中继，需先在一台电脑的仓库目录跑 <span class="mono">node tools/lan-chat/server.js</span>，再用终端打印的 <span class="mono">http://&lt;中继机IP&gt;:8788/</span> 打开；不发密码、身份证、成绩等敏感信息，也别把端口暴露到公网。步骤与边界见 <span class="mono">tools/lan-chat/README.md</span>。</p>
       </div>
     </div>
   </div>
@@ -4919,6 +4930,9 @@ route();
     { k: ["清洗名单", "去重", "整理文本", "名单整理", "文本批处理", "排序编号", "名单去重", "清理草稿", "整理名单", "文本清洗"],
       a: "文本批处理在高级功能里：去空格、空行、重复行、查找替换、字典序排序、行首编号，结果复制或下载 txt。",
       act: { t: "去文本清洗", h: "#/plus", do: function(){ jumpToTask("task-text"); } } },
+    { k: ["聊天室", "群聊", "局域网聊天", "内网聊天", "一起聊天", "临时群聊", "多人说话", "局域网说话"],
+      a: "局域网聊天室在高级功能里：同一 WiFi 内临时凑一起聊，需先在一台电脑跑中继脚本，其他人浏览器开它的局域网地址；不接公网、不做账号，别在里面发密码成绩等敏感信息。",
+      act: { t: "去局域网聊天室", h: "#/plus", do: function(){ jumpToTask("task-lanchat"); } } },
     { k: ["提意见", "意见", "反馈", "建议", "报错", "意见箱", "找谁反映", "提个问题"],
       a: "意见箱在高级功能里，直发学委邮箱；网页不存草稿，点发送调起邮件客户端，没装邮箱可复制正文去网页版。",
       act: { t: "去意见箱", h: "#/plus", do: function(){ jumpToTask("task-feedback"); } } },
@@ -5244,6 +5258,7 @@ route();
     "task-image":    { t: "去图片压缩", h: "#/plus", do: function(){ jumpToTask("task-image"); } },
     "task-text":     { t: "去文本清洗", h: "#/plus", do: function(){ jumpToTask("task-text"); } },
     "task-feedback": { t: "去意见箱", h: "#/plus", do: function(){ jumpToTask("task-feedback"); } },
+    "task-lanchat":  { t: "去局域网聊天室", h: "#/plus", do: function(){ jumpToTask("task-lanchat"); } },
     "lab-cloud": { t: "去云端对话实验", do: function(){ openLab("cloud"); } },
     "lab-local":  { t: "去本地推理实验", do: function(){ openLab("local"); } },
     "lab-index":  { t: "去 AI 实验目录", o: "ai-lab/index.html" }
