@@ -17,7 +17,7 @@
         "LEDGER_STORAGE": "tcb",
         "TCB_ENV_ID": "class-cloud-d0gpmd6vg58eab7aa"
       },
-      "ignore": ["*.md", "deploy.zip"]
+      "ignore": ["*.md", "deploy.zip", "*.test.js", ".env.local", ".token.txt", "cloudbaserc.json", "cloudbaserc.deploy.json"]
     }
   ]
 }
