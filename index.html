@@ -4971,7 +4971,7 @@ route();
         </div>
         <div class="set-row" style="margin-top:12px">
           <span class="set-label">额度状态</span>
-          <div class="set-note" id="setQuotaBox">云端健康度与用量暂未接入：可用 / 失败次数 / 冷却、今日调用次数待云函数补字段后在此显示；当前仍按自动轮换兜底。</div>
+          <div class="set-note" id="setQuotaBox">正在读取额度与厂商状态…</div>
         </div>
       </div>
       <div class="set-api" id="setApi">
@@ -6112,10 +6112,16 @@ route();
     });
     paintPref();
     var quotaBox = $("setQuotaBox");
-    if (quotaBox && d && typeof d.today === "number") {
-      quotaBox.textContent = "今日已用 " + d.today + "/" + (d.limit || 40) + " 次；厂商可用 / 冷却状态见上方圆点。";
+    if (quotaBox) {
+      quotaBox.textContent = (d && typeof d.today === "number")
+        ? "今日已用 " + d.today + "/" + (d.limit || 40) + " 次；厂商可用 / 冷却状态见上方圆点。"
+        : "厂商可用 / 冷却状态见上方圆点。";
     }
-  }).catch(function(){ prefBox.innerHTML = '<span class="set-note">云端状态没查到，不影响离线规则。</span>'; });
+  }).catch(function(){
+    prefBox.innerHTML = '<span class="set-note">云端状态没查到，不影响离线规则。</span>';
+    var qb = $("setQuotaBox");
+    if (qb) qb.textContent = "云端额度状态没查到，不影响离线规则。";
+  });
 
   /* ---- 云端：回答强度 ---- */
   var effSeg = $("setEffort");
