@@ -18,3 +18,5 @@ node_modules/
 .env.deploy
 .token.txt
 cloudbaserc.deploy.json
+# 云端数据清理前的本地备份（含群聊留言），不进公开仓库
+.backup/
