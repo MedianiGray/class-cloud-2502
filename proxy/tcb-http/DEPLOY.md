@@ -49,7 +49,7 @@ Compress-Archive index.js,package.json,scf_bootstrap deploy.zip
 | --- | --- | --- |
 | `SF_KEY` | 硅基流动，优先兜底 | 可先只配这一家上线 |
 | `SF_KEY_FALLBACK` | 硅基流动第二把兜底 Key（可选，`SF_KEY` 不可用时备用） | 可空 |
-| `BL_KEY` | 阿里百炼 qwen-flash | 可空 |
+| `BL_KEY` | 阿里百炼 qwen3.8-flash（原 qwen-flash 2027-03-01 下线，已迁移） | 可空 |
 | `QF_KEY` | 百度千帆 ernie-5.5-flash-preview | 可空 |
 | `MS_KEY` | 魔搭 ModelScope Qwen3.5-27B | 可空 |
 | `AI_KEY` | 智谱 GLM glm-4-flash | 可空 |
