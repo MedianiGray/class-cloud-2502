@@ -3329,7 +3329,12 @@ cloudHandoverPull();
         method:"POST", headers: ledgerAuthHeaders(),
         body: JSON.stringify({ name: name, content: content })
       });
-      if (!r.ok) { textEl.value = content; toast("发送失败，稍后重试"); }
+      if (!r.ok) {
+        textEl.value = content;
+        let msg = "发送失败，稍后重试";
+        try { const d = await r.json(); if (d && d.e) msg = d.e; } catch(e){}
+        toast(msg);
+      }
       else { await pull(); }
     } catch(e){ textEl.value = content; toast("网络异常，内容已保留"); }
     finally { sending = false; sendBtn.disabled = false; }

@@ -12,10 +12,22 @@
  */
 
 const LIMITS = { name: 20, content: 400 };
+/* 最小防刷：自定义昵称间隔 intervalMs 内不能连发；昵称+相同内容 dupMs 内重复判重。
+ * 匿名「同学」多人共用，不按昵称限间隔，只做重复内容判重。内存态限频，多实例/冷启动下不严格，
+ * 仅作连点与脚本秒刷兜底；单人维护小群现阶段够用，公开多人编辑再上服务端持久化限流。 */
+const RATE = { intervalMs: 5000, dupMs: 10000 };
 
 /* ============ 业务层（纯逻辑，便于不连云做单测） ============ */
 
 function createMessageService(store) {
+  const lastAt = new Map(); // 自定义昵称 -> 上次发言时间
+  const dupAt = new Map();  // 昵称|内容 -> 最近一次发言时间
+
+  function sweep(now) {
+    for (const [k, t] of lastAt) if (now - t > RATE.dupMs) lastAt.delete(k);
+    for (const [k, t] of dupAt) if (now - t > RATE.dupMs) dupAt.delete(k);
+  }
+
   return {
     async list(sinceId) {
       const all = await store.all("messages");
@@ -36,8 +48,22 @@ function createMessageService(store) {
       const content = String((input && input.content) == null ? "" : input.content).trim().slice(0, LIMITS.content);
       if (!content) throw httpError(400, "消息内容不能为空");
 
-      const msg = { id: String(id), name: name, content: content, at: Date.now() };
+      const now = Date.now();
+      sweep(now);
+      // 自定义昵称连发间隔兜底
+      if (name !== "同学") {
+        const last = lastAt.get(name);
+        if (last && now - last < RATE.intervalMs) throw httpError(429, "发言太频繁，稍等几秒再发");
+      }
+      // 相同内容短时间重复判重（挡连点重发 / 刷同一句）
+      const ck = name + "|" + content;
+      const dup = dupAt.get(ck);
+      if (dup && now - dup < RATE.dupMs) throw httpError(429, "内容重复，请勿刷屏");
+
+      const msg = { id: String(id), name: name, content: content, at: now };
       await store.insert("messages", msg);
+      lastAt.set(name, now);
+      dupAt.set(ck, now);
       return msg;
     },
 
@@ -97,5 +123,6 @@ module.exports = {
   createMessageService,
   handleMessages,
   httpError,
-  LIMITS
+  LIMITS,
+  RATE
 };

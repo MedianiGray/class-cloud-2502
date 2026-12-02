@@ -56,6 +56,22 @@ function check(name, cond, extra) {
   const all = await svc.list();
   check("无 since 拉全部", all.length === 3);
 
+  // —— 最小防刷限频（独立实例，避免污染上面的缓存）——
+  const rate = createMessageService(createMemStore());
+  await rate.add({ name: "测限", content: "第一条" });
+  let burst = false;
+  try { await rate.add({ name: "测限", content: "第二条" }); } catch (e) { burst = e.statusCode === 429; }
+  check("自定义昵称连发间隔内 429", burst);
+  await rate.add({ name: "另一个", content: "同一句话" });
+  let dup = false;
+  try { await rate.add({ name: "另一个", content: "同一句话" }); } catch (e) { dup = e.statusCode === 429; }
+  check("相同内容短时重复 429", dup);
+  const anon = createMessageService(createMemStore());
+  await anon.add({ name: "", content: "匿名甲" });
+  let anonOk = true;
+  try { await anon.add({ name: "", content: "匿名乙" }); } catch (e) { anonOk = false; }
+  check("匿名昵称不按间隔限频", anonOk);
+
   // —— HTTP 鉴权 ——
   const srv = await startServer("");
   let r = await fetch(srv.base + "/messages");
