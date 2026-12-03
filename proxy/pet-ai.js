@@ -31,7 +31,9 @@
 const PROVIDERS = {
   deepseek:  { base: "https://api.deepseek.com/v1",                model: "deepseek-chat" },
   moonshot:  { base: "https://api.moonshot.cn/v1",                 model: "moonshot-v1-8k" },
-  dashscope: { base: "https://dashscope.aliyuncs.com/compatible-mode/v1", model: "qwen-plus" },
+  // qwen-plus 已列入百炼 2027-03-01 退役名单（官方替换 qwen3.7-plus，均衡档）；
+  // 本 Worker 是桌宠超短答场景（≤45 字、240 tokens），对齐主后端百炼条目走成本优先的 qwen3.8-flash。
+  dashscope: { base: "https://dashscope.aliyuncs.com/compatible-mode/v1", model: "qwen3.8-flash" },
   zhipu:     { base: "https://open.bigmodel.cn/api/paas/v4",        model: "glm-4-flash" },
   volc:      { base: "https://ark.cn-beijing.volces.com/api/v3",   model: "" },
   openai:    { base: "https://api.openai.com/v1",                  model: "gpt-4o-mini" }
