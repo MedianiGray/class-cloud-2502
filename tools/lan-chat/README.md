@@ -47,6 +47,7 @@ node server.js
 | --- | --- |
 | `server.js` | 零依赖中继：托管 `public/` 页面 + `/api/messages` 消息板，监听 `0.0.0.0:8788` |
 | `public/index.html` | 聊天页面：昵称、消息流、发送框，轮询增量拉取，内联样式与脚本 |
+| `.archive/` | 旧版原型快照留档（按日期分目录），仅供追溯，不参与现役运行与健康门禁 |
 | `data.json` | 运行时消息落盘（gitignore，不进仓库） |
 
 ## 边界与红线

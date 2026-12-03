@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>局域网聊天室 · 班级云库</title>
+<style>
+:root{
+  --paper:#F2F1EC; --paper2:#E6E7DF; --card:#FBFAF5; --line:#CDD2C9; --line2:#B9C0B5;
+  --ink:#1F2A26; --ink2:#46544E; --ink3:#5A675D;
+  --green:#2E5348; --green2:#3E7D5F; --green-soft:#E3EDE7;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --r-md:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:10px;padding:14px 18px;background:var(--card);border-bottom:1px solid var(--line)}
+.bar h1{font-size:16px;font-weight:700}
+.bar .status{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--ink3)}
+.bar .status.on{color:var(--green2)}
+.bar .status.off{color:#B4543E}
+.wrap{flex:1;width:100%;max-width:760px;margin:0 auto;padding:18px 16px;display:flex;flex-direction:column;gap:14px}
+.nick-row{display:flex;gap:8px;align-items:center;font-size:13.5px;color:var(--ink2)}
+.nick-row input{flex:1;max-width:220px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:14px}
+.msgs{display:flex;flex-direction:column;gap:10px;min-height:300px}
+.empty{margin:auto;text-align:center;color:var(--ink3);font-size:13.5px;padding:40px 0}
+.bubble{display:flex;flex-direction:column;gap:3px;max-width:78%}
+.bubble.me{align-self:flex-end;align-items:flex-end}
+.bubble.other{align-self:flex-start}
+.bubble .meta{font-size:12px;color:var(--ink3);padding:0 4px}
+.bubble .body{padding:10px 13px;border-radius:var(--r-md);font-size:14.5px;word-break:break-word;white-space:pre-wrap}
+.bubble.other .body{background:var(--card);border:1px solid var(--line)}
+.bubble.me .body{background:var(--green-soft);border:1px solid var(--green2);color:var(--green)}
+.composer{display:flex;gap:8px;padding:12px 16px;background:var(--card);border-top:1px solid var(--line);position:sticky;bottom:0}
+.composer input{flex:1;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font-size:15px}
+.composer button{padding:11px 18px;border:none;border-radius:12px;background:var(--green);color:#fff;font-size:14.5px;font-weight:600;cursor:pointer}
+.composer button:disabled{opacity:.5;cursor:not-allowed}
+.tip{font-size:12.5px;color:var(--ink3);padding:0 16px 18px;line-height:1.7}
+.tip b{color:var(--ink2)}
+@media (max-width:640px){
+  .bubble{max-width:88%}
+  .wrap{padding:14px 12px}
+}
+</style>
+</head>
+<body>
+  <header class="bar">
+    <h1>局域网聊天室</h1>
+    <span class="status" id="status">连接中…</span>
+  </header>
+
+  <main class="wrap">
+    <div class="nick-row">
+      <span>昵称</span>
+      <input id="nick" maxlength="20" placeholder="给自己起个称呼" autocomplete="off">
+    </div>
+    <div class="msgs" id="msgs"><div class="empty">还没有消息，发第一条试试。</div></div>
+  </main>
+
+  <footer class="composer">
+    <input id="text" maxlength="400" placeholder="输入消息，回车发送" autocomplete="off">
+    <button id="send">发送</button>
+  </footer>
+
+  <p class="tip">
+    <b>边界</b>：本页由局域网内一台机器运行的中继脚本提供，消息经那台机器中转，仅限同一 WiFi / 局域网内互通；不做账号鉴权，<b>不要发密码、身份证、成绩等敏感信息</b>。消息默认保存在中继机器的 `data.json`，清空该文件即删除；离开局域网或关闭中继后他人无法再收到。
+  </p>
+
+<script>
+(function(){
+  var nickInput = document.getElementById("nick");
+  var textInput = document.getElementById("text");
+  var sendBtn = document.getElementById("send");
+  var msgsEl = document.getElementById("msgs");
+  var statusEl = document.getElementById("status");
+  var lastId = 0;
+  var seen = {};
+
+  try { nickInput.value = localStorage.getItem("lan-chat-name") || ""; } catch(e){}
+
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function fmtTime(ts){
+    var d = new Date(ts);
+    var p = function(n){ return (n<10?"0":"")+n; };
+    return p(d.getHours()) + ":" + p(d.getMinutes());
+  }
+  function myName(){ return nickInput.value.trim(); }
+
+  function render(list){
+    var empty = msgsEl.querySelector(".empty");
+    list.forEach(function(m){
+      if (seen[m.id]) return;
+      seen[m.id] = true;
+      if (empty) { empty.remove(); empty = null; }
+      var me = myName() && m.name === myName();
+      var b = document.createElement("div");
+      b.className = "bubble " + (me ? "me" : "other");
+      var meta = document.createElement("div");
+      meta.className = "meta";
+      meta.textContent = (me ? "我" : esc(m.name)) + " · " + fmtTime(m.ts);
+      var body = document.createElement("div");
+      body.className = "body";
+      body.textContent = m.text;
+      b.appendChild(meta); b.appendChild(body);
+      msgsEl.appendChild(b);
+    });
+    msgsEl.scrollTop = msgsEl.scrollHeight;
+  }
+
+  function poll(){
+    fetch("/api/messages?since=" + lastId, { cache: "no-store" })
+      .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+      .then(function(d){
+        statusEl.textContent = "已连接 · " + Object.keys(seen).length + " 条";
+        statusEl.className = "status on";
+        if (d.messages && d.messages.length){
+          d.messages.forEach(function(m){ if(m.id>lastId) lastId=m.id; });
+          render(d.messages);
+        }
+      })
+      .catch(function(){
+        statusEl.textContent = "连不上中继";
+        statusEl.className = "status off";
+      });
+  }
+
+  function send(){
+    var name = myName();
+    var text = textInput.value.trim();
+    if (!name) { alert("先填昵称"); nickInput.focus(); return; }
+    if (!text) return;
+    try { localStorage.setItem("lan-chat-name", name); } catch(e){}
+    sendBtn.disabled = true;
+    fetch("/api/messages", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ name: name, text: text })
+    }).then(function(r){ if(!r.ok) return r.json().then(function(d){throw new Error(d.e||("HTTP "+r.status));}); return r.json(); })
+      .then(function(d){
+        textInput.value = "";
+        if (d.message) { seen[d.message.id]=true; if(d.message.id>lastId)lastId=d.message.id; render([d.message]); }
+      })
+      .catch(function(e){ alert("发送失败：" + (e.message||"网络")); })
+      .finally(function(){ sendBtn.disabled = false; textInput.focus(); });
+  }
+
+  sendBtn.addEventListener("click", send);
+  textInput.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); send(); } });
+  nickInput.addEventListener("change", function(){ try{ localStorage.setItem("lan-chat-name", nickInput.value.trim()); }catch(e){} });
+
+  poll();
+  setInterval(poll, 1500);
+})();
+</script>
+</body>
+</html>

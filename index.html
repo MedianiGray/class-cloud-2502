@@ -256,6 +256,7 @@ html.is-embed .envbar{display:none}
 .msg-who{font-size:13.5px;font-weight:700;color:var(--ink2)}
 .msg-at{font-size:11.5px;color:var(--ink3);font-family:var(--mono)}
 .msg-body{font-size:14px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.msg-del{margin-left:auto;padding:2px 8px;font-size:11.5px;color:var(--ink3)}
 .msg-form{margin-top:12px;display:flex;flex-direction:column;gap:9px}
 .msg-name{font-size:13px;color:var(--ink3);display:flex;flex-direction:column;gap:5px;max-width:220px}
 .msg-send{display:flex;gap:9px;align-items:center}
@@ -3271,15 +3272,33 @@ cloudHandoverPull();
   }
   function render(){
     if (!msgs.length) { listEl.innerHTML = '<div class="msg-empty">还没有消息，发第一条吧。</div>'; return; }
+    const canDel = !!ledgerToken(); // 仅本机存了写令牌的班委可见删除钮
     listEl.innerHTML = msgs.map(function(m){
+      const del = canDel ? '<button class="btn btn-sm ghost msg-del" data-mdel="' + escHtml(m.id) + '" aria-label="删除该消息">删除</button>' : "";
       return '<div class="msg-card">' +
         '<div class="msg-h"><span class="msg-who">' + escHtml(m.name || "同学") + '</span>' +
-        '<span class="msg-at">' + msgTime(m.at) + '</span></div>' +
+        '<span class="msg-at">' + msgTime(m.at) + '</span>' + del + '</div>' +
         '<div class="msg-body">' + escHtml(m.content) + '</div>' +
       '</div>';
     }).join("");
     listEl.scrollTop = listEl.scrollHeight;
   }
+
+  async function removeMsg(id){
+    try {
+      const r = await fetch(LEDGER_API + "/messages/" + encodeURIComponent(id), { method: "DELETE", headers: ledgerAuthHeaders() });
+      if (!r.ok) { toast("删除失败，稍后重试"); return; }
+      msgs = msgs.filter(function(x){ return String(x.id) !== String(id); });
+      seen.delete(String(id));
+      render();
+      toast("已删除");
+    } catch(e){ toast("网络异常，删除未完成"); }
+  }
+  listEl.addEventListener("click", function(e){
+    const del = e.target.closest("[data-mdel]");
+    if (del) removeMsg(del.dataset.mdel);
+  });
+  document.addEventListener("cl-token-changed", render); // 令牌填/清后即时显隐删除钮
   async function alignAll(){
     try {
       const r = await fetch(LEDGER_API + "/messages", { cache:"no-store" });
@@ -6162,7 +6181,7 @@ route();
 
   var ledgerTokenEl = $("setLedgerToken");
   function loadLedgerToken(){ if (ledgerTokenEl) ledgerTokenEl.value = ledgerToken(); }
-  function saveLedgerToken(){ if (ledgerTokenEl) store.set(LEDGER_TOKEN_KEY, ledgerTokenEl.value.trim()); }
+  function saveLedgerToken(){ if (ledgerTokenEl) store.set(LEDGER_TOKEN_KEY, ledgerTokenEl.value.trim()); document.dispatchEvent(new Event("cl-token-changed")); }
   if (ledgerTokenEl) ledgerTokenEl.addEventListener("change", saveLedgerToken);
   var pre = $("setPreset");
   AI_SERVICES.filter(function(a){ return a.b && a.m; }).forEach(function(a){

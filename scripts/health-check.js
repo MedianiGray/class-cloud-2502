@@ -83,6 +83,7 @@ for (const f of allFiles) {
   if (!/\.(html|js)$/.test(f) || SKIP_JS.test(f)) continue;
   if (f.startsWith(path.join(ROOT, "scripts") + path.sep)) continue; // 检查工具自身豁免
   if (/proxy[\\/](tcb|cloudbase-wps|deno|netlify)([\\/]|$)/.test(f)) continue; // 历史试错留档（tcb-http 不排除）
+  if (/[\\/]\.archive[\\/]/.test(f)) continue; // 归档旧版快照，不参与现役门禁
   const isTestFile = /\.test\.js$/.test(f);
   const lines = fs.readFileSync(f, "utf8").split("\n");
   lines.forEach((line, i) => {
