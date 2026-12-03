@@ -5,29 +5,33 @@
 
 ## 1. 准备代码包
 
-目录 `proxy/tcb-http/` 三个文件：`index.js`、`package.json`、`scf_bootstrap`。`deploy.zip` 被 gitignore，clone 后需重打。
+目录 `proxy/tcb-http/` 运行时文件：`index.js`、`ledger.js`、`messages.js`、`package.json`、`package-lock.json`、`scf_bootstrap`，外加本地 `npm install` 生成的 `node_modules`（含 `@cloudbase/node-sdk`，gitignore 不入库）。`*.test.js`、`*.md`、`*.zip`、本地部署配置均被 ignore 排除，不上传。`deploy.zip` 被 gitignore，clone 后需重打。
 
 Linux / Mac / WSL：
 
 ```bash
 cd proxy/tcb-http
+npm install --no-audit --no-fund          # installDependency:false，node_modules 须随包上传
 chmod +x scf_bootstrap
 rm -f deploy.zip
-zip deploy.zip index.js package.json scf_bootstrap
+zip deploy.zip index.js ledger.js messages.js package.json package-lock.json scf_bootstrap
+zip -r deploy.zip node_modules
 ```
 
 Windows PowerShell：
 
 ```powershell
 cd proxy\tcb-http
-Compress-Archive index.js,package.json,scf_bootstrap deploy.zip
+npm install --no-audit --no-fund
+Compress-Archive index.js,ledger.js,messages.js,package.json,package-lock.json,scf_bootstrap deploy.zip
+Compress-Archive node_modules deploy.zip -Update
 ```
 
 打包硬性要求（平台校验点）：
 
-- zip **根目录就是这三个文件**，不要套一层外层文件夹；
+- 源码文件在 zip **根目录**（`index.js`/`ledger.js`/`messages.js`/`package.json`/`package-lock.json`/`scf_bootstrap`），`node_modules` 为根下同名目录，不要套一层外层文件夹；
 - `scf_bootstrap` 为 **LF 换行**、可执行位 755（内容 `#!/bin/bash` + `node index.js`）；
-- 校验：`unzip -l deploy.zip` 应见三文件在根，无目录前缀。
+- 校验：`unzip -l deploy.zip` 应见源码文件在根、`node_modules/` 目录在根，无多余外层目录前缀。
 
 ## 2. 登录控制台（本人）
 
@@ -55,8 +59,13 @@ Compress-Archive index.js,package.json,scf_bootstrap deploy.zip
 | `AI_KEY` | 智谱 GLM glm-4-flash | 可空 |
 | `AI_POOL` | 可选，JSON 数组整体覆盖默认池 | 可空 |
 | `AI_BASE` / `AI_MODEL` | 可选，老部署兼容分支 | 可空 |
+| `LEDGER_TOKEN` | 台账/消息/交接写回令牌；本站 Origin 白名单内免令牌，此令牌仅外部直连备用 | 可空 |
+| `LEDGER_STORAGE` | 台账存储模式，`tcb` 走云数据库；已固化在 `cloudbaserc.json`，非敏感 | 不可空 |
+| `TCB_ENV_ID` | 云数据库环境 ID；已固化在 `cloudbaserc.json`，非敏感 | 不可空 |
 
 `AI_POOL` 一旦存在即整体覆盖默认池；只配 `SF_KEY` 单家即可先跑通兜底。
+
+> **迁移期注意**：补 Key 时**不要**把旧函数里的 `AI_POOL` 一起补回——旧池百炼写的是已下线的 `qwen-flash`；`AI_POOL` 存在即覆盖代码内置默认池，会把百炼又锁回旧模型。新函数留空 `AI_POOL`，走 `index.js` 内置默认池（百炼 `qwen3.8-flash`，带 `enable_thinking:false`）。
 
 **授权后用 CLI 核对旧函数现有 Key（路线 B/C 登录态下）**：
 
@@ -93,13 +102,24 @@ tcb fn deploy classCloudHttp --httpFn --path /proxy2 --force --yes -e class-clou
 >
 > **2026-12-01 CLI 实测已部署**：函数 `classCloudHttp`，网关 `/proxy2`，根地址 `https://class-cloud-d0gpmd6vg58eab7aa.service.tcloudbase.com/proxy2`；`/pool` 五家 usable、`/chat` SSE 分块 + `done:true`、本站 Origin 200、非本站 403、OPTIONS 204 均通过。
 >
-> **环境变量下发注意（CLI 3.9.5）**：`tcb config update fn <名>` 会弹交互选 Override / Merge（非 TTY 下 `echo ""` 回车取默认 Override）。五家纯 Key（SF/BL/QF/MS/AI）可正常下发；`AI_POOL` 的值是 JSON 数组字符串，会被 CLI 二次解析成数组对象，后端报 `Environment.Variables.*.Value ... should be string`。本次因此**不下发 `AI_POOL`**，函数走代码内置默认池（`index.js` 58–62 行，与旧池五家 base/model 等价）；后续若要在 CLI 侧覆盖池定义，需另找字符串透传方式或回控制台手工配。
+> **环境变量下发注意（CLI 3.9.5，2026-12-03 复测）**：
 >
-> CLI 3.9.5 配置口径（已对照官方 schema 与本机 CLI 源码核实）：`type / gatewayPath / public / installDependency / memorySize / timeout / runtime / dir` 字段均合法；`timeout / memorySize` 无命令行 flag，只取 `cloudbaserc.json`；`runtime` 仅首次部署生效；配置文件缺 `envVariables` 字段时，部署后须回控制台核对六组 Key 未被清空（见第 8 节）。
+> - **deploy 会全量清空线上环境变量**：`tcb fn deploy` 以配置文件 `envVariables` 为准整体覆盖，入库的 `cloudbaserc.json` 只列非敏感两项（`LEDGER_STORAGE`、`TCB_ENV_ID`），所以每次重新 deploy 后五家 Key 与 `LEDGER_TOKEN` 都会被清掉，需在 deploy 之后再单独补一次环境变量。
+> - **本地部署配置（含 Key，gitignore 不入库）**：另建同目录 `cloudbaserc.deploy.json`（`.gitignore` 已忽略 `cloudbaserc.deploy.json`），结构与 `cloudbaserc.json` 一致，`envVariables` 里列全要保留的变量：两项非敏感 + 五家 Key + `LEDGER_TOKEN`；**不要**写 `AI_POOL`。
+> - **非交互下发环境变量（只改配置、不重传代码包）**：
+>
+>   ```bash
+>   tcb config update fn classCloudHttp --config-file cloudbaserc.deploy.json --yes -e class-cloud-d0gpmd6vg58eab7aa
+>   ```
+>
+>   全局 `--yes` 即非交互模式，环境变量更新方式直接取默认 **overwrite**（本地集合整体替换云端）；不带 `--yes` 时会弹 inquirer 列表选 Override / Merge，stdin 为空句柄会**挂起等待**（不会自动取默认），CI / 后台进程务必带 `--yes`。
+> - `AI_POOL` 的值是 JSON 数组字符串，会被 CLI 二次解析成数组对象，后端报 `Environment.Variables.*.Value ... should be string`；且旧池百炼是已下线的 `qwen-flash`。因此 CLI 侧**不下发 `AI_POOL`**，函数走代码内置默认池（`index.js` envPool，百炼 `qwen3.8-flash` + `bodyExtra.enable_thinking:false`）。后续若要覆盖池定义，回控制台手工配，或另找字符串透传方式。
 
-5. 部署完成拿到根地址（同第 5 步，`/proxy2`）；环境变量仍按第 4 步在控制台配六组 Key。
+> CLI 3.9.5 配置口径（已对照官方 schema 与本机 CLI 源码核实）：`type / gatewayPath / public / installDependency / memorySize / timeout / runtime / dir` 字段均合法；`timeout / memorySize` 无命令行 flag，只取 `cloudbaserc.json`；`runtime` 仅首次部署生效。
 
-> 口径：模型 Key 不写进 `cloudbaserc.json`、不进 GitHub Secrets。CLI 2.12.0 以下版本部署会**覆盖**线上环境变量，旧版需先把六组 Key 同步进配置；稳妥做法是 Key 留在控制台，CI 只更新代码。
+5. 部署完成拿到根地址（同第 5 步，`/proxy2`）；环境变量按上面「本地部署配置 + `--yes`」补一次，或在控制台配。
+
+> 口径：模型 Key 不写进入库的 `cloudbaserc.json`、不进 GitHub Secrets；只放被 gitignore 的 `cloudbaserc.deploy.json`（或控制台 / 旧函数对照）。补变量用 `config update` 单独推，不要依赖 deploy 自带的 envVariables。
 
 ### 路线 C：GitHub Actions 自动部署（骨架已前置）
 
@@ -137,6 +157,7 @@ tcb fn deploy classCloudHttp --httpFn --path /proxy2 --force --yes -e class-clou
 
 - **流式有问题**：把第 6 步两个常量清空，即回到旧事件函数整段链路，旧函数保留兜底。
 - **函数起不来**：查 `scf_bootstrap` 是否 LF + 可执行、zip 是否根目录三文件、运行时是否 Node 18.x。
+- **网关返 443（冷启动即崩，`x-cloudbase-upstream-status-code: 443`）**：Nodejs18.15 运行时**不内置** `@cloudbase/node-sdk`（官方 SCF 环境说明：14.18 起平台不再额外内置第三方依赖）；本函数 `installDependency:false`，必须本地先 `npm install`，把 `node_modules` 随包上传。缺 sdk 时 tcb 存储在顶层 `require` 失败、进程崩溃，网关即 443。重新 deploy 前确认本地 `proxy/tcb-http/node_modules/@cloudbase/node-sdk` 存在；`.gitignore` 忽略 `node_modules`，clone / 新副本后要先装依赖再 deploy。
 - **403（仅 `/chat`）**：Origin 不在放行名单。放行仅 `https://medianigray.github.io`、`127.0.0.1:8766`、`localhost:8766`。`/pool` 只读不做 Origin 403（见验收点 4）。
 - **500「没配任何模型 key」**：环境变量未生效或 Key 为空。若用 CLI / Actions 部署过，先回控制台核对六组 Key 是否还在——旧版 CLI（<2.12.0）部署会全量覆盖线上环境变量，配置文件里又不含 Key，可能被清空；重新补上即可。
 - **长回答中途断流**：函数超时默认 60s（`cloudbaserc.json` 的 `timeout`，范围 1–900s）；模型响应慢被截断时调大该值重新部署。
