@@ -3,94 +3,104 @@
   "view-library": [
    {
     "fn": "renderOfficers",
-    "line": 2108,
+    "line": 2163,
     "keys": []
    },
    {
     "fn": "renderGlobalHits",
-    "line": 2172,
+    "line": 2227,
     "keys": []
    },
    {
     "fn": "renderGrid",
-    "line": 2192,
+    "line": 2247,
     "keys": []
    }
   ],
   "view-res": [
    {
     "fn": "renderRes",
-    "line": 2477,
+    "line": 2532,
     "keys": []
    }
   ],
   "view-templates": [
    {
     "fn": "renderTemplates",
-    "line": 2716,
+    "line": 2771,
     "keys": []
    }
   ],
   "view-notice": [
    {
     "fn": "renderNotice",
-    "line": 2763,
+    "line": 2818,
     "keys": []
    }
   ],
   "view-ledger": [
    {
+    "fn": "cloudLedgerPull",
+    "line": 2984,
+    "keys": []
+   },
+   {
     "fn": "renderLedgerTpls",
-    "line": 2895,
+    "line": 3015,
     "keys": []
    },
    {
     "fn": "renderLedger",
-    "line": 2910,
+    "line": 3030,
     "keys": []
    }
   ],
   "view-archive": [
    {
+    "fn": "cloudHandoverPull",
+    "line": 3170,
+    "keys": []
+   },
+   {
     "fn": "renderArchive",
-    "line": 3016,
+    "line": 3187,
     "keys": []
    }
   ],
   "view-plus": [
    {
     "fn": "route",
-    "line": 3207,
+    "line": 3502,
     "keys": []
    },
    {
     "fn": "renderAiSites",
-    "line": 3543,
+    "line": 3838,
     "keys": []
    },
    {
     "fn": "qrDraw",
-    "line": 3578,
+    "line": 3873,
     "keys": []
    },
    {
     "fn": "qrSelf",
-    "line": 3599,
+    "line": 3894,
     "keys": []
    },
    {
     "fn": "relayBuild",
-    "line": 3606,
+    "line": 3901,
     "keys": []
    },
    {
     "fn": "relayMake",
-    "line": 3625,
+    "line": 3920,
     "keys": []
    },
    {
     "fn": "relayCheck",
-    "line": 3642,
+    "line": 3937,
     "keys": []
    }
   ]
@@ -99,100 +109,108 @@
  "views": [
   {
    "id": "view-home",
-   "line": 1133,
+   "line": 1149,
    "jsRefs": [
-    1133
+    1149
    ],
-   "end": 1163
+   "end": 1179
   },
   {
    "id": "view-library",
-   "line": 1167,
+   "line": 1183,
    "jsRefs": [
-    1167
+    1183
    ],
-   "end": 1228
+   "end": 1244
   },
   {
    "id": "view-portal",
-   "line": 1231,
+   "line": 1247,
    "jsRefs": [
-    1231
+    1247
    ],
-   "end": 1255
+   "end": 1271
   },
   {
    "id": "view-res",
-   "line": 1258,
+   "line": 1274,
    "jsRefs": [
-    1258
+    1274
    ],
-   "end": 1281
+   "end": 1297
   },
   {
    "id": "view-templates",
-   "line": 1284,
+   "line": 1300,
    "jsRefs": [
-    1284
+    1300
    ],
-   "end": 1293
+   "end": 1309
   },
   {
    "id": "view-notice",
-   "line": 1296,
+   "line": 1312,
    "jsRefs": [
-    1296
+    1312
    ],
-   "end": 1306
+   "end": 1322
   },
   {
    "id": "view-ledger",
-   "line": 1309,
+   "line": 1325,
    "jsRefs": [
-    1309
+    1325
    ],
-   "end": 1343
+   "end": 1359
   },
   {
    "id": "view-archive",
-   "line": 1346,
+   "line": 1362,
    "jsRefs": [
-    1346
+    1362
    ],
-   "end": 1369
+   "end": 1385
+  },
+  {
+   "id": "view-chat",
+   "line": 1388,
+   "jsRefs": [
+    1388
+   ],
+   "end": 1410
   },
   {
    "id": "view-more",
-   "line": 1372,
+   "line": 1413,
    "jsRefs": [
-    1372
+    1413
    ],
-   "end": 1439
+   "end": 1486
   },
   {
    "id": "view-access",
-   "line": 1442,
+   "line": 1489,
    "jsRefs": [
-    1442
+    1489
    ],
-   "end": 1484
+   "end": 1531
   },
   {
    "id": "view-plus",
-   "line": 1487,
+   "line": 1534,
    "jsRefs": [
-    1487,
-    3249
+    1534,
+    3544
    ],
-   "end": 1743
+   "end": 1798
   },
   {
    "id": "view-maint",
-   "line": 1746,
+   "line": 1801,
    "jsRefs": [
-    1746
+    1801
    ],
-   "end": 1871
+   "end": 1926
   }
  ],
  "highImpact": []

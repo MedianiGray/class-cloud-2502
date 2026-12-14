@@ -1,219 +1,233 @@
 {
  "file": "C:\\Users\\35342\\Doubao\\chats\\2026-11-10\\new-chat\\班级云库门户\\index.html",
- "bytes": 387460,
- "lines": 6777,
- "styleBytes": 69247,
- "scriptBytes": 233433,
+ "bytes": 404277,
+ "lines": 7174,
+ "styleBytes": 70388,
+ "scriptBytes": 250142,
  "blocks": [
   {
    "i": 0,
    "kind": "inline",
-   "startLine": 994,
-   "endLine": 1074,
+   "startLine": 1010,
+   "endLine": 1090,
    "bytes": 4283,
    "iife": false
   },
   {
    "i": 1,
    "kind": "external",
-   "startLine": 1917,
-   "endLine": 1917,
+   "startLine": 1972,
+   "endLine": 1972,
    "bytes": 0,
    "iife": false
   },
   {
    "i": 2,
    "kind": "external",
-   "startLine": 1918,
-   "endLine": 1918,
+   "startLine": 1973,
+   "endLine": 1973,
    "bytes": 0,
    "iife": false
   },
   {
    "i": 3,
    "kind": "inline",
-   "startLine": 1919,
-   "endLine": 4430,
-   "bytes": 117896,
+   "startLine": 1974,
+   "endLine": 4725,
+   "bytes": 128410,
    "iife": false
   },
   {
    "i": 4,
    "kind": "inline",
-   "startLine": 4459,
-   "endLine": 4503,
+   "startLine": 4754,
+   "endLine": 4798,
    "bytes": 2434,
    "iife": false
   },
   {
    "i": 5,
    "kind": "inline",
-   "startLine": 4505,
-   "endLine": 4592,
+   "startLine": 4800,
+   "endLine": 4887,
    "bytes": 3623,
    "iife": false
   },
   {
    "i": 6,
    "kind": "inline",
-   "startLine": 4795,
-   "endLine": 5541,
-   "bytes": 46517,
+   "startLine": 5097,
+   "endLine": 5895,
+   "bytes": 49617,
    "iife": false
   },
   {
    "i": 7,
    "kind": "inline",
-   "startLine": 5543,
-   "endLine": 6136,
-   "bytes": 28612,
+   "startLine": 5897,
+   "endLine": 6533,
+   "bytes": 31611,
    "iife": false
   },
   {
    "i": 8,
    "kind": "inline",
-   "startLine": 6141,
-   "endLine": 6670,
-   "bytes": 24438,
+   "startLine": 6538,
+   "endLine": 7067,
+   "bytes": 24534,
    "iife": true
   },
   {
    "i": 9,
    "kind": "inline",
-   "startLine": 6671,
-   "endLine": 6772,
+   "startLine": 7068,
+   "endLine": 7169,
    "bytes": 5630,
    "iife": false
   }
  ],
- "funcCount": 226,
+ "funcCount": 256,
  "dupFuncs": {
   "raw": [
    {
-    "line": 3211,
-    "endLine": 3225,
+    "line": 3506,
+    "endLine": 3520,
     "script": 3,
     "chars": 678
    },
    {
-    "line": 5495,
-    "endLine": 5514,
+    "line": 5849,
+    "endLine": 5868,
     "script": 6,
     "chars": 1008
    },
    {
-    "line": 5890,
-    "endLine": 5896,
+    "line": 6261,
+    "endLine": 6267,
     "script": 7,
     "chars": 348
    },
    {
-    "line": 6655,
-    "endLine": 6660,
+    "line": 7052,
+    "endLine": 7057,
     "script": 8,
     "chars": 381
    }
   ],
   "list": [
    {
-    "line": 4972,
-    "endLine": 4986,
+    "line": 5277,
+    "endLine": 5291,
     "script": 6,
     "chars": 634
    },
    {
-    "line": 4978,
-    "endLine": 4984,
+    "line": 5283,
+    "endLine": 5289,
     "script": 6,
     "chars": 306
    },
    {
-    "line": 5764,
-    "endLine": 5780,
+    "line": 6120,
+    "endLine": 6136,
     "script": 7,
     "chars": 816
    }
   ],
+  "arr": [
+   {
+    "line": 3306,
+    "endLine": 3307,
+    "script": 3,
+    "chars": 118
+   },
+   {
+    "line": 3323,
+    "endLine": 3330,
+    "script": 3,
+    "chars": 274
+   }
+  ],
   "paint": [
    {
-    "line": 3277,
-    "endLine": 3289,
+    "line": 3572,
+    "endLine": 3584,
     "script": 3,
     "chars": 347
    },
    {
-    "line": 4547,
-    "endLine": 4576,
+    "line": 4842,
+    "endLine": 4871,
     "script": 5,
     "chars": 973
    }
   ],
   "many": [
    {
-    "line": 5305,
-    "endLine": 5312,
+    "line": 5611,
+    "endLine": 5618,
     "script": 6,
     "chars": 284
    },
    {
-    "line": 5343,
-    "endLine": 5356,
+    "line": 5649,
+    "endLine": 5662,
     "script": 6,
     "chars": 482
    }
   ],
   "open": [
    {
-    "line": 5551,
-    "endLine": 5551,
+    "line": 5907,
+    "endLine": 5907,
     "script": 7,
     "chars": 84
    },
    {
-    "line": 6683,
-    "endLine": 6683,
+    "line": 7080,
+    "endLine": 7080,
     "script": 9,
     "chars": 70
    }
   ],
   "close": [
    {
-    "line": 5552,
-    "endLine": 5552,
+    "line": 5908,
+    "endLine": 5908,
     "script": 7,
     "chars": 79
    },
    {
-    "line": 6682,
-    "endLine": 6682,
+    "line": 7079,
+    "endLine": 7079,
     "script": 9,
     "chars": 77
    }
   ],
   "petHosts": [
    {
-    "line": 6074,
-    "endLine": 6078,
+    "line": 6471,
+    "endLine": 6475,
     "script": 7,
     "chars": 237
    },
    {
-    "line": 6568,
-    "endLine": 6575,
+    "line": 6965,
+    "endLine": 6972,
     "script": 8,
     "chars": 278
    }
   ],
   "tf": [
    {
-    "line": 6303,
-    "endLine": 6304,
+    "line": 6700,
+    "endLine": 6701,
     "script": 8,
     "chars": 157
    },
    {
-    "line": 6473,
-    "endLine": 6475,
+    "line": 6870,
+    "endLine": 6872,
     "script": 8,
     "chars": 171
    }
@@ -222,14 +236,14 @@
  "keys": {
   "cl_accent": {
    "read": [
-    1021,
-    5569,
-    5704
+    1037,
+    5925,
+    6060
    ],
    "write": [
-    5579,
-    5587,
-    5711
+    5935,
+    5943,
+    6067
    ],
    "del": [],
    "ref": []
@@ -239,18 +253,18 @@
    "write": [],
    "del": [],
    "ref": [
-    2041
+    2096
    ]
   },
   "cl_ai_backend": {
    "read": [
-    5379,
-    5381,
-    5437,
-    5738
+    5687,
+    5689,
+    5745,
+    6094
    ],
    "write": [
-    5749
+    6105
    ],
    "del": [],
    "ref": []
@@ -260,40 +274,40 @@
    "write": [],
    "del": [],
    "ref": [
-    3542
+    3837
    ]
   },
   "cl_ai_chips_v1": {
    "read": [],
    "write": [
-    5869
+    6240
    ],
    "del": [],
    "ref": [
-    4860
+    5162
    ]
   },
   "cl_ai_effort": {
    "read": [
-    5444,
-    5787
+    5752,
+    6153
    ],
    "write": [
-    5796
+    6162
    ],
    "del": [],
    "ref": []
   },
   "cl_ai_hist_max": {
    "read": [
-    5847
+    6218
    ],
    "write": [
-    5857
+    6228
    ],
    "del": [],
    "ref": [
-    4835
+    5137
    ]
   },
   "cl_ai_hist_v1": {
@@ -301,139 +315,140 @@
    "write": [],
    "del": [],
    "ref": [
-    4834
+    5136
    ]
   },
   "cl_ai_on": {
    "read": [
-    5371
+    5679
    ],
    "write": [
-    5372
+    5680
    ],
    "del": [],
    "ref": []
   },
   "cl_ai_pitch": {
    "read": [
-    5970,
-    5990
+    6342,
+    6348,
+    6371
    ],
    "write": [
-    5974
+    6353
    ],
    "del": [],
    "ref": []
   },
   "cl_ai_pref": {
    "read": [
-    5444,
-    5756,
-    5775
+    5752,
+    6112,
+    6131
    ],
    "write": [
-    5776
+    6132
    ],
    "del": [
-    5776
+    6132
    ],
    "ref": []
   },
   "cl_ai_rate": {
    "read": [
-    5969,
-    5989,
-    6023
+    6347,
+    6370,
+    6415
    ],
    "write": [
-    5973
+    6352
    ],
    "del": [],
    "ref": []
   },
   "cl_ai_speak": {
    "read": [
-    5423,
-    5902,
-    5904
+    5731,
+    6273,
+    6275
    ],
    "write": [
-    5905
+    6276
    ],
    "del": [],
    "ref": []
   },
   "cl_ai_sys": {
    "read": [
-    5405,
-    5834
+    5713,
+    6205
    ],
    "write": [
-    5835,
-    5839
+    6206,
+    6210
    ],
    "del": [],
    "ref": []
   },
   "cl_ai_temp": {
    "read": [
-    5482,
-    5803
+    5836,
+    6169
    ],
    "write": [
-    5806
+    6172
    ],
    "del": [],
    "ref": []
   },
   "cl_bg": {
    "read": [
-    1052,
-    5672,
-    5687,
-    5704
+    1068,
+    6028,
+    6043,
+    6060
    ],
    "write": [
-    5682,
-    5712
+    6038,
+    6068
    ],
    "del": [],
    "ref": []
   },
   "cl_density": {
    "read": [
-    1068,
-    5617,
-    5630,
-    5705
+    1084,
+    5973,
+    5986,
+    6061
    ],
    "write": [
-    5627,
-    5714
+    5983,
+    6070
    ],
    "del": [],
    "ref": []
   },
   "cl_envbar_v1": {
    "read": [
-    3271,
-    4524
+    3566,
+    4819
    ],
    "write": [],
    "del": [],
    "ref": [
-    4514
+    4809
    ]
   },
   "cl_font_scale": {
    "read": [
-    1065,
-    5595,
-    5705
+    1081,
+    5951,
+    6061
    ],
    "write": [
-    5605,
-    5713
+    5961,
+    6069
    ],
    "del": [],
    "ref": []
@@ -443,7 +458,15 @@
    "write": [],
    "del": [],
    "ref": [
-    2998
+    3145
+   ]
+  },
+  "cl_ledger_token": {
+   "read": [],
+   "write": [],
+   "del": [],
+   "ref": [
+    2956
    ]
   },
   "cl_ledger_v1": {
@@ -451,7 +474,17 @@
    "write": [],
    "del": [],
    "ref": [
-    2855
+    2916
+   ]
+  },
+  "cl_msg_name": {
+   "read": [
+    3266
+   ],
+   "write": [],
+   "del": [],
+   "ref": [
+    3258
    ]
   },
   "cl_notice_done_v1": {
@@ -459,7 +492,7 @@
    "write": [],
    "del": [],
    "ref": [
-    2742
+    2797
    ]
   },
   "cl_notify": {
@@ -467,7 +500,7 @@
    "write": [],
    "del": [],
    "ref": [
-    2827
+    2882
    ]
   },
   "cl_notify_fired_v1": {
@@ -475,50 +508,50 @@
    "write": [],
    "del": [],
    "ref": [
-    2827
+    2882
    ]
   },
   "cl_pet_engine": {
    "read": [
-    5978
+    6357
    ],
    "write": [
-    6060
+    6457
    ],
    "del": [],
    "ref": []
   },
   "cl_pet_lines": {
    "read": [
-    6127,
-    6161
+    6524,
+    6558
    ],
    "write": [
-    6129
+    6526
    ],
    "del": [],
    "ref": []
   },
   "cl_pet_shape_v2": {
    "read": [
-    5027,
-    6103,
-    6740
+    5332,
+    6500,
+    7137
    ],
    "write": [],
    "del": [],
    "ref": [
-    6148
+    6545
    ]
   },
   "cl_radius": {
    "read": [
-    1071,
-    5639,
-    5652
+    1087,
+    5995,
+    6008
    ],
    "write": [
-    5649
+    6005
    ],
    "del": [],
    "ref": []
@@ -527,2328 +560,2567 @@
  "views": [
   {
    "id": "gate",
-   "line": 1079,
+   "line": 1095,
    "jsRefs": [
-    1079,
-    3118,
-    3125
+    1095,
+    3413,
+    3420
    ]
   },
   {
    "id": "gateErr",
-   "line": 1088,
+   "line": 1104,
    "jsRefs": [
-    1088,
-    3132
+    1104,
+    3427
    ]
   },
   {
    "id": "envbar",
-   "line": 1097,
+   "line": 1113,
    "jsRefs": [
-    1097,
-    1097,
-    4508
+    1113,
+    1113,
+    4803
    ]
   },
   {
    "id": "subnav",
-   "line": 1130,
+   "line": 1146,
    "jsRefs": [
-    1130,
-    3198
+    1146,
+    3493
    ]
   },
   {
    "id": "view-home",
-   "line": 1133,
+   "line": 1149,
    "jsRefs": [
-    1133
+    1149
    ]
   },
   {
    "id": "view-library",
-   "line": 1167,
+   "line": 1183,
    "jsRefs": [
-    1167
+    1183
    ]
   },
   {
    "id": "officerGrid",
-   "line": 1188,
+   "line": 1204,
    "jsRefs": [
-    1188,
-    2110
+    1204,
+    2165
    ]
   },
   {
    "id": "patchbar",
-   "line": 1193,
+   "line": 1209,
    "jsRefs": [
-    1193,
-    1193,
-    2050
+    1209,
+    1209,
+    2105
    ]
   },
   {
    "id": "chips",
-   "line": 1201,
+   "line": 1217,
    "jsRefs": [
-    1201,
-    1201,
-    1649,
-    1709,
-    3354
+    1217,
+    1217,
+    1696,
+    1756,
+    3649
    ]
   },
   {
    "id": "memberGrid",
-   "line": 1212,
+   "line": 1228,
    "jsRefs": [
-    1212,
-    2049
+    1228,
+    2104
    ]
   },
   {
    "id": "globalHits",
-   "line": 1214,
+   "line": 1230,
    "jsRefs": [
-    1214,
-    2174
+    1230,
+    2229
    ]
   },
   {
    "id": "view-portal",
-   "line": 1231,
+   "line": 1247,
    "jsRefs": [
-    1231
+    1247
    ]
   },
   {
    "id": "portalA",
-   "line": 1245,
+   "line": 1261,
    "jsRefs": [
-    1245,
-    3097
+    1261,
+    3392
    ]
   },
   {
    "id": "portalB",
-   "line": 1250,
+   "line": 1266,
    "jsRefs": [
-    1250,
-    3097
+    1266,
+    3392
    ]
   },
   {
    "id": "view-res",
-   "line": 1258,
+   "line": 1274,
    "jsRefs": [
-    1258
+    1274
    ]
   },
   {
    "id": "resWrap",
-   "line": 1272,
+   "line": 1288,
    "jsRefs": [
-    1272,
-    2479
+    1288,
+    2534
    ]
   },
   {
    "id": "resSrc",
-   "line": 1276,
+   "line": 1292,
    "jsRefs": [
-    1276,
-    2501
+    1292,
+    2556
    ]
   },
   {
    "id": "view-templates",
-   "line": 1284,
+   "line": 1300,
    "jsRefs": [
-    1284
+    1300
    ]
   },
   {
    "id": "tplList",
-   "line": 1290,
+   "line": 1306,
    "jsRefs": [
-    1290,
-    2718
+    1306,
+    2773
    ]
   },
   {
    "id": "view-notice",
-   "line": 1296,
+   "line": 1312,
    "jsRefs": [
-    1296
+    1312
    ]
   },
   {
    "id": "noticeStats",
-   "line": 1302,
+   "line": 1318,
    "jsRefs": [
-    1302,
-    2766
+    1318,
+    2821
    ]
   },
   {
    "id": "noticeList",
-   "line": 1303,
+   "line": 1319,
    "jsRefs": [
-    1303,
-    2765,
-    2812
+    1319,
+    2820,
+    2867
    ]
   },
   {
    "id": "view-ledger",
-   "line": 1309,
+   "line": 1325,
    "jsRefs": [
-    1309
+    1325
    ]
   },
   {
    "id": "ledgerTplList",
-   "line": 1319,
+   "line": 1335,
    "jsRefs": [
-    1319,
-    2897
+    1335,
+    3017
    ]
   },
   {
    "id": "ledgerList",
-   "line": 1338,
+   "line": 1354,
    "jsRefs": [
-    1338,
-    2912,
-    2961
+    1354,
+    2997,
+    3032,
+    3099
    ]
   },
   {
    "id": "view-archive",
-   "line": 1346,
+   "line": 1362,
    "jsRefs": [
-    1346
+    1362
    ]
   },
   {
    "id": "archiveDirs",
-   "line": 1355,
+   "line": 1371,
    "jsRefs": [
-    1355,
-    3018
+    1371,
+    3189
    ]
   },
   {
    "id": "handoverList",
-   "line": 1361,
+   "line": 1377,
    "jsRefs": [
-    1361,
-    3030,
-    3047
+    1377,
+    3180,
+    3201,
+    3218
+   ]
+  },
+  {
+   "id": "view-chat",
+   "line": 1388,
+   "jsRefs": [
+    1388
+   ]
+  },
+  {
+   "id": "msgList",
+   "line": 1398,
+   "jsRefs": [
+    1398,
+    3252
    ]
   },
   {
    "id": "view-more",
-   "line": 1372,
+   "line": 1413,
    "jsRefs": [
-    1372
+    1413
    ]
   },
   {
    "id": "view-access",
-   "line": 1442,
+   "line": 1489,
    "jsRefs": [
-    1442
+    1489
    ]
   },
   {
    "id": "view-plus",
-   "line": 1487,
+   "line": 1534,
    "jsRefs": [
-    1487,
-    3249
+    1534,
+    3544
    ]
   },
   {
    "id": "aiSites",
-   "line": 1508,
+   "line": 1555,
    "jsRefs": [
-    1508,
-    3545
+    1555,
+    3840
    ]
   },
   {
    "id": "task-transfer",
-   "line": 1519,
+   "line": 1566,
    "jsRefs": [
-    1519,
-    4944,
-    5241,
-    5241
+    1566,
+    5249,
+    5546,
+    5546
    ]
   },
   {
    "id": "fDrop",
-   "line": 1526,
+   "line": 1573,
    "jsRefs": [
-    1526,
-    3785
+    1573,
+    4080
    ]
   },
   {
    "id": "fOut",
-   "line": 1536,
+   "line": 1583,
    "jsRefs": [
-    1536,
-    3709
+    1583,
+    4004
    ]
   },
   {
    "id": "rlOut",
-   "line": 1555,
+   "line": 1602,
    "jsRefs": [
-    1555,
-    3614,
-    3647,
-    4377,
-    4384
+    1602,
+    3909,
+    3942,
+    4672,
+    4679
    ]
   },
   {
    "id": "qrBox",
-   "line": 1564,
+   "line": 1611,
    "jsRefs": [
-    1564,
-    3580
+    1611,
+    3875
    ]
   },
   {
    "id": "task-feedback",
-   "line": 1571,
+   "line": 1618,
    "jsRefs": [
-    1571,
-    4923,
-    5245,
-    5245
+    1618,
+    5228,
+    5550,
+    5550
    ]
   },
   {
    "id": "task-rename",
-   "line": 1632,
+   "line": 1679,
    "jsRefs": [
-    1632,
-    4914,
-    5242,
-    5242
+    1679,
+    5216,
+    5547,
+    5547
    ]
   },
   {
    "id": "rnDrop",
-   "line": 1637,
+   "line": 1684,
    "jsRefs": [
-    1637,
-    3930
+    1684,
+    4225
    ]
   },
   {
    "id": "rnNumOpts",
-   "line": 1652,
+   "line": 1699,
    "jsRefs": [
-    1652,
-    3924,
-    3952
+    1699,
+    4219,
+    4247
    ]
   },
   {
    "id": "rnOut",
-   "line": 1670,
+   "line": 1717,
    "jsRefs": [
-    1670,
-    3846
+    1717,
+    4141
    ]
   },
   {
    "id": "task-image",
-   "line": 1674,
+   "line": 1721,
    "jsRefs": [
-    1674,
-    4917,
-    5243,
-    5243
+    1721,
+    5219,
+    5548,
+    5548
    ]
   },
   {
    "id": "icDrop",
-   "line": 1679,
+   "line": 1726,
    "jsRefs": [
-    1679,
-    4158
-   ]
-  },
-  {
-   "id": "icOut",
-   "line": 1696,
-   "jsRefs": [
-    1696,
-    4047
-   ]
-  },
-  {
-   "id": "task-text",
-   "line": 1701,
-   "jsRefs": [
-    1701,
-    4920,
-    5244,
-    5244
-   ]
-  },
-  {
-   "id": "txColRow",
-   "line": 1722,
-   "jsRefs": [
-    1722,
-    4333
-   ]
-  },
-  {
-   "id": "txOut",
-   "line": 1738,
-   "jsRefs": [
-    1738,
-    4253
-   ]
-  },
-  {
-   "id": "view-maint",
-   "line": 1746,
-   "jsRefs": [
-    1746
-   ]
-  },
-  {
-   "id": "drawer",
-   "line": 1884,
-   "jsRefs": [
-    1884,
-    2051
-   ]
-  },
-  {
-   "id": "dpKicker",
-   "line": 1889,
-   "jsRefs": [
-    1889,
-    2232
-   ]
-  },
-  {
-   "id": "dpName",
-   "line": 1890,
-   "jsRefs": [
-    1890,
-    2233
-   ]
-  },
-  {
-   "id": "dpUrl",
-   "line": 1900,
-   "jsRefs": [
-    1900,
-    2237
-   ]
-  },
-  {
-   "id": "dpSlot",
-   "line": 1907,
-   "jsRefs": [
-    1907,
-    2052
-   ]
-  },
-  {
-   "id": "toast",
-   "line": 1915,
-   "jsRefs": [
-    1915,
-    2077
-   ]
-  },
-  {
-   "id": "brw",
-   "line": 4433,
-   "jsRefs": [
-    2329,
-    2330,
-    2341,
-    2342,
-    2390,
-    2420,
-    4433,
-    4433
-   ]
-  },
-  {
-   "id": "brwTabs",
-   "line": 4435,
-   "jsRefs": [
-    2303,
-    4435
-   ]
-  },
-  {
-   "id": "brwDev",
-   "line": 4443,
-   "jsRefs": [
-    4443
-   ]
-  },
-  {
-   "id": "brwTip",
-   "line": 4450,
-   "jsRefs": [
-    4450,
-    4464
-   ]
-  },
-  {
-   "id": "brwBook",
-   "line": 4451,
-   "jsRefs": [
-    2352,
-    4451
-   ]
-  },
-  {
-   "id": "brwStage",
-   "line": 4452,
-   "jsRefs": [
-    2447,
-    4452
-   ]
-  },
-  {
-   "id": "brwBody",
-   "line": 4453,
-   "jsRefs": [
-    2438,
+    1726,
     4453
    ]
   },
   {
-   "id": "brwHint",
-   "line": 4456,
+   "id": "icOut",
+   "line": 1743,
    "jsRefs": [
-    2314,
-    4456
+    1743,
+    4342
+   ]
+  },
+  {
+   "id": "task-text",
+   "line": 1748,
+   "jsRefs": [
+    1748,
+    5222,
+    5549,
+    5549
+   ]
+  },
+  {
+   "id": "txColRow",
+   "line": 1769,
+   "jsRefs": [
+    1769,
+    4628
+   ]
+  },
+  {
+   "id": "txOut",
+   "line": 1785,
+   "jsRefs": [
+    1785,
+    4548
+   ]
+  },
+  {
+   "id": "task-lanchat",
+   "line": 1790,
+   "jsRefs": [
+    1790,
+    5225,
+    5551,
+    5551
+   ]
+  },
+  {
+   "id": "view-maint",
+   "line": 1801,
+   "jsRefs": [
+    1801
+   ]
+  },
+  {
+   "id": "drawer",
+   "line": 1939,
+   "jsRefs": [
+    1939,
+    2106
+   ]
+  },
+  {
+   "id": "dpKicker",
+   "line": 1944,
+   "jsRefs": [
+    1944,
+    2287
+   ]
+  },
+  {
+   "id": "dpName",
+   "line": 1945,
+   "jsRefs": [
+    1945,
+    2288
+   ]
+  },
+  {
+   "id": "dpUrl",
+   "line": 1955,
+   "jsRefs": [
+    1955,
+    2292
+   ]
+  },
+  {
+   "id": "dpSlot",
+   "line": 1962,
+   "jsRefs": [
+    1962,
+    2107
+   ]
+  },
+  {
+   "id": "toast",
+   "line": 1970,
+   "jsRefs": [
+    1970,
+    2132
+   ]
+  },
+  {
+   "id": "brw",
+   "line": 4728,
+   "jsRefs": [
+    2384,
+    2385,
+    2396,
+    2397,
+    2445,
+    2475,
+    4728,
+    4728
+   ]
+  },
+  {
+   "id": "brwTabs",
+   "line": 4730,
+   "jsRefs": [
+    2358,
+    4730
+   ]
+  },
+  {
+   "id": "brwDev",
+   "line": 4738,
+   "jsRefs": [
+    4738
+   ]
+  },
+  {
+   "id": "brwTip",
+   "line": 4745,
+   "jsRefs": [
+    4745,
+    4759
+   ]
+  },
+  {
+   "id": "brwBook",
+   "line": 4746,
+   "jsRefs": [
+    2407,
+    4746
+   ]
+  },
+  {
+   "id": "brwStage",
+   "line": 4747,
+   "jsRefs": [
+    2502,
+    4747
+   ]
+  },
+  {
+   "id": "brwBody",
+   "line": 4748,
+   "jsRefs": [
+    2493,
+    4748
+   ]
+  },
+  {
+   "id": "brwHint",
+   "line": 4751,
+   "jsRefs": [
+    2369,
+    4751
    ]
   },
   {
    "id": "searchScrim",
-   "line": 4594,
+   "line": 4889,
    "jsRefs": [
-    3370,
-    4594
+    3665,
+    4889
    ]
   },
   {
    "id": "spHits",
-   "line": 4603,
+   "line": 4898,
    "jsRefs": [
-    3372,
-    4603
+    3667,
+    4898
    ]
   },
   {
    "id": "spEmpty",
-   "line": 4604,
+   "line": 4899,
    "jsRefs": [
-    3373,
-    4604
+    3668,
+    4899
    ]
   },
   {
    "id": "botPanel",
-   "line": 4610,
+   "line": 4905,
    "jsRefs": [
-    4610,
-    4825,
-    6348,
-    6348,
-    6457
+    4905,
+    5127,
+    6745,
+    6745,
+    6854
    ]
   },
   {
    "id": "botNav",
-   "line": 4617,
+   "line": 4912,
    "jsRefs": [
-    4617,
-    6456
+    4912,
+    6853
    ]
   },
   {
    "id": "botBody",
-   "line": 4618,
+   "line": 4913,
    "jsRefs": [
-    4618,
-    4826,
-    6750
+    4913,
+    5128,
+    7147
    ]
   },
   {
    "id": "botChips",
-   "line": 4621,
+   "line": 4916,
    "jsRefs": [
-    4621,
-    4827
+    4916,
+    5129
    ]
   },
   {
    "id": "botMenu",
-   "line": 4634,
+   "line": 4929,
    "jsRefs": [
-    4634,
-    6677
+    4929,
+    7074
    ]
   },
   {
    "id": "petBar",
-   "line": 4639,
+   "line": 4934,
    "jsRefs": [
-    4639,
-    6252,
-    6300,
-    6319,
-    6328
+    4934,
+    6649,
+    6697,
+    6716,
+    6725
    ]
   },
   {
    "id": "setScrim",
-   "line": 4642,
+   "line": 4937,
    "jsRefs": [
-    4642,
-    5548
+    4937,
+    5904
    ]
   },
   {
    "id": "setModal",
-   "line": 4643,
+   "line": 4938,
    "jsRefs": [
-    4643,
-    5548
+    4938,
+    5904
    ]
   },
   {
    "id": "setThemePreset",
-   "line": 4652,
+   "line": 4947,
    "jsRefs": [
-    4652,
-    5702
+    4947,
+    6058
    ]
   },
   {
    "id": "setAccent",
-   "line": 4654,
+   "line": 4949,
    "jsRefs": [
-    4654,
-    5559
+    4949,
+    5915
    ]
   },
   {
    "id": "setBgTone",
-   "line": 4657,
+   "line": 4952,
    "jsRefs": [
-    4657,
-    5656
+    4952,
+    6012
    ]
   },
   {
    "id": "setFontScale",
-   "line": 4665,
+   "line": 4960,
    "jsRefs": [
-    4665,
-    5592
+    4960,
+    5948
    ]
   },
   {
    "id": "setDensity",
-   "line": 4671,
+   "line": 4966,
    "jsRefs": [
-    4671,
-    5612
+    4966,
+    5968
    ]
   },
   {
    "id": "setRadius",
-   "line": 4676,
+   "line": 4971,
    "jsRefs": [
-    4676,
-    5634
+    4971,
+    5990
    ]
   },
   {
    "id": "setBackend",
-   "line": 4687,
+   "line": 4982,
    "jsRefs": [
-    4687,
-    5736
+    4982,
+    6092
    ]
   },
   {
    "id": "setCloud",
-   "line": 4692,
+   "line": 4987,
    "jsRefs": [
-    4692,
-    5744
+    4987,
+    6100
    ]
   },
   {
    "id": "setPref",
-   "line": 4694,
+   "line": 4989,
    "jsRefs": [
-    4694,
-    5754
+    4989,
+    6110
    ]
   },
   {
    "id": "setEffort",
-   "line": 4696,
+   "line": 4991,
    "jsRefs": [
-    4696,
-    5785
+    4991,
+    6151
    ]
   },
   {
    "id": "setQuotaBox",
-   "line": 4703,
+   "line": 4998,
    "jsRefs": [
-    4703
+    4998,
+    6138,
+    6146
    ]
   },
   {
    "id": "setApi",
-   "line": 4706,
+   "line": 5001,
    "jsRefs": [
-    4706,
-    5745
+    5001,
+    6101
    ]
   },
   {
    "id": "setPreset",
-   "line": 4713,
+   "line": 5008,
    "jsRefs": [
-    4713,
-    5815
+    5008,
+    6186
    ]
   },
   {
    "id": "setHistMax",
-   "line": 4720,
+   "line": 5015,
    "jsRefs": [
-    4720,
-    5845
+    5015,
+    6216
    ]
   },
   {
    "id": "setSysPreset",
-   "line": 4729,
+   "line": 5024,
    "jsRefs": [
-    4729,
-    5827
+    5024,
+    6198
    ]
   },
   {
    "id": "setShapeRow",
-   "line": 4776,
+   "line": 5078,
    "jsRefs": [
-    4776,
-    6095
+    5078,
+    6492
    ]
   }
  ],
  "funcs": [
   {
    "name": "shade",
-   "line": 1008,
-   "endLine": 1012,
+   "line": 1024,
+   "endLine": 1028,
    "script": 0,
    "chars": 295
   },
   {
    "name": "resolve",
-   "line": 1013,
-   "endLine": 1018,
+   "line": 1029,
+   "endLine": 1034,
    "script": 0,
    "chars": 265
   },
   {
    "name": "resolveBg",
-   "line": 1039,
-   "endLine": 1042,
+   "line": 1055,
+   "endLine": 1058,
    "script": 0,
    "chars": 131
   },
   {
    "name": "systemDark",
-   "line": 1043,
-   "endLine": 1045,
+   "line": 1059,
+   "endLine": 1061,
    "script": 0,
    "chars": 144
   },
   {
    "name": "resolveBgReal",
-   "line": 1046,
-   "endLine": 1049,
+   "line": 1062,
+   "endLine": 1065,
    "script": 0,
    "chars": 139
   },
   {
    "name": "toast",
-   "line": 2075,
-   "endLine": 2081,
+   "line": 2130,
+   "endLine": 2136,
    "script": 3,
    "chars": 211
   },
   {
    "name": "copyText",
-   "line": 2082,
-   "endLine": 2095,
+   "line": 2137,
+   "endLine": 2150,
    "script": 3,
    "chars": 414
   },
   {
    "name": "openUrl",
-   "line": 2096,
-   "endLine": 2106,
+   "line": 2151,
+   "endLine": 2161,
    "script": 3,
    "chars": 302
   },
   {
    "name": "renderOfficers",
-   "line": 2108,
-   "endLine": 2119,
+   "line": 2163,
+   "endLine": 2174,
    "script": 3,
    "chars": 413
   },
   {
    "name": "currentList",
-   "line": 2119,
-   "endLine": 2134,
+   "line": 2174,
+   "endLine": 2189,
    "script": 3,
    "chars": 472
   },
   {
    "name": "searchGlobal",
-   "line": 2137,
-   "endLine": 2171,
+   "line": 2192,
+   "endLine": 2226,
    "script": 3,
    "chars": 1445
   },
   {
    "name": "hit",
-   "line": 2142,
-   "endLine": 2145,
+   "line": 2197,
+   "endLine": 2200,
    "script": 3,
    "chars": 231
   },
   {
    "name": "renderGlobalHits",
-   "line": 2172,
-   "endLine": 2191,
+   "line": 2227,
+   "endLine": 2246,
    "script": 3,
    "chars": 804
   },
   {
    "name": "renderGrid",
-   "line": 2192,
-   "endLine": 2221,
+   "line": 2247,
+   "endLine": 2276,
    "script": 3,
    "chars": 1312
   },
   {
    "name": "renderPatch",
-   "line": 2222,
-   "endLine": 2227,
+   "line": 2277,
+   "endLine": 2282,
    "script": 3,
    "chars": 246
   },
   {
    "name": "openDetail",
-   "line": 2229,
-   "endLine": 2241,
+   "line": 2284,
+   "endLine": 2296,
    "script": 3,
    "chars": 563
   },
   {
    "name": "closeDetail",
-   "line": 2242,
-   "endLine": 2248,
+   "line": 2297,
+   "endLine": 2303,
    "script": 3,
    "chars": 172
   },
   {
    "name": "openMember",
-   "line": 2249,
-   "endLine": 2264,
+   "line": 2304,
+   "endLine": 2319,
    "script": 3,
    "chars": 351
   },
   {
    "name": "openShared",
-   "line": 2265,
-   "endLine": 2279,
+   "line": 2320,
+   "endLine": 2334,
    "script": 3,
    "chars": 286
   },
   {
    "name": "brwName",
-   "line": 2283,
-   "endLine": 2292,
+   "line": 2338,
+   "endLine": 2347,
    "script": 3,
    "chars": 331
   },
   {
    "name": "brwSrc",
-   "line": 2296,
-   "endLine": 2300,
+   "line": 2351,
+   "endLine": 2355,
    "script": 3,
    "chars": 87
   },
   {
    "name": "brwRender",
-   "line": 2301,
-   "endLine": 2319,
+   "line": 2356,
+   "endLine": 2374,
    "script": 3,
    "chars": 725
   },
   {
    "name": "brwPush",
-   "line": 2320,
-   "endLine": 2332,
+   "line": 2375,
+   "endLine": 2387,
    "script": 3,
    "chars": 506
   },
   {
    "name": "inHash",
-   "line": 2327,
-   "endLine": 2338,
+   "line": 2382,
+   "endLine": 2393,
    "script": 3,
    "chars": 510
   },
   {
    "name": "brwAddTab",
-   "line": 2333,
-   "endLine": 2338,
+   "line": 2388,
+   "endLine": 2393,
    "script": 3,
    "chars": 144
   },
   {
    "name": "brwClose",
-   "line": 2339,
-   "endLine": 2346,
+   "line": 2394,
+   "endLine": 2401,
    "script": 3,
    "chars": 267
   },
   {
    "name": "brwInit",
-   "line": 2347,
-   "endLine": 2422,
+   "line": 2402,
+   "endLine": 2477,
    "script": 3,
    "chars": 2690
   },
   {
    "name": "brwGoto",
-   "line": 2423,
-   "endLine": 2435,
+   "line": 2478,
+   "endLine": 2490,
    "script": 3,
    "chars": 283
   },
   {
    "name": "brwQrPanel",
-   "line": 2436,
-   "endLine": 2451,
+   "line": 2491,
+   "endLine": 2506,
    "script": 3,
    "chars": 806
   },
   {
    "name": "loadPreview",
-   "line": 2452,
-   "endLine": 2457,
+   "line": 2507,
+   "endLine": 2512,
    "script": 3,
    "chars": 95
   },
   {
    "name": "resSt",
-   "line": 2466,
-   "endLine": 2467,
+   "line": 2521,
+   "endLine": 2522,
    "script": 3,
    "chars": 54
   },
   {
    "name": "renderRes",
-   "line": 2477,
-   "endLine": 2523,
+   "line": 2532,
+   "endLine": 2578,
    "script": 3,
    "chars": 2310
   },
   {
    "name": "tplOutlinePrompt",
-   "line": 2712,
-   "endLine": 2715,
+   "line": 2767,
+   "endLine": 2770,
    "script": 3,
    "chars": 147
   },
   {
    "name": "renderTemplates",
-   "line": 2716,
-   "endLine": 2739,
+   "line": 2771,
+   "endLine": 2794,
    "script": 3,
    "chars": 1173
   },
   {
    "name": "noticeDoneMap",
-   "line": 2747,
-   "endLine": 2750,
+   "line": 2802,
+   "endLine": 2805,
    "script": 3,
    "chars": 116
   },
   {
    "name": "noticeState",
-   "line": 2750,
-   "endLine": 2761,
+   "line": 2805,
+   "endLine": 2816,
    "script": 3,
    "chars": 359
   },
   {
    "name": "renderNotice",
-   "line": 2763,
-   "endLine": 2809,
+   "line": 2818,
+   "endLine": 2864,
    "script": 3,
    "chars": 2248
   },
   {
    "name": "notifyTodayStr",
-   "line": 2827,
-   "endLine": 2828,
+   "line": 2882,
+   "endLine": 2883,
    "script": 3,
    "chars": 167
   },
   {
    "name": "notifyFiredMap",
-   "line": 2828,
-   "endLine": 2829,
+   "line": 2883,
+   "endLine": 2884,
    "script": 3,
    "chars": 121
   },
   {
    "name": "notifySupported",
-   "line": 2829,
-   "endLine": 2830,
+   "line": 2884,
+   "endLine": 2885,
    "script": 3,
    "chars": 62
   },
   {
    "name": "notifyGranted",
-   "line": 2830,
-   "endLine": 2831,
+   "line": 2885,
+   "endLine": 2886,
    "script": 3,
    "chars": 94
   },
   {
    "name": "scanNotices",
-   "line": 2831,
-   "endLine": 2849,
+   "line": 2886,
+   "endLine": 2904,
    "script": 3,
    "chars": 898
   },
   {
    "name": "body",
-   "line": 2841,
-   "endLine": 2845,
+   "line": 2896,
+   "endLine": 2900,
    "script": 3,
    "chars": 277
   },
   {
-   "name": "ledgerItems",
-   "line": 2890,
-   "endLine": 2893,
+   "name": "ledgerToken",
+   "line": 2956,
+   "endLine": 2957,
    "script": 3,
-   "chars": 114
+   "chars": 76
+  },
+  {
+   "name": "ledgerAuthHeaders",
+   "line": 2957,
+   "endLine": 2963,
+   "script": 3,
+   "chars": 156
+  },
+  {
+   "name": "fmtAt",
+   "line": 2965,
+   "endLine": 2973,
+   "script": 3,
+   "chars": 269
+  },
+  {
+   "name": "readLocalLedger",
+   "line": 2973,
+   "endLine": 2976,
+   "script": 3,
+   "chars": 118
+  },
+  {
+   "name": "ledgerItems",
+   "line": 2978,
+   "endLine": 2979,
+   "script": 3,
+   "chars": 45
   },
   {
    "name": "saveLedger",
-   "line": 2893,
-   "endLine": 2894,
+   "line": 2979,
+   "endLine": 2983,
    "script": 3,
-   "chars": 71
+   "chars": 128
+  },
+  {
+   "name": "cloudLedgerPull",
+   "line": 2984,
+   "endLine": 3000,
+   "script": 3,
+   "chars": 665
+  },
+  {
+   "name": "cloudLedgerAdd",
+   "line": 3000,
+   "endLine": 3008,
+   "script": 3,
+   "chars": 306
+  },
+  {
+   "name": "cloudLedgerStatus",
+   "line": 3008,
+   "endLine": 3011,
+   "script": 3,
+   "chars": 227
+  },
+  {
+   "name": "cloudLedgerRemove",
+   "line": 3011,
+   "endLine": 3014,
+   "script": 3,
+   "chars": 175
   },
   {
    "name": "renderLedgerTpls",
-   "line": 2895,
-   "endLine": 2909,
+   "line": 3015,
+   "endLine": 3029,
    "script": 3,
    "chars": 670
   },
   {
    "name": "renderLedger",
-   "line": 2910,
-   "endLine": 2940,
+   "line": 3030,
+   "endLine": 3060,
    "script": 3,
-   "chars": 1353
+   "chars": 1394
   },
   {
    "name": "no",
-   "line": 2951,
-   "endLine": 2955,
+   "line": 3071,
+   "endLine": 3077,
    "script": 3,
-   "chars": 326
+   "chars": 376
+  },
+  {
+   "name": "readLocalHandover",
+   "line": 3159,
+   "endLine": 3162,
+   "script": 3,
+   "chars": 122
   },
   {
    "name": "handoverDoneMap",
-   "line": 3012,
-   "endLine": 3015,
+   "line": 3164,
+   "endLine": 3165,
    "script": 3,
-   "chars": 120
+   "chars": 51
+  },
+  {
+   "name": "saveHandover",
+   "line": 3165,
+   "endLine": 3169,
+   "script": 3,
+   "chars": 148
+  },
+  {
+   "name": "cloudHandoverPull",
+   "line": 3170,
+   "endLine": 3183,
+   "script": 3,
+   "chars": 481
+  },
+  {
+   "name": "cloudHandoverSave",
+   "line": 3183,
+   "endLine": 3186,
+   "script": 3,
+   "chars": 192
   },
   {
    "name": "renderArchive",
-   "line": 3016,
-   "endLine": 3044,
+   "line": 3187,
+   "endLine": 3215,
    "script": 3,
    "chars": 1405
   },
   {
+   "name": "msgTime",
+   "line": 3268,
+   "endLine": 3272,
+   "script": 3,
+   "chars": 160
+  },
+  {
+   "name": "render",
+   "line": 3273,
+   "endLine": 3285,
+   "script": 3,
+   "chars": 717
+  },
+  {
+   "name": "removeMsg",
+   "line": 3287,
+   "endLine": 3296,
+   "script": 3,
+   "chars": 409
+  },
+  {
+   "name": "alignAll",
+   "line": 3302,
+   "endLine": 3317,
+   "script": 3,
+   "chars": 706
+  },
+  {
+   "name": "arr",
+   "line": 3306,
+   "endLine": 3307,
+   "script": 3,
+   "chars": 118
+  },
+  {
+   "name": "pull",
+   "line": 3318,
+   "endLine": 3336,
+   "script": 3,
+   "chars": 729
+  },
+  {
+   "name": "arr",
+   "line": 3323,
+   "endLine": 3330,
+   "script": 3,
+   "chars": 274
+  },
+  {
+   "name": "send",
+   "line": 3338,
+   "endLine": 3360,
+   "script": 3,
+   "chars": 836
+  },
+  {
    "name": "openRepo",
-   "line": 3076,
-   "endLine": 3090,
+   "line": 3371,
+   "endLine": 3385,
    "script": 3,
    "chars": 247
   },
   {
    "name": "renderPortal",
-   "line": 3094,
-   "endLine": 3113,
+   "line": 3389,
+   "endLine": 3408,
    "script": 3,
    "chars": 914
   },
   {
    "name": "enter",
-   "line": 3115,
-   "endLine": 3121,
+   "line": 3410,
+   "endLine": 3416,
    "script": 3,
    "chars": 134
   },
   {
    "name": "initGate",
-   "line": 3122,
-   "endLine": 3142,
+   "line": 3417,
+   "endLine": 3437,
    "script": 3,
    "chars": 666
   },
   {
    "name": "submit",
-   "line": 3133,
-   "endLine": 3138,
+   "line": 3428,
+   "endLine": 3433,
    "script": 3,
    "chars": 201
   },
   {
    "name": "paintDevNote",
-   "line": 3160,
-   "endLine": 3166,
+   "line": 3455,
+   "endLine": 3461,
    "script": 3,
    "chars": 306
   },
   {
    "name": "ensureFolds",
-   "line": 3168,
-   "endLine": 3187,
+   "line": 3463,
+   "endLine": 3482,
    "script": 3,
    "chars": 773
   },
   {
    "name": "applyFold",
-   "line": 3188,
-   "endLine": 3195,
+   "line": 3483,
+   "endLine": 3490,
    "script": 3,
    "chars": 274
   },
   {
    "name": "paintSubnav",
-   "line": 3196,
-   "endLine": 3206,
+   "line": 3491,
+   "endLine": 3501,
    "script": 3,
    "chars": 410
   },
   {
    "name": "route",
-   "line": 3207,
-   "endLine": 3257,
+   "line": 3502,
+   "endLine": 3552,
    "script": 3,
    "chars": 2214
   },
   {
    "name": "raw",
-   "line": 3211,
-   "endLine": 3225,
+   "line": 3506,
+   "endLine": 3520,
    "script": 3,
    "chars": 678
   },
   {
    "name": "mainSingle",
-   "line": 3217,
-   "endLine": 3225,
+   "line": 3512,
+   "endLine": 3520,
    "script": 3,
    "chars": 335
   },
   {
    "name": "on",
-   "line": 3237,
-   "endLine": 3248,
+   "line": 3532,
+   "endLine": 3543,
    "script": 3,
    "chars": 369
   },
   {
    "name": "recall",
-   "line": 3271,
-   "endLine": 3271,
+   "line": 3566,
+   "endLine": 3566,
    "script": 3,
    "chars": 91
   },
   {
    "name": "save",
-   "line": 3272,
-   "endLine": 3272,
+   "line": 3567,
+   "endLine": 3567,
    "script": 3,
    "chars": 70
   },
   {
    "name": "fit",
-   "line": 3273,
-   "endLine": 3276,
+   "line": 3568,
+   "endLine": 3571,
    "script": 3,
    "chars": 117
   },
   {
    "name": "paint",
-   "line": 3277,
-   "endLine": 3289,
+   "line": 3572,
+   "endLine": 3584,
    "script": 3,
    "chars": 347
   },
   {
    "name": "act",
-   "line": 3290,
-   "endLine": 3301,
+   "line": 3585,
+   "endLine": 3596,
    "script": 3,
    "chars": 346
   },
   {
    "name": "init",
-   "line": 3369,
-   "endLine": 3413,
+   "line": 3664,
+   "endLine": 3708,
    "script": 3,
    "chars": 2023
   },
   {
    "name": "renderPop",
-   "line": 3378,
-   "endLine": 3390,
+   "line": 3673,
+   "endLine": 3685,
    "script": 3,
    "chars": 741
   },
   {
    "name": "openPop",
-   "line": 3391,
-   "endLine": 3396,
+   "line": 3686,
+   "endLine": 3691,
    "script": 3,
    "chars": 185
   },
   {
    "name": "closePop",
-   "line": 3398,
-   "endLine": 3403,
+   "line": 3693,
+   "endLine": 3698,
    "script": 3,
    "chars": 117
   },
   {
    "name": "renderAiSites",
-   "line": 3543,
-   "endLine": 3565,
+   "line": 3838,
+   "endLine": 3860,
    "script": 3,
    "chars": 970
   },
   {
    "name": "openAiSite",
-   "line": 3566,
-   "endLine": 3573,
+   "line": 3861,
+   "endLine": 3868,
    "script": 3,
    "chars": 144
   },
   {
    "name": "b64enc",
-   "line": 3575,
-   "endLine": 3576,
+   "line": 3870,
+   "endLine": 3871,
    "script": 3,
    "chars": 71
   },
   {
    "name": "b64dec",
-   "line": 3576,
-   "endLine": 3577,
+   "line": 3871,
+   "endLine": 3872,
    "script": 3,
    "chars": 69
   },
   {
    "name": "qrDraw",
-   "line": 3578,
-   "endLine": 3598,
+   "line": 3873,
+   "endLine": 3893,
    "script": 3,
    "chars": 495
   },
   {
    "name": "qrSelf",
-   "line": 3599,
-   "endLine": 3605,
+   "line": 3894,
+   "endLine": 3900,
    "script": 3,
    "chars": 149
   },
   {
    "name": "relayBuild",
-   "line": 3606,
-   "endLine": 3624,
+   "line": 3901,
+   "endLine": 3919,
    "script": 3,
    "chars": 857
   },
   {
    "name": "relayMake",
-   "line": 3625,
-   "endLine": 3641,
+   "line": 3920,
+   "endLine": 3936,
    "script": 3,
    "chars": 553
   },
   {
    "name": "relayCheck",
-   "line": 3642,
-   "endLine": 4417,
+   "line": 3937,
+   "endLine": 4712,
    "script": 3,
    "chars": 32015
   },
   {
    "name": "inApp",
-   "line": 4471,
-   "endLine": 4471,
+   "line": 4766,
+   "endLine": 4766,
    "script": 4,
    "chars": 104
   },
   {
    "name": "copyUrl",
-   "line": 4472,
-   "endLine": 4483,
+   "line": 4767,
+   "endLine": 4778,
    "script": 4,
    "chars": 462
   },
   {
    "name": "remember",
-   "line": 4523,
-   "endLine": 4523,
+   "line": 4818,
+   "endLine": 4818,
    "script": 5,
    "chars": 74
   },
   {
    "name": "recalled",
-   "line": 4524,
-   "endLine": 4524,
+   "line": 4819,
+   "endLine": 4819,
    "script": 5,
    "chars": 91
   },
   {
    "name": "show",
-   "line": 4526,
-   "endLine": 4531,
+   "line": 4821,
+   "endLine": 4826,
    "script": 5,
    "chars": 221
   },
   {
    "name": "hide",
-   "line": 4532,
-   "endLine": 4532,
+   "line": 4827,
+   "endLine": 4827,
    "script": 5,
    "chars": 37
   },
   {
    "name": "paint",
-   "line": 4547,
-   "endLine": 4576,
+   "line": 4842,
+   "endLine": 4871,
    "script": 5,
    "chars": 973
   },
   {
    "name": "today",
-   "line": 4804,
-   "endLine": 4819,
+   "line": 5106,
+   "endLine": 5121,
    "script": 6,
-   "chars": 558
+   "chars": 553
   },
   {
    "name": "histMax",
-   "line": 4837,
-   "endLine": 4840,
+   "line": 5139,
+   "endLine": 5142,
    "script": 6,
    "chars": 129
   },
   {
    "name": "saveHist",
-   "line": 4844,
-   "endLine": 4844,
+   "line": 5146,
+   "endLine": 5146,
    "script": 6,
    "chars": 104
   },
   {
    "name": "readChips",
-   "line": 4862,
-   "endLine": 4868,
+   "line": 5164,
+   "endLine": 5170,
    "script": 6,
    "chars": 340
   },
   {
    "name": "renderChips",
-   "line": 4869,
-   "endLine": 4877,
+   "line": 5171,
+   "endLine": 5179,
    "script": 6,
    "chars": 252
   },
   {
    "name": "list",
-   "line": 4972,
-   "endLine": 4986,
+   "line": 5277,
+   "endLine": 5291,
    "script": 6,
    "chars": 634
   },
   {
    "name": "list",
-   "line": 4978,
-   "endLine": 4984,
+   "line": 5283,
+   "endLine": 5289,
    "script": 6,
    "chars": 306
   },
   {
    "name": "viewName",
-   "line": 5010,
-   "endLine": 5014,
+   "line": 5315,
+   "endLine": 5319,
    "script": 6,
    "chars": 162
   },
   {
    "name": "h",
-   "line": 5011,
-   "endLine": 5020,
+   "line": 5316,
+   "endLine": 5325,
    "script": 6,
    "chars": 408
   },
   {
    "name": "hereCount",
-   "line": 5015,
-   "endLine": 5020,
+   "line": 5320,
+   "endLine": 5325,
    "script": 6,
    "chars": 269
   },
   {
    "name": "v",
-   "line": 5016,
-   "endLine": 5048,
+   "line": 5321,
+   "endLine": 5353,
    "script": 6,
    "chars": 1406
   },
   {
    "name": "petCall",
-   "line": 5021,
-   "endLine": 5048,
+   "line": 5326,
+   "endLine": 5353,
    "script": 6,
    "chars": 1161
   },
   {
    "name": "goSeat",
-   "line": 5049,
-   "endLine": 5058,
+   "line": 5354,
+   "endLine": 5363,
    "script": 6,
    "chars": 437
   },
   {
    "name": "findRes",
-   "line": 5063,
-   "endLine": 5106,
+   "line": 5368,
+   "endLine": 5411,
    "script": 6,
    "chars": 1580
   },
   {
    "name": "match",
-   "line": 5083,
-   "endLine": 5087,
+   "line": 5388,
+   "endLine": 5392,
    "script": 6,
    "chars": 189
   },
   {
    "name": "toggle",
-   "line": 5109,
-   "endLine": 5115,
+   "line": 5414,
+   "endLine": 5420,
    "script": 6,
    "chars": 261
   },
   {
    "name": "renderMsg",
-   "line": 5125,
-   "endLine": 5132,
+   "line": 5430,
+   "endLine": 5437,
    "script": 6,
    "chars": 413
   },
   {
    "name": "setMsg",
-   "line": 5135,
-   "endLine": 5135,
+   "line": 5440,
+   "endLine": 5440,
    "script": 6,
    "chars": 81
   },
   {
    "name": "retryBtn",
-   "line": 5136,
-   "endLine": 5141,
+   "line": 5441,
+   "endLine": 5446,
    "script": 6,
    "chars": 244
   },
   {
    "name": "regenBtn",
-   "line": 5142,
-   "endLine": 5147,
+   "line": 5447,
+   "endLine": 5452,
    "script": 6,
    "chars": 246
   },
   {
    "name": "bubble",
-   "line": 5148,
-   "endLine": 5178,
+   "line": 5453,
+   "endLine": 5483,
    "script": 6,
    "chars": 1346
   },
   {
    "name": "say",
-   "line": 5161,
-   "endLine": 5161,
+   "line": 5466,
+   "endLine": 5466,
    "script": 6,
    "chars": 46
   },
   {
    "name": "actBtn",
-   "line": 5185,
-   "endLine": 5227,
+   "line": 5490,
+   "endLine": 5532,
    "script": 6,
    "chars": 1419
   },
   {
    "name": "openLab",
-   "line": 5252,
-   "endLine": 5259,
+   "line": 5558,
+   "endLine": 5565,
    "script": 6,
    "chars": 448
   },
   {
    "name": "parseAction",
-   "line": 5263,
-   "endLine": 5271,
+   "line": 5569,
+   "endLine": 5577,
    "script": 6,
    "chars": 384
   },
   {
    "name": "fireActions",
-   "line": 5272,
-   "endLine": 5278,
+   "line": 5578,
+   "endLine": 5584,
    "script": 6,
    "chars": 181
   },
   {
    "name": "jumpToTask",
-   "line": 5281,
-   "endLine": 5292,
+   "line": 5587,
+   "endLine": 5598,
    "script": 6,
    "chars": 306
   },
   {
    "name": "step",
-   "line": 5283,
-   "endLine": 5290,
+   "line": 5589,
+   "endLine": 5596,
    "script": 6,
    "chars": 227
   },
   {
    "name": "attachActions",
-   "line": 5295,
-   "endLine": 5314,
+   "line": 5601,
+   "endLine": 5620,
    "script": 6,
    "chars": 693
   },
   {
    "name": "many",
-   "line": 5305,
-   "endLine": 5312,
+   "line": 5611,
+   "endLine": 5618,
    "script": 6,
    "chars": 284
   },
   {
    "name": "ask",
-   "line": 5315,
-   "endLine": 5363,
+   "line": 5621,
+   "endLine": 5669,
    "script": 6,
    "chars": 1664
   },
   {
    "name": "many",
-   "line": 5343,
-   "endLine": 5356,
+   "line": 5649,
+   "endLine": 5662,
    "script": 6,
    "chars": 482
   },
   {
    "name": "saveOn",
-   "line": 5372,
-   "endLine": 5372,
+   "line": 5680,
+   "endLine": 5680,
    "script": 6,
    "chars": 91
   },
   {
    "name": "syncPetState",
-   "line": 5377,
-   "endLine": 5377,
+   "line": 5685,
+   "endLine": 5685,
    "script": 6,
    "chars": 82
   },
   {
    "name": "aiReady",
-   "line": 5379,
-   "endLine": 5379,
+   "line": 5687,
+   "endLine": 5687,
    "script": 6,
    "chars": 96
   },
   {
    "name": "paintNet",
-   "line": 5380,
-   "endLine": 5389,
+   "line": 5688,
+   "endLine": 5697,
    "script": 6,
    "chars": 421
   },
   {
    "name": "sysPrompt",
-   "line": 5405,
-   "endLine": 5405,
+   "line": 5713,
+   "endLine": 5713,
    "script": 6,
    "chars": 97
   },
   {
    "name": "historyMsgs",
-   "line": 5408,
-   "endLine": 5414,
+   "line": 5716,
+   "endLine": 5722,
    "script": 6,
    "chars": 316
   },
   {
    "name": "customCfg",
-   "line": 5416,
-   "endLine": 5418,
+   "line": 5724,
+   "endLine": 5726,
    "script": 6,
    "chars": 108
   },
   {
    "name": "customReady",
-   "line": 5419,
-   "endLine": 5421,
+   "line": 5727,
+   "endLine": 5729,
    "script": 6,
    "chars": 91
   },
   {
    "name": "speakReply",
-   "line": 5422,
-   "endLine": 5424,
+   "line": 5730,
+   "endLine": 5732,
    "script": 6,
    "chars": 120
   },
   {
    "name": "setBusy",
-   "line": 5426,
-   "endLine": 5432,
+   "line": 5734,
+   "endLine": 5740,
    "script": 6,
    "chars": 219
   },
   {
    "name": "askAI",
-   "line": 5433,
-   "endLine": 5440,
+   "line": 5741,
+   "endLine": 5748,
    "script": 6,
    "chars": 243
   },
   {
    "name": "askCloud",
-   "line": 5441,
-   "endLine": 5479,
+   "line": 5749,
+   "endLine": 5773,
    "script": 6,
-   "chars": 1502
+   "chars": 987
+  },
+  {
+   "name": "finishCloud",
+   "line": 5776,
+   "endLine": 5786,
+   "script": 6,
+   "chars": 452
+  },
+  {
+   "name": "cloudFail",
+   "line": 5787,
+   "endLine": 5792,
+   "script": 6,
+   "chars": 232
+  },
+  {
+   "name": "askCloudStream",
+   "line": 5795,
+   "endLine": 5833,
+   "script": 6,
+   "chars": 1652
+  },
+  {
+   "name": "finish",
+   "line": 5797,
+   "endLine": 5801,
+   "script": 6,
+   "chars": 181
+  },
+  {
+   "name": "pump",
+   "line": 5812,
+   "endLine": 5830,
+   "script": 6,
+   "chars": 812
   },
   {
    "name": "askCustom",
-   "line": 5480,
-   "endLine": 5515,
+   "line": 5834,
+   "endLine": 5869,
    "script": 6,
    "chars": 1751
   },
   {
    "name": "raw",
-   "line": 5495,
-   "endLine": 5514,
+   "line": 5849,
+   "endLine": 5868,
    "script": 6,
    "chars": 1008
   },
   {
    "name": "txt",
-   "line": 5500,
-   "endLine": 5514,
+   "line": 5854,
+   "endLine": 5868,
    "script": 6,
    "chars": 697
   },
   {
    "name": "$",
-   "line": 5547,
-   "endLine": 5547,
+   "line": 5903,
+   "endLine": 5903,
    "script": 7,
    "chars": 53
   },
   {
    "name": "open",
-   "line": 5551,
-   "endLine": 5551,
+   "line": 5907,
+   "endLine": 5907,
    "script": 7,
    "chars": 84
   },
   {
    "name": "close",
-   "line": 5552,
-   "endLine": 5552,
+   "line": 5908,
+   "endLine": 5908,
    "script": 7,
    "chars": 79
   },
   {
    "name": "applyAccent",
-   "line": 5560,
-   "endLine": 5567,
+   "line": 5916,
+   "endLine": 5923,
    "script": 7,
    "chars": 288
   },
   {
    "name": "paintAccent",
-   "line": 5568,
-   "endLine": 5584,
+   "line": 5924,
+   "endLine": 5940,
    "script": 7,
    "chars": 777
   },
   {
    "name": "paintFont",
-   "line": 5594,
-   "endLine": 5602,
+   "line": 5950,
+   "endLine": 5958,
    "script": 7,
    "chars": 331
   },
   {
    "name": "applyDensity",
-   "line": 5613,
-   "endLine": 5615,
+   "line": 5969,
+   "endLine": 5971,
    "script": 7,
    "chars": 117
   },
   {
    "name": "paintDensity",
-   "line": 5616,
-   "endLine": 5624,
+   "line": 5972,
+   "endLine": 5980,
    "script": 7,
    "chars": 335
   },
   {
    "name": "applyRadius",
-   "line": 5635,
-   "endLine": 5637,
+   "line": 5991,
+   "endLine": 5993,
    "script": 7,
    "chars": 125
   },
   {
    "name": "paintRadius",
-   "line": 5638,
-   "endLine": 5646,
+   "line": 5994,
+   "endLine": 6002,
    "script": 7,
    "chars": 334
   },
   {
    "name": "applyBg",
-   "line": 5657,
-   "endLine": 5670,
+   "line": 6013,
+   "endLine": 6026,
    "script": 7,
    "chars": 547
   },
   {
    "name": "paintBg",
-   "line": 5671,
-   "endLine": 5679,
+   "line": 6027,
+   "endLine": 6035,
    "script": 7,
    "chars": 320
   },
   {
    "name": "onScheme",
-   "line": 5687,
-   "endLine": 5687,
+   "line": 6043,
+   "endLine": 6043,
    "script": 7,
    "chars": 94
   },
   {
    "name": "curPresetId",
-   "line": 5703,
-   "endLine": 5709,
+   "line": 6059,
+   "endLine": 6065,
    "script": 7,
    "chars": 382
   },
   {
    "name": "applyPreset",
-   "line": 5710,
-   "endLine": 5716,
+   "line": 6066,
+   "endLine": 6072,
    "script": 7,
    "chars": 358
   },
   {
    "name": "paintPreset",
-   "line": 5717,
-   "endLine": 5732,
+   "line": 6073,
+   "endLine": 6088,
    "script": 7,
    "chars": 656
   },
   {
    "name": "paintBe",
-   "line": 5737,
-   "endLine": 5746,
+   "line": 6093,
+   "endLine": 6102,
    "script": 7,
    "chars": 399
   },
   {
    "name": "paintPref",
-   "line": 5755,
-   "endLine": 5762,
+   "line": 6111,
+   "endLine": 6118,
    "script": 7,
    "chars": 287
   },
   {
    "name": "list",
-   "line": 5764,
-   "endLine": 5780,
+   "line": 6120,
+   "endLine": 6136,
    "script": 7,
    "chars": 816
   },
   {
    "name": "st",
-   "line": 5768,
-   "endLine": 5778,
+   "line": 6124,
+   "endLine": 6134,
    "script": 7,
    "chars": 633
   },
   {
    "name": "paintEff",
-   "line": 5786,
-   "endLine": 5793,
+   "line": 6152,
+   "endLine": 6159,
    "script": 7,
    "chars": 279
   },
   {
    "name": "loadTemp",
-   "line": 5802,
-   "endLine": 5805,
+   "line": 6168,
+   "endLine": 6171,
    "script": 7,
    "chars": 187
   },
   {
    "name": "saveTemp",
-   "line": 5806,
-   "endLine": 5806,
+   "line": 6172,
+   "endLine": 6172,
    "script": 7,
    "chars": 150
   },
   {
    "name": "loadCfg",
-   "line": 5808,
-   "endLine": 5812,
+   "line": 6174,
+   "endLine": 6178,
    "script": 7,
    "chars": 204
   },
   {
    "name": "saveCfg",
-   "line": 5813,
-   "endLine": 5813,
+   "line": 6179,
+   "endLine": 6179,
    "script": 7,
    "chars": 135
   },
   {
+   "name": "loadLedgerToken",
+   "line": 6183,
+   "endLine": 6183,
+   "script": 7,
+   "chars": 85
+  },
+  {
+   "name": "saveLedgerToken",
+   "line": 6184,
+   "endLine": 6184,
+   "script": 7,
+   "chars": 160
+  },
+  {
    "name": "paintSys",
-   "line": 5834,
-   "endLine": 5834,
+   "line": 6205,
+   "endLine": 6205,
    "script": 7,
    "chars": 67
   },
   {
    "name": "paintHistMax",
-   "line": 5846,
-   "endLine": 5854,
+   "line": 6217,
+   "endLine": 6225,
    "script": 7,
    "chars": 331
   },
   {
    "name": "paintChips",
-   "line": 5863,
-   "endLine": 5866,
+   "line": 6234,
+   "endLine": 6237,
    "script": 7,
    "chars": 133
   },
   {
    "name": "cfgReady",
-   "line": 5876,
-   "endLine": 5876,
+   "line": 6247,
+   "endLine": 6247,
    "script": 7,
    "chars": 94
   },
   {
    "name": "raw",
-   "line": 5890,
-   "endLine": 5896,
+   "line": 6261,
+   "endLine": 6267,
    "script": 7,
    "chars": 348
   },
   {
    "name": "paintSw",
-   "line": 5901,
-   "endLine": 5901,
+   "line": 6272,
+   "endLine": 6272,
    "script": 7,
    "chars": 116
   },
   {
    "name": "paintNotify",
-   "line": 5909,
-   "endLine": 5909,
+   "line": 6280,
+   "endLine": 6280,
    "script": 7,
    "chars": 75
   },
   {
    "name": "voiceSex",
-   "line": 5927,
-   "endLine": 5932,
+   "line": 6298,
+   "endLine": 6303,
    "script": 7,
    "chars": 182
   },
   {
    "name": "n",
-   "line": 5928,
-   "endLine": 5936,
+   "line": 6299,
+   "endLine": 6305,
    "script": 7,
-   "chars": 346
+   "chars": 294
+  },
+  {
+   "name": "pitchDefaultFor",
+   "line": 6305,
+   "endLine": 6305,
+   "script": 7,
+   "chars": 81
+  },
+  {
+   "name": "currentVoice",
+   "line": 6306,
+   "endLine": 6306,
+   "script": 7,
+   "chars": 131
   },
   {
    "name": "zhVoices",
-   "line": 5933,
-   "endLine": 5936,
+   "line": 6307,
+   "endLine": 6310,
    "script": 7,
    "chars": 188
   },
   {
    "name": "voiceRank",
-   "line": 5939,
-   "endLine": 5944,
+   "line": 6313,
+   "endLine": 6318,
    "script": 7,
    "chars": 181
   },
   {
    "name": "sortedZhVoices",
-   "line": 5945,
-   "endLine": 5949,
+   "line": 6319,
+   "endLine": 6323,
    "script": 7,
    "chars": 146
   },
   {
    "name": "fillVoices",
-   "line": 5950,
-   "endLine": 5962,
+   "line": 6324,
+   "endLine": 6336,
    "script": 7,
    "chars": 603
   },
   {
    "name": "loadVoiceTune",
-   "line": 5968,
-   "endLine": 5972,
+   "line": 6346,
+   "endLine": 6351,
    "script": 7,
-   "chars": 241
+   "chars": 286
   },
   {
    "name": "petEngine",
-   "line": 5978,
-   "endLine": 5978,
+   "line": 6357,
+   "endLine": 6357,
    "script": 7,
    "chars": 89
   },
   {
    "name": "systemSpeak",
-   "line": 5981,
-   "endLine": 5994,
+   "line": 6360,
+   "endLine": 6386,
    "script": 7,
-   "chars": 646
+   "chars": 1266
   },
   {
    "name": "ensureSano",
-   "line": 6003,
-   "endLine": 6012,
+   "line": 6395,
+   "endLine": 6404,
    "script": 7,
    "chars": 427
   },
   {
    "name": "sanoAudio",
-   "line": 6013,
-   "endLine": 6020,
+   "line": 6405,
+   "endLine": 6412,
    "script": 7,
    "chars": 287
   },
   {
    "name": "speakLocal",
-   "line": 6021,
-   "endLine": 6038,
+   "line": 6413,
+   "endLine": 6433,
    "script": 7,
-   "chars": 827
+   "chars": 1047
+  },
+  {
+   "name": "play",
+   "line": 6427,
+   "endLine": 6427,
+   "script": 7,
+   "chars": 57
   },
   {
    "name": "petSpeechHandler",
-   "line": 6041,
-   "endLine": 6045,
+   "line": 6436,
+   "endLine": 6440,
    "script": 7,
    "chars": 121
   },
   {
    "name": "paintEngine",
-   "line": 6051,
-   "endLine": 6056,
+   "line": 6448,
+   "endLine": 6453,
    "script": 7,
    "chars": 215
   },
   {
    "name": "petHosts",
-   "line": 6074,
-   "endLine": 6078,
+   "line": 6471,
+   "endLine": 6475,
    "script": 7,
    "chars": 237
   },
   {
    "name": "nativeVoiceBtn",
-   "line": 6079,
-   "endLine": 6083,
+   "line": 6476,
+   "endLine": 6480,
    "script": 7,
    "chars": 271
   },
   {
    "name": "paintPetVoice",
-   "line": 6084,
-   "endLine": 6084,
+   "line": 6481,
+   "endLine": 6481,
    "script": 7,
    "chars": 84
   },
   {
    "name": "fillShapes",
-   "line": 6096,
-   "endLine": 6105,
+   "line": 6493,
+   "endLine": 6502,
    "script": 7,
    "chars": 513
   },
   {
    "name": "paintShow",
-   "line": 6107,
-   "endLine": 6107,
+   "line": 6504,
+   "endLine": 6504,
    "script": 7,
    "chars": 56
   },
   {
    "name": "readPetLines",
-   "line": 6123,
-   "endLine": 6126,
+   "line": 6520,
+   "endLine": 6523,
    "script": 7,
    "chars": 156
   },
   {
    "name": "paintPetLines",
-   "line": 6127,
-   "endLine": 6127,
+   "line": 6524,
+   "endLine": 6524,
    "script": 7,
    "chars": 91
   },
   {
    "name": "paintAll",
-   "line": 6134,
-   "endLine": 6134,
+   "line": 6531,
+   "endLine": 6531,
    "script": 7,
-   "chars": 274
+   "chars": 293
   },
   {
    "name": "defaultLines",
-   "line": 6151,
-   "endLine": 6159,
+   "line": 6548,
+   "endLine": 6556,
    "script": 8,
    "chars": 188
   },
   {
    "name": "parsePetLines",
-   "line": 6160,
-   "endLine": 6164,
+   "line": 6557,
+   "endLine": 6561,
    "script": 8,
    "chars": 249
   },
   {
    "name": "dafeiyuOpts",
-   "line": 6166,
-   "endLine": 6189,
+   "line": 6563,
+   "endLine": 6586,
    "script": 8,
-   "chars": 807
+   "chars": 861
   },
   {
    "name": "mountDafeiyu",
-   "line": 6191,
-   "endLine": 6194,
+   "line": 6588,
+   "endLine": 6591,
    "script": 8,
-   "chars": 195
+   "chars": 223
   },
   {
    "name": "mountImage",
-   "line": 6196,
-   "endLine": 6204,
+   "line": 6593,
+   "endLine": 6601,
    "script": 8,
    "chars": 308
   },
   {
    "name": "shapeName",
-   "line": 6206,
-   "endLine": 6213,
+   "line": 6603,
+   "endLine": 6610,
    "script": 8,
    "chars": 268
   },
   {
    "name": "grabDyHost",
-   "line": 6217,
-   "endLine": 6223,
+   "line": 6614,
+   "endLine": 6620,
    "script": 8,
    "chars": 230
   },
   {
    "name": "tuneFish",
-   "line": 6228,
-   "endLine": 6353,
+   "line": 6625,
+   "endLine": 6750,
    "script": 8,
    "chars": 6050
   },
   {
    "name": "ds",
-   "line": 6258,
-   "endLine": 6266,
+   "line": 6655,
+   "endLine": 6663,
    "script": 8,
    "chars": 479
   },
   {
    "name": "full",
-   "line": 6262,
-   "endLine": 6266,
+   "line": 6659,
+   "endLine": 6663,
    "script": 8,
    "chars": 207
   },
   {
    "name": "placePetBar",
-   "line": 6299,
-   "endLine": 6317,
+   "line": 6696,
+   "endLine": 6714,
    "script": 8,
    "chars": 897
   },
   {
    "name": "tf",
-   "line": 6303,
-   "endLine": 6304,
+   "line": 6700,
+   "endLine": 6701,
    "script": 8,
    "chars": 157
   },
   {
    "name": "hideOwnMenu",
-   "line": 6351,
-   "endLine": 6351,
+   "line": 6748,
+   "endLine": 6748,
    "script": 8,
    "chars": 110
   },
   {
    "name": "wireFishNav",
-   "line": 6355,
-   "endLine": 6360,
+   "line": 6752,
+   "endLine": 6757,
    "script": 8,
    "chars": 208
   },
   {
    "name": "holdDafeiyu",
-   "line": 6362,
-   "endLine": 6374,
+   "line": 6759,
+   "endLine": 6771,
    "script": 8,
    "chars": 335
   },
   {
    "name": "boot",
-   "line": 6422,
-   "endLine": 6425,
+   "line": 6819,
+   "endLine": 6822,
    "script": 8,
    "chars": 89
   },
   {
    "name": "loadPet",
-   "line": 6427,
-   "endLine": 6442,
+   "line": 6824,
+   "endLine": 6839,
    "script": 8,
    "chars": 463
   },
   {
    "name": "tick",
-   "line": 6429,
-   "endLine": 6432,
+   "line": 6826,
+   "endLine": 6829,
    "script": 8,
    "chars": 99
   },
   {
    "name": "placePanel",
-   "line": 6469,
-   "endLine": 6486,
+   "line": 6866,
+   "endLine": 6883,
    "script": 8,
    "chars": 818
   },
   {
    "name": "tf",
-   "line": 6473,
-   "endLine": 6475,
+   "line": 6870,
+   "endLine": 6872,
    "script": 8,
    "chars": 171
   },
   {
    "name": "openChat",
-   "line": 6491,
-   "endLine": 6495,
+   "line": 6888,
+   "endLine": 6892,
    "script": 8,
    "chars": 129
   },
   {
    "name": "placeStateDot",
-   "line": 6498,
-   "endLine": 6508,
+   "line": 6895,
+   "endLine": 6905,
    "script": 8,
    "chars": 495
   },
   {
    "name": "syncStateDot",
-   "line": 6509,
-   "endLine": 6513,
+   "line": 6906,
+   "endLine": 6910,
    "script": 8,
    "chars": 182
   },
   {
    "name": "mountStateDot",
-   "line": 6515,
-   "endLine": 6525,
+   "line": 6912,
+   "endLine": 6922,
    "script": 8,
    "chars": 411
   },
   {
    "name": "petHosts",
-   "line": 6568,
-   "endLine": 6575,
+   "line": 6965,
+   "endLine": 6972,
    "script": 8,
    "chars": 278
   },
   {
    "name": "clampPanel",
-   "line": 6627,
-   "endLine": 6645,
+   "line": 7024,
+   "endLine": 7042,
    "script": 8,
    "chars": 795
   },
   {
    "name": "raw",
-   "line": 6655,
-   "endLine": 6660,
+   "line": 7052,
+   "endLine": 7057,
    "script": 8,
    "chars": 381
   },
   {
    "name": "close",
-   "line": 6682,
-   "endLine": 6682,
+   "line": 7079,
+   "endLine": 7079,
    "script": 9,
    "chars": 77
   },
   {
    "name": "open",
-   "line": 6683,
-   "endLine": 6683,
+   "line": 7080,
+   "endLine": 7080,
    "script": 9,
    "chars": 70
   },
   {
    "name": "put",
-   "line": 6684,
-   "endLine": 6687,
+   "line": 7081,
+   "endLine": 7084,
    "script": 9,
    "chars": 129
   },
   {
    "name": "row",
-   "line": 6688,
-   "endLine": 6694,
+   "line": 7085,
+   "endLine": 7091,
    "script": 9,
    "chars": 267
   },
   {
    "name": "sep",
-   "line": 6695,
-   "endLine": 6695,
+   "line": 7092,
+   "endLine": 7092,
    "script": 9,
    "chars": 88
   },
   {
    "name": "head",
-   "line": 6696,
-   "endLine": 6696,
+   "line": 7093,
+   "endLine": 7093,
    "script": 9,
    "chars": 107
   },
   {
    "name": "clickBtn",
-   "line": 6697,
-   "endLine": 6701,
+   "line": 7094,
+   "endLine": 7098,
    "script": 9,
    "chars": 214
   },
   {
    "name": "pageMain",
-   "line": 6703,
-   "endLine": 6714,
+   "line": 7100,
+   "endLine": 7111,
    "script": 9,
    "chars": 685
   },
   {
    "name": "pageSkills",
-   "line": 6716,
-   "endLine": 6726,
+   "line": 7113,
+   "endLine": 7123,
    "script": 9,
    "chars": 624
   },
   {
    "name": "pagePlugins",
-   "line": 6728,
-   "endLine": 6754,
+   "line": 7125,
+   "endLine": 7151,
    "script": 9,
    "chars": 1514
   }

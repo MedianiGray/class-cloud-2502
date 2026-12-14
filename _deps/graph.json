@@ -5,8 +5,8 @@
    "n": 4,
    "rows": [
     {
-     "line": 3211,
-     "endLine": 3225,
+     "line": 3506,
+     "endLine": 3520,
      "script": 3,
      "chars": 678,
      "keys": [],
@@ -16,8 +16,8 @@
      "head": "const raw = (location.hash || \"#/main\").replace(/^#\\//, \"\").split(\"?\")[0];"
     },
     {
-     "line": 5495,
-     "endLine": 5514,
+     "line": 5849,
+     "endLine": 5868,
      "script": 6,
      "chars": 1008,
      "keys": [],
@@ -36,8 +36,8 @@
      "head": "var raw = (d && (d.message || (d.error && (d.error.message || d.error.code)) || d.code)) || \"没有返回内容\""
     },
     {
-     "line": 5890,
-     "endLine": 5896,
+     "line": 6261,
+     "endLine": 6267,
      "script": 7,
      "chars": 348,
      "keys": [],
@@ -47,8 +47,8 @@
      "head": "var raw = (d && (d.error && (d.error.message || d.error.code)) || d.message || d.code || (\"HTTP \" + "
     },
     {
-     "line": 6655,
-     "endLine": 6660,
+     "line": 7052,
+     "endLine": 7057,
      "script": 8,
      "chars": 381,
      "keys": [],
@@ -67,8 +67,8 @@
    "n": 3,
    "rows": [
     {
-     "line": 4972,
-     "endLine": 4986,
+     "line": 5277,
+     "endLine": 5291,
      "script": 6,
      "chars": 634,
      "keys": [],
@@ -80,8 +80,8 @@
      "head": "var list = (typeof window.__PET_LIST === \"function\") ? window.__PET_LIST() : [];"
     },
     {
-     "line": 4978,
-     "endLine": 4984,
+     "line": 5283,
+     "endLine": 5289,
      "script": 6,
      "chars": 306,
      "keys": [],
@@ -93,8 +93,8 @@
      "head": "var list = (typeof window.__PET_LIST === \"function\") ? window.__PET_LIST() : [];"
     },
     {
-     "line": 5764,
-     "endLine": 5780,
+     "line": 6120,
+     "endLine": 6136,
      "script": 7,
      "chars": 816,
      "keys": [
@@ -114,7 +114,7 @@
    "sharedKeys": [],
    "onlyKeys": [
     {
-     "line": 5764,
+     "line": 6120,
      "keys": [
       "cl_ai_pref"
      ]
@@ -122,12 +122,43 @@
    ]
   },
   {
+   "name": "arr",
+   "n": 2,
+   "rows": [
+    {
+     "line": 3306,
+     "endLine": 3307,
+     "script": 3,
+     "chars": 118,
+     "keys": [],
+     "callees": [],
+     "ids": [],
+     "callers": [],
+     "head": "const arr = (await r.json()).messages || [];"
+    },
+    {
+     "line": 3323,
+     "endLine": 3330,
+     "script": 3,
+     "chars": 274,
+     "keys": [],
+     "callees": [],
+     "ids": [],
+     "callers": [],
+     "head": "const arr = (d && d.messages) || [];"
+    }
+   ],
+   "allKeys": [],
+   "sharedKeys": [],
+   "onlyKeys": []
+  },
+  {
    "name": "paint",
    "n": 2,
    "rows": [
     {
-     "line": 3277,
-     "endLine": 3289,
+     "line": 3572,
+     "endLine": 3584,
      "script": 3,
      "chars": 347,
      "keys": [],
@@ -141,8 +172,8 @@
      "head": "function paint(){"
     },
     {
-     "line": 4547,
-     "endLine": 4576,
+     "line": 4842,
+     "endLine": 4871,
      "script": 5,
      "chars": 973,
      "keys": [],
@@ -167,8 +198,8 @@
    "n": 2,
    "rows": [
     {
-     "line": 5305,
-     "endLine": 5312,
+     "line": 5611,
+     "endLine": 5618,
      "script": 6,
      "chars": 284,
      "keys": [],
@@ -180,8 +211,8 @@
      "head": "var many = (typeof RULES[i].acts === \"function\") ? RULES[i].acts() : RULES[i].acts;"
     },
     {
-     "line": 5343,
-     "endLine": 5356,
+     "line": 5649,
+     "endLine": 5662,
      "script": 6,
      "chars": 482,
      "keys": [],
@@ -204,8 +235,8 @@
    "n": 2,
    "rows": [
     {
-     "line": 5551,
-     "endLine": 5551,
+     "line": 5907,
+     "endLine": 5907,
      "script": 7,
      "chars": 84,
      "keys": [],
@@ -217,8 +248,8 @@
      "head": "function open(){ modal.classList.add(\"on\"); scrim.classList.add(\"on\"); paintAll(); }"
     },
     {
-     "line": 6683,
-     "endLine": 6683,
+     "line": 7080,
+     "endLine": 7080,
      "script": 9,
      "chars": 70,
      "keys": [],
@@ -237,8 +268,8 @@
    "n": 2,
    "rows": [
     {
-     "line": 5552,
-     "endLine": 5552,
+     "line": 5908,
+     "endLine": 5908,
      "script": 7,
      "chars": 79,
      "keys": [],
@@ -252,8 +283,8 @@
      "head": "function close(){ modal.classList.remove(\"on\"); scrim.classList.remove(\"on\"); }"
     },
     {
-     "line": 6682,
-     "endLine": 6682,
+     "line": 7079,
+     "endLine": 7079,
      "script": 9,
      "chars": 77,
      "keys": [],
@@ -276,8 +307,8 @@
    "n": 2,
    "rows": [
     {
-     "line": 6074,
-     "endLine": 6078,
+     "line": 6471,
+     "endLine": 6475,
      "script": 7,
      "chars": 237,
      "keys": [],
@@ -289,8 +320,8 @@
      "head": "function petHosts(){"
     },
     {
-     "line": 6568,
-     "endLine": 6575,
+     "line": 6965,
+     "endLine": 6972,
      "script": 8,
      "chars": 278,
      "keys": [],
@@ -311,8 +342,8 @@
    "n": 2,
    "rows": [
     {
-     "line": 6303,
-     "endLine": 6304,
+     "line": 6700,
+     "endLine": 6701,
      "script": 8,
      "chars": 157,
      "keys": [],
@@ -322,8 +353,8 @@
      "head": "var tf = (dyHost.style.transform || \"\").match(/translate(?:3d)?\\(([-\\d.]+)px,\\s*([-\\d.]+)px/);"
     },
     {
-     "line": 6473,
-     "endLine": 6475,
+     "line": 6870,
+     "endLine": 6872,
      "script": 8,
      "chars": 171,
      "keys": [],
@@ -341,20 +372,20 @@
  "keymap": {
   "cl_accent": {
    "read": [
-    1021,
-    5569,
-    5704
+    1037,
+    5925,
+    6060
    ],
    "write": [
-    5579,
-    5587,
-    5711
+    5935,
+    5943,
+    6067
    ],
    "del": [],
    "funcs": [
     {
      "fn": "paintAccent",
-     "line": 5568,
+     "line": 5924,
      "script": 7,
      "callees": [
       "applyAccent"
@@ -362,13 +393,13 @@
     },
     {
      "fn": "curPresetId",
-     "line": 5703,
+     "line": 6059,
      "script": 7,
      "callees": []
     },
     {
      "fn": "applyPreset",
-     "line": 5710,
+     "line": 6066,
      "script": 7,
      "callees": [
       "applyAccent",
@@ -395,19 +426,19 @@
   },
   "cl_ai_backend": {
    "read": [
-    5379,
-    5381,
-    5437,
-    5738
+    5687,
+    5689,
+    5745,
+    6094
    ],
    "write": [
-    5749
+    6105
    ],
    "del": [],
    "funcs": [
     {
      "fn": "aiReady",
-     "line": 5379,
+     "line": 5687,
      "script": 6,
      "callees": [
       "customReady"
@@ -415,7 +446,7 @@
     },
     {
      "fn": "paintNet",
-     "line": 5380,
+     "line": 5688,
      "script": 6,
      "callees": [
       "aiReady",
@@ -424,7 +455,7 @@
     },
     {
      "fn": "askAI",
-     "line": 5433,
+     "line": 5741,
      "script": 6,
      "callees": [
       "askCloud",
@@ -436,7 +467,7 @@
     },
     {
      "fn": "paintBe",
-     "line": 5737,
+     "line": 6093,
      "script": 7,
      "callees": [
       "$"
@@ -457,7 +488,7 @@
   "cl_ai_chips_v1": {
    "read": [],
    "write": [
-    5869
+    6240
    ],
    "del": [],
    "funcs": [],
@@ -466,34 +497,29 @@
   },
   "cl_ai_effort": {
    "read": [
-    5444,
-    5787
+    5752,
+    6153
    ],
    "write": [
-    5796
+    6162
    ],
    "del": [],
    "funcs": [
     {
      "fn": "askCloud",
-     "line": 5441,
+     "line": 5749,
      "script": 6,
      "callees": [
-      "attachActions",
-      "fireActions",
+      "askCloudStream",
+      "cloudFail",
+      "finishCloud",
       "historyMsgs",
-      "parseAction",
-      "regenBtn",
-      "retryBtn",
-      "setBusy",
-      "setMsg",
-      "speakReply",
       "sysPrompt"
      ]
     },
     {
      "fn": "paintEff",
-     "line": 5786,
+     "line": 6152,
      "script": 7,
      "callees": []
     }
@@ -503,16 +529,16 @@
   },
   "cl_ai_hist_max": {
    "read": [
-    5847
+    6218
    ],
    "write": [
-    5857
+    6228
    ],
    "del": [],
    "funcs": [
     {
      "fn": "paintHistMax",
-     "line": 5846,
+     "line": 6217,
      "script": 7,
      "callees": []
     }
@@ -530,16 +556,16 @@
   },
   "cl_ai_on": {
    "read": [
-    5371
+    5679
    ],
    "write": [
-    5372
+    5680
    ],
    "del": [],
    "funcs": [
     {
      "fn": "saveOn",
-     "line": 5372,
+     "line": 5680,
      "script": 6,
      "callees": []
     }
@@ -549,26 +575,32 @@
   },
   "cl_ai_pitch": {
    "read": [
-    5970,
-    5990
+    6342,
+    6348,
+    6371
    ],
    "write": [
-    5974
+    6353
    ],
    "del": [],
    "funcs": [
     {
      "fn": "loadVoiceTune",
-     "line": 5968,
+     "line": 6346,
      "script": 7,
-     "callees": []
+     "callees": [
+      "currentVoice",
+      "pitchDefaultFor"
+     ]
     },
     {
      "fn": "systemSpeak",
-     "line": 5981,
+     "line": 6360,
      "script": 7,
      "callees": [
-      "sortedZhVoices"
+      "pitchDefaultFor",
+      "sortedZhVoices",
+      "toast"
      ]
     }
    ],
@@ -577,43 +609,38 @@
   },
   "cl_ai_pref": {
    "read": [
-    5444,
-    5756,
-    5775
+    5752,
+    6112,
+    6131
    ],
    "write": [
-    5776
+    6132
    ],
    "del": [
-    5776
+    6132
    ],
    "funcs": [
     {
      "fn": "askCloud",
-     "line": 5441,
+     "line": 5749,
      "script": 6,
      "callees": [
-      "attachActions",
-      "fireActions",
+      "askCloudStream",
+      "cloudFail",
+      "finishCloud",
       "historyMsgs",
-      "parseAction",
-      "regenBtn",
-      "retryBtn",
-      "setBusy",
-      "setMsg",
-      "speakReply",
       "sysPrompt"
      ]
     },
     {
      "fn": "paintPref",
-     "line": 5755,
+     "line": 6111,
      "script": 7,
      "callees": []
     },
     {
      "fn": "list",
-     "line": 5764,
+     "line": 6120,
      "script": 7,
      "callees": [
       "paintPref"
@@ -621,7 +648,7 @@
     },
     {
      "fn": "st",
-     "line": 5768,
+     "line": 6124,
      "script": 7,
      "callees": [
       "paintPref"
@@ -633,35 +660,41 @@
   },
   "cl_ai_rate": {
    "read": [
-    5969,
-    5989,
-    6023
+    6347,
+    6370,
+    6415
    ],
    "write": [
-    5973
+    6352
    ],
    "del": [],
    "funcs": [
     {
      "fn": "loadVoiceTune",
-     "line": 5968,
+     "line": 6346,
      "script": 7,
-     "callees": []
+     "callees": [
+      "currentVoice",
+      "pitchDefaultFor"
+     ]
     },
     {
      "fn": "systemSpeak",
-     "line": 5981,
+     "line": 6360,
      "script": 7,
      "callees": [
-      "sortedZhVoices"
+      "pitchDefaultFor",
+      "sortedZhVoices",
+      "toast"
      ]
     },
     {
      "fn": "speakLocal",
-     "line": 6021,
+     "line": 6413,
      "script": 7,
      "callees": [
       "ensureSano",
+      "play",
       "sanoAudio",
       "systemSpeak"
      ]
@@ -672,18 +705,18 @@
   },
   "cl_ai_speak": {
    "read": [
-    5423,
-    5902,
-    5904
+    5731,
+    6273,
+    6275
    ],
    "write": [
-    5905
+    6276
    ],
    "del": [],
    "funcs": [
     {
      "fn": "speakReply",
-     "line": 5422,
+     "line": 5730,
      "script": 6,
      "callees": []
     }
@@ -693,24 +726,24 @@
   },
   "cl_ai_sys": {
    "read": [
-    5405,
-    5834
+    5713,
+    6205
    ],
    "write": [
-    5835,
-    5839
+    6206,
+    6210
    ],
    "del": [],
    "funcs": [
     {
      "fn": "sysPrompt",
-     "line": 5405,
+     "line": 5713,
      "script": 6,
      "callees": []
     },
     {
      "fn": "paintSys",
-     "line": 5834,
+     "line": 6205,
      "script": 7,
      "callees": []
     }
@@ -720,17 +753,17 @@
   },
   "cl_ai_temp": {
    "read": [
-    5482,
-    5803
+    5836,
+    6169
    ],
    "write": [
-    5806
+    6172
    ],
    "del": [],
    "funcs": [
     {
      "fn": "askCustom",
-     "line": 5480,
+     "line": 5834,
      "script": 6,
      "callees": [
       "attachActions",
@@ -748,13 +781,13 @@
     },
     {
      "fn": "loadTemp",
-     "line": 5802,
+     "line": 6168,
      "script": 7,
      "callees": []
     },
     {
      "fn": "saveTemp",
-     "line": 5806,
+     "line": 6172,
      "script": 7,
      "callees": []
     }
@@ -764,26 +797,26 @@
   },
   "cl_bg": {
    "read": [
-    1052,
-    5672,
-    5687,
-    5704
+    1068,
+    6028,
+    6043,
+    6060
    ],
    "write": [
-    5682,
-    5712
+    6038,
+    6068
    ],
    "del": [],
    "funcs": [
     {
      "fn": "paintBg",
-     "line": 5671,
+     "line": 6027,
      "script": 7,
      "callees": []
     },
     {
      "fn": "onScheme",
-     "line": 5687,
+     "line": 6043,
      "script": 7,
      "callees": [
       "applyBg",
@@ -792,13 +825,13 @@
     },
     {
      "fn": "curPresetId",
-     "line": 5703,
+     "line": 6059,
      "script": 7,
      "callees": []
     },
     {
      "fn": "applyPreset",
-     "line": 5710,
+     "line": 6066,
      "script": 7,
      "callees": [
       "applyAccent",
@@ -817,32 +850,32 @@
   },
   "cl_density": {
    "read": [
-    1068,
-    5617,
-    5630,
-    5705
+    1084,
+    5973,
+    5986,
+    6061
    ],
    "write": [
-    5627,
-    5714
+    5983,
+    6070
    ],
    "del": [],
    "funcs": [
     {
      "fn": "paintDensity",
-     "line": 5616,
+     "line": 5972,
      "script": 7,
      "callees": []
     },
     {
      "fn": "curPresetId",
-     "line": 5703,
+     "line": 6059,
      "script": 7,
      "callees": []
     },
     {
      "fn": "applyPreset",
-     "line": 5710,
+     "line": 6066,
      "script": 7,
      "callees": [
       "applyAccent",
@@ -861,8 +894,8 @@
   },
   "cl_envbar_v1": {
    "read": [
-    3271,
-    4524
+    3566,
+    4819
    ],
    "write": [],
    "del": [],
@@ -872,31 +905,31 @@
   },
   "cl_font_scale": {
    "read": [
-    1065,
-    5595,
-    5705
+    1081,
+    5951,
+    6061
    ],
    "write": [
-    5605,
-    5713
+    5961,
+    6069
    ],
    "del": [],
    "funcs": [
     {
      "fn": "paintFont",
-     "line": 5594,
+     "line": 5950,
      "script": 7,
      "callees": []
     },
     {
      "fn": "curPresetId",
-     "line": 5703,
+     "line": 6059,
      "script": 7,
      "callees": []
     },
     {
      "fn": "applyPreset",
-     "line": 5710,
+     "line": 6066,
      "script": 7,
      "callees": [
       "applyAccent",
@@ -921,8 +954,33 @@
    "views": [],
    "rawRefs": 1
   },
+  "cl_ledger_token": {
+   "read": [],
+   "write": [],
+   "del": [],
+   "funcs": [
+    {
+     "fn": "ledgerToken",
+     "line": 2956,
+     "script": 3,
+     "callees": []
+    }
+   ],
+   "views": [],
+   "rawRefs": 1
+  },
   "cl_ledger_v1": {
    "read": [],
+   "write": [],
+   "del": [],
+   "funcs": [],
+   "views": [],
+   "rawRefs": 1
+  },
+  "cl_msg_name": {
+   "read": [
+    3266
+   ],
    "write": [],
    "del": [],
    "funcs": [],
@@ -944,7 +1002,7 @@
    "funcs": [
     {
      "fn": "notifyTodayStr",
-     "line": 2827,
+     "line": 2882,
      "script": 3,
      "callees": []
     }
@@ -959,7 +1017,7 @@
    "funcs": [
     {
      "fn": "notifyTodayStr",
-     "line": 2827,
+     "line": 2882,
      "script": 3,
      "callees": []
     }
@@ -969,16 +1027,16 @@
   },
   "cl_pet_engine": {
    "read": [
-    5978
+    6357
    ],
    "write": [
-    6060
+    6457
    ],
    "del": [],
    "funcs": [
     {
      "fn": "petEngine",
-     "line": 5978,
+     "line": 6357,
      "script": 7,
      "callees": []
     }
@@ -988,23 +1046,23 @@
   },
   "cl_pet_lines": {
    "read": [
-    6127,
-    6161
+    6524,
+    6558
    ],
    "write": [
-    6129
+    6526
    ],
    "del": [],
    "funcs": [
     {
      "fn": "paintPetLines",
-     "line": 6127,
+     "line": 6524,
      "script": 7,
      "callees": []
     },
     {
      "fn": "parsePetLines",
-     "line": 6160,
+     "line": 6557,
      "script": 8,
      "callees": [
       "defaultLines"
@@ -1016,16 +1074,16 @@
   },
   "cl_pet_shape_v2": {
    "read": [
-    5027,
-    6103,
-    6740
+    5332,
+    6500,
+    7137
    ],
    "write": [],
    "del": [],
    "funcs": [
     {
      "fn": "v",
-     "line": 5016,
+     "line": 5321,
      "script": 6,
      "callees": [
       "bubble",
@@ -1034,7 +1092,7 @@
     },
     {
      "fn": "petCall",
-     "line": 5021,
+     "line": 5326,
      "script": 6,
      "callees": [
       "bubble"
@@ -1042,13 +1100,13 @@
     },
     {
      "fn": "fillShapes",
-     "line": 6096,
+     "line": 6493,
      "script": 7,
      "callees": []
     },
     {
      "fn": "pagePlugins",
-     "line": 6728,
+     "line": 7125,
      "script": 9,
      "callees": [
       "clickBtn",
@@ -1066,18 +1124,18 @@
   },
   "cl_radius": {
    "read": [
-    1071,
-    5639,
-    5652
+    1087,
+    5995,
+    6008
    ],
    "write": [
-    5649
+    6005
    ],
    "del": [],
    "funcs": [
     {
      "fn": "paintRadius",
-     "line": 5638,
+     "line": 5994,
      "script": 7,
      "callees": []
     }
@@ -1089,90 +1147,98 @@
  "views": [
   {
    "id": "view-home",
-   "line": 1133,
+   "line": 1149,
    "jsRefs": [
-    1133
+    1149
    ],
    "funcs": []
   },
   {
    "id": "view-library",
-   "line": 1167,
+   "line": 1183,
    "jsRefs": [
-    1167
+    1183
    ],
    "funcs": []
   },
   {
    "id": "view-portal",
-   "line": 1231,
+   "line": 1247,
    "jsRefs": [
-    1231
+    1247
    ],
    "funcs": []
   },
   {
    "id": "view-res",
-   "line": 1258,
+   "line": 1274,
    "jsRefs": [
-    1258
+    1274
    ],
    "funcs": []
   },
   {
    "id": "view-templates",
-   "line": 1284,
+   "line": 1300,
    "jsRefs": [
-    1284
+    1300
    ],
    "funcs": []
   },
   {
    "id": "view-notice",
-   "line": 1296,
+   "line": 1312,
    "jsRefs": [
-    1296
+    1312
    ],
    "funcs": []
   },
   {
    "id": "view-ledger",
-   "line": 1309,
+   "line": 1325,
    "jsRefs": [
-    1309
+    1325
    ],
    "funcs": []
   },
   {
    "id": "view-archive",
-   "line": 1346,
+   "line": 1362,
    "jsRefs": [
-    1346
+    1362
+   ],
+   "funcs": []
+  },
+  {
+   "id": "view-chat",
+   "line": 1388,
+   "jsRefs": [
+    1388
    ],
    "funcs": []
   },
   {
    "id": "view-more",
-   "line": 1372,
+   "line": 1413,
    "jsRefs": [
-    1372
+    1413
    ],
    "funcs": []
   },
   {
    "id": "view-access",
-   "line": 1442,
+   "line": 1489,
    "jsRefs": [
-    1442
+    1489
    ],
    "funcs": []
   },
   {
    "id": "view-plus",
-   "line": 1487,
+   "line": 1534,
    "jsRefs": [
-    1487,
-    3249
+    1534,
+    3544
    ],
    "funcs": [
     "route"
@@ -1180,9 +1246,9 @@
   },
   {
    "id": "view-maint",
-   "line": 1746,
+   "line": 1801,
    "jsRefs": [
-    1746
+    1801
    ],
    "funcs": []
   }
@@ -1200,6 +1266,9 @@
   "aiReady": [
    "ask",
    "paintNet"
+  ],
+  "alignAll": [
+   "pull"
   ],
   "applyAccent": [
    "applyPreset",
@@ -1220,6 +1289,7 @@
   "applyPreset": [
    "paintPreset"
   ],
+  "arr": [],
   "askAI": [
    "ask",
    "regenBtn",
@@ -1228,12 +1298,15 @@
   "askCloud": [
    "askAI"
   ],
+  "askCloudStream": [
+   "askCloud"
+  ],
   "askCustom": [
    "askAI"
   ],
   "attachActions": [
-   "askCloud",
    "askCustom",
+   "finishCloud",
    "raw",
    "txt"
   ],
@@ -1308,6 +1381,11 @@
   "closePop": [
    "init"
   ],
+  "cloudFail": [
+   "askCloud",
+   "askCloudStream",
+   "finish"
+  ],
   "copyText": [
    "openUrl",
    "relayBuild",
@@ -1318,6 +1396,9 @@
   ],
   "currentList": [
    "renderGrid"
+  ],
+  "currentVoice": [
+   "loadVoiceTune"
   ],
   "customCfg": [
    "askCustom",
@@ -1351,14 +1432,26 @@
    "ask",
    "many"
   ],
-  "fireActions": [
+  "finish": [
+   "askCloudStream",
+   "pump"
+  ],
+  "finishCloud": [
    "askCloud",
+   "askCloudStream",
+   "finish"
+  ],
+  "fireActions": [
    "askCustom",
+   "finishCloud",
    "raw",
    "txt"
   ],
   "fit": [
    "act"
+  ],
+  "fmtAt": [
+   "renderLedger"
   ],
   "goSeat": [
    "ask"
@@ -1367,7 +1460,8 @@
    "holdDafeiyu"
   ],
   "handoverDoneMap": [
-   "renderArchive"
+   "renderArchive",
+   "saveHandover"
   ],
   "head": [
    "pagePlugins",
@@ -1392,12 +1486,29 @@
   "hit": [
    "searchGlobal"
   ],
+  "ledgerAuthHeaders": [
+   "cloudHandoverSave",
+   "cloudLedgerAdd",
+   "cloudLedgerRemove",
+   "cloudLedgerStatus",
+   "removeMsg",
+   "send"
+  ],
   "ledgerItems": [
    "no",
-   "renderLedger"
+   "renderLedger",
+   "saveLedger"
+  ],
+  "ledgerToken": [
+   "ledgerAuthHeaders",
+   "loadLedgerToken",
+   "render"
   ],
   "list": [],
   "loadCfg": [
+   "paintAll"
+  ],
+  "loadLedgerToken": [
    "paintAll"
   ],
   "loadTemp": [
@@ -1412,6 +1523,9 @@
   ],
   "mountDafeiyu": [
    "holdDafeiyu"
+  ],
+  "msgTime": [
+   "render"
   ],
   "noticeDoneMap": [
    "renderNotice",
@@ -1529,8 +1643,8 @@
    "paintAll"
   ],
   "parseAction": [
-   "askCloud",
    "askCustom",
+   "finishCloud",
    "raw",
    "txt"
   ],
@@ -1549,6 +1663,11 @@
   "petHosts": [
    "nativeVoiceBtn"
   ],
+  "pitchDefaultFor": [
+   "loadVoiceTune",
+   "n",
+   "systemSpeak"
+  ],
   "placePanel": [
    "openChat"
   ],
@@ -1557,6 +1676,15 @@
   ],
   "placeStateDot": [
    "mountStateDot"
+  ],
+  "play": [
+   "speakLocal"
+  ],
+  "pull": [
+   "send"
+  ],
+  "pump": [
+   "askCloudStream"
   ],
   "put": [
    "pageMain",
@@ -1577,8 +1705,8 @@
    "paint"
   ],
   "regenBtn": [
-   "askCloud",
    "askCustom",
+   "finishCloud",
    "raw",
    "txt"
   ],
@@ -1588,8 +1716,16 @@
   "relayCheck": [
    "route"
   ],
+  "render": [
+   "alignAll",
+   "pull",
+   "removeMsg"
+  ],
   "renderAiSites": [
    "relayCheck"
+  ],
+  "renderArchive": [
+   "cloudHandoverPull"
   ],
   "renderGlobalHits": [
    "renderGrid"
@@ -1597,6 +1733,9 @@
   "renderGrid": [
    "enter",
    "initGate"
+  ],
+  "renderLedger": [
+   "cloudLedgerPull"
   ],
   "renderMsg": [
    "bubble",
@@ -1620,8 +1759,8 @@
    "resolveBgReal"
   ],
   "retryBtn": [
-   "askCloud",
    "askCustom",
+   "cloudFail",
    "raw",
    "txt"
   ],
@@ -1654,14 +1793,17 @@
   ],
   "setBusy": [
    "askAI",
-   "askCloud",
    "askCustom",
+   "cloudFail",
+   "finishCloud",
    "raw",
    "txt"
   ],
   "setMsg": [
-   "askCloud",
+   "askCloudStream",
    "askCustom",
+   "finishCloud",
+   "pump",
    "raw",
    "txt"
   ],
@@ -1672,6 +1814,7 @@
    "paint"
   ],
   "sortedZhVoices": [
+   "currentVoice",
    "fillVoices",
    "systemSpeak"
   ],
@@ -1679,8 +1822,8 @@
    "petSpeechHandler"
   ],
   "speakReply": [
-   "askCloud",
    "askCustom",
+   "finishCloud",
    "raw",
    "txt"
   ],
@@ -1724,7 +1867,10 @@
    "relayBuild",
    "relayCheck",
    "relayMake",
+   "removeMsg",
    "say",
+   "send",
+   "systemSpeak",
    "tuneFish"
   ],
   "toggle": [
@@ -1739,13 +1885,14 @@
   ],
   "voiceSex": [
    "fillVoices",
+   "n",
+   "pitchDefaultFor",
    "voiceRank"
   ],
   "wireFishNav": [
    "holdDafeiyu"
   ],
   "zhVoices": [
-   "n",
    "sortedZhVoices"
   ]
  }
