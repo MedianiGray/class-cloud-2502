@@ -1,0 +1,199 @@
+{
+ "vfuncs": {
+  "view-library": [
+   {
+    "fn": "renderOfficers",
+    "line": 2108,
+    "keys": []
+   },
+   {
+    "fn": "renderGlobalHits",
+    "line": 2172,
+    "keys": []
+   },
+   {
+    "fn": "renderGrid",
+    "line": 2192,
+    "keys": []
+   }
+  ],
+  "view-res": [
+   {
+    "fn": "renderRes",
+    "line": 2477,
+    "keys": []
+   }
+  ],
+  "view-templates": [
+   {
+    "fn": "renderTemplates",
+    "line": 2716,
+    "keys": []
+   }
+  ],
+  "view-notice": [
+   {
+    "fn": "renderNotice",
+    "line": 2763,
+    "keys": []
+   }
+  ],
+  "view-ledger": [
+   {
+    "fn": "renderLedgerTpls",
+    "line": 2895,
+    "keys": []
+   },
+   {
+    "fn": "renderLedger",
+    "line": 2910,
+    "keys": []
+   }
+  ],
+  "view-archive": [
+   {
+    "fn": "renderArchive",
+    "line": 3016,
+    "keys": []
+   }
+  ],
+  "view-plus": [
+   {
+    "fn": "route",
+    "line": 3207,
+    "keys": []
+   },
+   {
+    "fn": "renderAiSites",
+    "line": 3543,
+    "keys": []
+   },
+   {
+    "fn": "qrDraw",
+    "line": 3578,
+    "keys": []
+   },
+   {
+    "fn": "qrSelf",
+    "line": 3599,
+    "keys": []
+   },
+   {
+    "fn": "relayBuild",
+    "line": 3606,
+    "keys": []
+   },
+   {
+    "fn": "relayMake",
+    "line": 3625,
+    "keys": []
+   },
+   {
+    "fn": "relayCheck",
+    "line": 3642,
+    "keys": []
+   }
+  ]
+ },
+ "vkeys": {},
+ "views": [
+  {
+   "id": "view-home",
+   "line": 1133,
+   "jsRefs": [
+    1133
+   ],
+   "end": 1163
+  },
+  {
+   "id": "view-library",
+   "line": 1167,
+   "jsRefs": [
+    1167
+   ],
+   "end": 1228
+  },
+  {
+   "id": "view-portal",
+   "line": 1231,
+   "jsRefs": [
+    1231
+   ],
+   "end": 1255
+  },
+  {
+   "id": "view-res",
+   "line": 1258,
+   "jsRefs": [
+    1258
+   ],
+   "end": 1281
+  },
+  {
+   "id": "view-templates",
+   "line": 1284,
+   "jsRefs": [
+    1284
+   ],
+   "end": 1293
+  },
+  {
+   "id": "view-notice",
+   "line": 1296,
+   "jsRefs": [
+    1296
+   ],
+   "end": 1306
+  },
+  {
+   "id": "view-ledger",
+   "line": 1309,
+   "jsRefs": [
+    1309
+   ],
+   "end": 1343
+  },
+  {
+   "id": "view-archive",
+   "line": 1346,
+   "jsRefs": [
+    1346
+   ],
+   "end": 1369
+  },
+  {
+   "id": "view-more",
+   "line": 1372,
+   "jsRefs": [
+    1372
+   ],
+   "end": 1439
+  },
+  {
+   "id": "view-access",
+   "line": 1442,
+   "jsRefs": [
+    1442
+   ],
+   "end": 1484
+  },
+  {
+   "id": "view-plus",
+   "line": 1487,
+   "jsRefs": [
+    1487,
+    3249
+   ],
+   "end": 1743
+  },
+  {
+   "id": "view-maint",
+   "line": 1746,
+   "jsRefs": [
+    1746
+   ],
+   "end": 1871
+  }
+ ],
+ "highImpact": []
+}

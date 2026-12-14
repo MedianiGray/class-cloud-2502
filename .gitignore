@@ -20,3 +20,5 @@ node_modules/
 cloudbaserc.deploy.json
 # 云端数据清理前的本地备份（含群聊留言），不进公开仓库
 .backup/
+_deps/*.out.txt
+_deps/commitmsg.txt

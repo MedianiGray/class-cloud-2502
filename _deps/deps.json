@@ -1,0 +1,2856 @@
+{
+ "file": "C:\\Users\\35342\\Doubao\\chats\\2026-11-10\\new-chat\\班级云库门户\\index.html",
+ "bytes": 387460,
+ "lines": 6777,
+ "styleBytes": 69247,
+ "scriptBytes": 233433,
+ "blocks": [
+  {
+   "i": 0,
+   "kind": "inline",
+   "startLine": 994,
+   "endLine": 1074,
+   "bytes": 4283,
+   "iife": false
+  },
+  {
+   "i": 1,
+   "kind": "external",
+   "startLine": 1917,
+   "endLine": 1917,
+   "bytes": 0,
+   "iife": false
+  },
+  {
+   "i": 2,
+   "kind": "external",
+   "startLine": 1918,
+   "endLine": 1918,
+   "bytes": 0,
+   "iife": false
+  },
+  {
+   "i": 3,
+   "kind": "inline",
+   "startLine": 1919,
+   "endLine": 4430,
+   "bytes": 117896,
+   "iife": false
+  },
+  {
+   "i": 4,
+   "kind": "inline",
+   "startLine": 4459,
+   "endLine": 4503,
+   "bytes": 2434,
+   "iife": false
+  },
+  {
+   "i": 5,
+   "kind": "inline",
+   "startLine": 4505,
+   "endLine": 4592,
+   "bytes": 3623,
+   "iife": false
+  },
+  {
+   "i": 6,
+   "kind": "inline",
+   "startLine": 4795,
+   "endLine": 5541,
+   "bytes": 46517,
+   "iife": false
+  },
+  {
+   "i": 7,
+   "kind": "inline",
+   "startLine": 5543,
+   "endLine": 6136,
+   "bytes": 28612,
+   "iife": false
+  },
+  {
+   "i": 8,
+   "kind": "inline",
+   "startLine": 6141,
+   "endLine": 6670,
+   "bytes": 24438,
+   "iife": true
+  },
+  {
+   "i": 9,
+   "kind": "inline",
+   "startLine": 6671,
+   "endLine": 6772,
+   "bytes": 5630,
+   "iife": false
+  }
+ ],
+ "funcCount": 226,
+ "dupFuncs": {
+  "raw": [
+   {
+    "line": 3211,
+    "endLine": 3225,
+    "script": 3,
+    "chars": 678
+   },
+   {
+    "line": 5495,
+    "endLine": 5514,
+    "script": 6,
+    "chars": 1008
+   },
+   {
+    "line": 5890,
+    "endLine": 5896,
+    "script": 7,
+    "chars": 348
+   },
+   {
+    "line": 6655,
+    "endLine": 6660,
+    "script": 8,
+    "chars": 381
+   }
+  ],
+  "list": [
+   {
+    "line": 4972,
+    "endLine": 4986,
+    "script": 6,
+    "chars": 634
+   },
+   {
+    "line": 4978,
+    "endLine": 4984,
+    "script": 6,
+    "chars": 306
+   },
+   {
+    "line": 5764,
+    "endLine": 5780,
+    "script": 7,
+    "chars": 816
+   }
+  ],
+  "paint": [
+   {
+    "line": 3277,
+    "endLine": 3289,
+    "script": 3,
+    "chars": 347
+   },
+   {
+    "line": 4547,
+    "endLine": 4576,
+    "script": 5,
+    "chars": 973
+   }
+  ],
+  "many": [
+   {
+    "line": 5305,
+    "endLine": 5312,
+    "script": 6,
+    "chars": 284
+   },
+   {
+    "line": 5343,
+    "endLine": 5356,
+    "script": 6,
+    "chars": 482
+   }
+  ],
+  "open": [
+   {
+    "line": 5551,
+    "endLine": 5551,
+    "script": 7,
+    "chars": 84
+   },
+   {
+    "line": 6683,
+    "endLine": 6683,
+    "script": 9,
+    "chars": 70
+   }
+  ],
+  "close": [
+   {
+    "line": 5552,
+    "endLine": 5552,
+    "script": 7,
+    "chars": 79
+   },
+   {
+    "line": 6682,
+    "endLine": 6682,
+    "script": 9,
+    "chars": 77
+   }
+  ],
+  "petHosts": [
+   {
+    "line": 6074,
+    "endLine": 6078,
+    "script": 7,
+    "chars": 237
+   },
+   {
+    "line": 6568,
+    "endLine": 6575,
+    "script": 8,
+    "chars": 278
+   }
+  ],
+  "tf": [
+   {
+    "line": 6303,
+    "endLine": 6304,
+    "script": 8,
+    "chars": 157
+   },
+   {
+    "line": 6473,
+    "endLine": 6475,
+    "script": 8,
+    "chars": 171
+   }
+  ]
+ },
+ "keys": {
+  "cl_accent": {
+   "read": [
+    1021,
+    5569,
+    5704
+   ],
+   "write": [
+    5579,
+    5587,
+    5711
+   ],
+   "del": [],
+   "ref": []
+  },
+  "cl_access_v1": {
+   "read": [],
+   "write": [],
+   "del": [],
+   "ref": [
+    2041
+   ]
+  },
+  "cl_ai_backend": {
+   "read": [
+    5379,
+    5381,
+    5437,
+    5738
+   ],
+   "write": [
+    5749
+   ],
+   "del": [],
+   "ref": []
+  },
+  "cl_ai_cfg_v1": {
+   "read": [],
+   "write": [],
+   "del": [],
+   "ref": [
+    3542
+   ]
+  },
+  "cl_ai_chips_v1": {
+   "read": [],
+   "write": [
+    5869
+   ],
+   "del": [],
+   "ref": [
+    4860
+   ]
+  },
+  "cl_ai_effort": {
+   "read": [
+    5444,
+    5787
+   ],
+   "write": [
+    5796
+   ],
+   "del": [],
+   "ref": []
+  },
+  "cl_ai_hist_max": {
+   "read": [
+    5847
+   ],
+   "write": [
+    5857
+   ],
+   "del": [],
+   "ref": [
+    4835
+   ]
+  },
+  "cl_ai_hist_v1": {
+   "read": [],
+   "write": [],
+   "del": [],
+   "ref": [
+    4834
+   ]
+  },
+  "cl_ai_on": {
+   "read": [
+    5371
+   ],
+   "write": [
+    5372
+   ],
+   "del": [],
+   "ref": []
+  },
+  "cl_ai_pitch": {
+   "read": [
+    5970,
+    5990
+   ],
+   "write": [
+    5974
+   ],
+   "del": [],
+   "ref": []
+  },
+  "cl_ai_pref": {
+   "read": [
+    5444,
+    5756,
+    5775
+   ],
+   "write": [
+    5776
+   ],
+   "del": [
+    5776
+   ],
+   "ref": []
+  },
+  "cl_ai_rate": {
+   "read": [
+    5969,
+    5989,
+    6023
+   ],
+   "write": [
+    5973
+   ],
+   "del": [],
+   "ref": []
+  },
+  "cl_ai_speak": {
+   "read": [
+    5423,
+    5902,
+    5904
+   ],
+   "write": [
+    5905
+   ],
+   "del": [],
+   "ref": []
+  },
+  "cl_ai_sys": {
+   "read": [
+    5405,
+    5834
+   ],
+   "write": [
+    5835,
+    5839
+   ],
+   "del": [],
+   "ref": []
+  },
+  "cl_ai_temp": {
+   "read": [
+    5482,
+    5803
+   ],
+   "write": [
+    5806
+   ],
+   "del": [],
+   "ref": []
+  },
+  "cl_bg": {
+   "read": [
+    1052,
+    5672,
+    5687,
+    5704
+   ],
+   "write": [
+    5682,
+    5712
+   ],
+   "del": [],
+   "ref": []
+  },
+  "cl_density": {
+   "read": [
+    1068,
+    5617,
+    5630,
+    5705
+   ],
+   "write": [
+    5627,
+    5714
+   ],
+   "del": [],
+   "ref": []
+  },
+  "cl_envbar_v1": {
+   "read": [
+    3271,
+    4524
+   ],
+   "write": [],
+   "del": [],
+   "ref": [
+    4514
+   ]
+  },
+  "cl_font_scale": {
+   "read": [
+    1065,
+    5595,
+    5705
+   ],
+   "write": [
+    5605,
+    5713
+   ],
+   "del": [],
+   "ref": []
+  },
+  "cl_handover_v1": {
+   "read": [],
+   "write": [],
+   "del": [],
+   "ref": [
+    2998
+   ]
+  },
+  "cl_ledger_v1": {
+   "read": [],
+   "write": [],
+   "del": [],
+   "ref": [
+    2855
+   ]
+  },
+  "cl_notice_done_v1": {
+   "read": [],
+   "write": [],
+   "del": [],
+   "ref": [
+    2742
+   ]
+  },
+  "cl_notify": {
+   "read": [],
+   "write": [],
+   "del": [],
+   "ref": [
+    2827
+   ]
+  },
+  "cl_notify_fired_v1": {
+   "read": [],
+   "write": [],
+   "del": [],
+   "ref": [
+    2827
+   ]
+  },
+  "cl_pet_engine": {
+   "read": [
+    5978
+   ],
+   "write": [
+    6060
+   ],
+   "del": [],
+   "ref": []
+  },
+  "cl_pet_lines": {
+   "read": [
+    6127,
+    6161
+   ],
+   "write": [
+    6129
+   ],
+   "del": [],
+   "ref": []
+  },
+  "cl_pet_shape_v2": {
+   "read": [
+    5027,
+    6103,
+    6740
+   ],
+   "write": [],
+   "del": [],
+   "ref": [
+    6148
+   ]
+  },
+  "cl_radius": {
+   "read": [
+    1071,
+    5639,
+    5652
+   ],
+   "write": [
+    5649
+   ],
+   "del": [],
+   "ref": []
+  }
+ },
+ "views": [
+  {
+   "id": "gate",
+   "line": 1079,
+   "jsRefs": [
+    1079,
+    3118,
+    3125
+   ]
+  },
+  {
+   "id": "gateErr",
+   "line": 1088,
+   "jsRefs": [
+    1088,
+    3132
+   ]
+  },
+  {
+   "id": "envbar",
+   "line": 1097,
+   "jsRefs": [
+    1097,
+    1097,
+    4508
+   ]
+  },
+  {
+   "id": "subnav",
+   "line": 1130,
+   "jsRefs": [
+    1130,
+    3198
+   ]
+  },
+  {
+   "id": "view-home",
+   "line": 1133,
+   "jsRefs": [
+    1133
+   ]
+  },
+  {
+   "id": "view-library",
+   "line": 1167,
+   "jsRefs": [
+    1167
+   ]
+  },
+  {
+   "id": "officerGrid",
+   "line": 1188,
+   "jsRefs": [
+    1188,
+    2110
+   ]
+  },
+  {
+   "id": "patchbar",
+   "line": 1193,
+   "jsRefs": [
+    1193,
+    1193,
+    2050
+   ]
+  },
+  {
+   "id": "chips",
+   "line": 1201,
+   "jsRefs": [
+    1201,
+    1201,
+    1649,
+    1709,
+    3354
+   ]
+  },
+  {
+   "id": "memberGrid",
+   "line": 1212,
+   "jsRefs": [
+    1212,
+    2049
+   ]
+  },
+  {
+   "id": "globalHits",
+   "line": 1214,
+   "jsRefs": [
+    1214,
+    2174
+   ]
+  },
+  {
+   "id": "view-portal",
+   "line": 1231,
+   "jsRefs": [
+    1231
+   ]
+  },
+  {
+   "id": "portalA",
+   "line": 1245,
+   "jsRefs": [
+    1245,
+    3097
+   ]
+  },
+  {
+   "id": "portalB",
+   "line": 1250,
+   "jsRefs": [
+    1250,
+    3097
+   ]
+  },
+  {
+   "id": "view-res",
+   "line": 1258,
+   "jsRefs": [
+    1258
+   ]
+  },
+  {
+   "id": "resWrap",
+   "line": 1272,
+   "jsRefs": [
+    1272,
+    2479
+   ]
+  },
+  {
+   "id": "resSrc",
+   "line": 1276,
+   "jsRefs": [
+    1276,
+    2501
+   ]
+  },
+  {
+   "id": "view-templates",
+   "line": 1284,
+   "jsRefs": [
+    1284
+   ]
+  },
+  {
+   "id": "tplList",
+   "line": 1290,
+   "jsRefs": [
+    1290,
+    2718
+   ]
+  },
+  {
+   "id": "view-notice",
+   "line": 1296,
+   "jsRefs": [
+    1296
+   ]
+  },
+  {
+   "id": "noticeStats",
+   "line": 1302,
+   "jsRefs": [
+    1302,
+    2766
+   ]
+  },
+  {
+   "id": "noticeList",
+   "line": 1303,
+   "jsRefs": [
+    1303,
+    2765,
+    2812
+   ]
+  },
+  {
+   "id": "view-ledger",
+   "line": 1309,
+   "jsRefs": [
+    1309
+   ]
+  },
+  {
+   "id": "ledgerTplList",
+   "line": 1319,
+   "jsRefs": [
+    1319,
+    2897
+   ]
+  },
+  {
+   "id": "ledgerList",
+   "line": 1338,
+   "jsRefs": [
+    1338,
+    2912,
+    2961
+   ]
+  },
+  {
+   "id": "view-archive",
+   "line": 1346,
+   "jsRefs": [
+    1346
+   ]
+  },
+  {
+   "id": "archiveDirs",
+   "line": 1355,
+   "jsRefs": [
+    1355,
+    3018
+   ]
+  },
+  {
+   "id": "handoverList",
+   "line": 1361,
+   "jsRefs": [
+    1361,
+    3030,
+    3047
+   ]
+  },
+  {
+   "id": "view-more",
+   "line": 1372,
+   "jsRefs": [
+    1372
+   ]
+  },
+  {
+   "id": "view-access",
+   "line": 1442,
+   "jsRefs": [
+    1442
+   ]
+  },
+  {
+   "id": "view-plus",
+   "line": 1487,
+   "jsRefs": [
+    1487,
+    3249
+   ]
+  },
+  {
+   "id": "aiSites",
+   "line": 1508,
+   "jsRefs": [
+    1508,
+    3545
+   ]
+  },
+  {
+   "id": "task-transfer",
+   "line": 1519,
+   "jsRefs": [
+    1519,
+    4944,
+    5241,
+    5241
+   ]
+  },
+  {
+   "id": "fDrop",
+   "line": 1526,
+   "jsRefs": [
+    1526,
+    3785
+   ]
+  },
+  {
+   "id": "fOut",
+   "line": 1536,
+   "jsRefs": [
+    1536,
+    3709
+   ]
+  },
+  {
+   "id": "rlOut",
+   "line": 1555,
+   "jsRefs": [
+    1555,
+    3614,
+    3647,
+    4377,
+    4384
+   ]
+  },
+  {
+   "id": "qrBox",
+   "line": 1564,
+   "jsRefs": [
+    1564,
+    3580
+   ]
+  },
+  {
+   "id": "task-feedback",
+   "line": 1571,
+   "jsRefs": [
+    1571,
+    4923,
+    5245,
+    5245
+   ]
+  },
+  {
+   "id": "task-rename",
+   "line": 1632,
+   "jsRefs": [
+    1632,
+    4914,
+    5242,
+    5242
+   ]
+  },
+  {
+   "id": "rnDrop",
+   "line": 1637,
+   "jsRefs": [
+    1637,
+    3930
+   ]
+  },
+  {
+   "id": "rnNumOpts",
+   "line": 1652,
+   "jsRefs": [
+    1652,
+    3924,
+    3952
+   ]
+  },
+  {
+   "id": "rnOut",
+   "line": 1670,
+   "jsRefs": [
+    1670,
+    3846
+   ]
+  },
+  {
+   "id": "task-image",
+   "line": 1674,
+   "jsRefs": [
+    1674,
+    4917,
+    5243,
+    5243
+   ]
+  },
+  {
+   "id": "icDrop",
+   "line": 1679,
+   "jsRefs": [
+    1679,
+    4158
+   ]
+  },
+  {
+   "id": "icOut",
+   "line": 1696,
+   "jsRefs": [
+    1696,
+    4047
+   ]
+  },
+  {
+   "id": "task-text",
+   "line": 1701,
+   "jsRefs": [
+    1701,
+    4920,
+    5244,
+    5244
+   ]
+  },
+  {
+   "id": "txColRow",
+   "line": 1722,
+   "jsRefs": [
+    1722,
+    4333
+   ]
+  },
+  {
+   "id": "txOut",
+   "line": 1738,
+   "jsRefs": [
+    1738,
+    4253
+   ]
+  },
+  {
+   "id": "view-maint",
+   "line": 1746,
+   "jsRefs": [
+    1746
+   ]
+  },
+  {
+   "id": "drawer",
+   "line": 1884,
+   "jsRefs": [
+    1884,
+    2051
+   ]
+  },
+  {
+   "id": "dpKicker",
+   "line": 1889,
+   "jsRefs": [
+    1889,
+    2232
+   ]
+  },
+  {
+   "id": "dpName",
+   "line": 1890,
+   "jsRefs": [
+    1890,
+    2233
+   ]
+  },
+  {
+   "id": "dpUrl",
+   "line": 1900,
+   "jsRefs": [
+    1900,
+    2237
+   ]
+  },
+  {
+   "id": "dpSlot",
+   "line": 1907,
+   "jsRefs": [
+    1907,
+    2052
+   ]
+  },
+  {
+   "id": "toast",
+   "line": 1915,
+   "jsRefs": [
+    1915,
+    2077
+   ]
+  },
+  {
+   "id": "brw",
+   "line": 4433,
+   "jsRefs": [
+    2329,
+    2330,
+    2341,
+    2342,
+    2390,
+    2420,
+    4433,
+    4433
+   ]
+  },
+  {
+   "id": "brwTabs",
+   "line": 4435,
+   "jsRefs": [
+    2303,
+    4435
+   ]
+  },
+  {
+   "id": "brwDev",
+   "line": 4443,
+   "jsRefs": [
+    4443
+   ]
+  },
+  {
+   "id": "brwTip",
+   "line": 4450,
+   "jsRefs": [
+    4450,
+    4464
+   ]
+  },
+  {
+   "id": "brwBook",
+   "line": 4451,
+   "jsRefs": [
+    2352,
+    4451
+   ]
+  },
+  {
+   "id": "brwStage",
+   "line": 4452,
+   "jsRefs": [
+    2447,
+    4452
+   ]
+  },
+  {
+   "id": "brwBody",
+   "line": 4453,
+   "jsRefs": [
+    2438,
+    4453
+   ]
+  },
+  {
+   "id": "brwHint",
+   "line": 4456,
+   "jsRefs": [
+    2314,
+    4456
+   ]
+  },
+  {
+   "id": "searchScrim",
+   "line": 4594,
+   "jsRefs": [
+    3370,
+    4594
+   ]
+  },
+  {
+   "id": "spHits",
+   "line": 4603,
+   "jsRefs": [
+    3372,
+    4603
+   ]
+  },
+  {
+   "id": "spEmpty",
+   "line": 4604,
+   "jsRefs": [
+    3373,
+    4604
+   ]
+  },
+  {
+   "id": "botPanel",
+   "line": 4610,
+   "jsRefs": [
+    4610,
+    4825,
+    6348,
+    6348,
+    6457
+   ]
+  },
+  {
+   "id": "botNav",
+   "line": 4617,
+   "jsRefs": [
+    4617,
+    6456
+   ]
+  },
+  {
+   "id": "botBody",
+   "line": 4618,
+   "jsRefs": [
+    4618,
+    4826,
+    6750
+   ]
+  },
+  {
+   "id": "botChips",
+   "line": 4621,
+   "jsRefs": [
+    4621,
+    4827
+   ]
+  },
+  {
+   "id": "botMenu",
+   "line": 4634,
+   "jsRefs": [
+    4634,
+    6677
+   ]
+  },
+  {
+   "id": "petBar",
+   "line": 4639,
+   "jsRefs": [
+    4639,
+    6252,
+    6300,
+    6319,
+    6328
+   ]
+  },
+  {
+   "id": "setScrim",
+   "line": 4642,
+   "jsRefs": [
+    4642,
+    5548
+   ]
+  },
+  {
+   "id": "setModal",
+   "line": 4643,
+   "jsRefs": [
+    4643,
+    5548
+   ]
+  },
+  {
+   "id": "setThemePreset",
+   "line": 4652,
+   "jsRefs": [
+    4652,
+    5702
+   ]
+  },
+  {
+   "id": "setAccent",
+   "line": 4654,
+   "jsRefs": [
+    4654,
+    5559
+   ]
+  },
+  {
+   "id": "setBgTone",
+   "line": 4657,
+   "jsRefs": [
+    4657,
+    5656
+   ]
+  },
+  {
+   "id": "setFontScale",
+   "line": 4665,
+   "jsRefs": [
+    4665,
+    5592
+   ]
+  },
+  {
+   "id": "setDensity",
+   "line": 4671,
+   "jsRefs": [
+    4671,
+    5612
+   ]
+  },
+  {
+   "id": "setRadius",
+   "line": 4676,
+   "jsRefs": [
+    4676,
+    5634
+   ]
+  },
+  {
+   "id": "setBackend",
+   "line": 4687,
+   "jsRefs": [
+    4687,
+    5736
+   ]
+  },
+  {
+   "id": "setCloud",
+   "line": 4692,
+   "jsRefs": [
+    4692,
+    5744
+   ]
+  },
+  {
+   "id": "setPref",
+   "line": 4694,
+   "jsRefs": [
+    4694,
+    5754
+   ]
+  },
+  {
+   "id": "setEffort",
+   "line": 4696,
+   "jsRefs": [
+    4696,
+    5785
+   ]
+  },
+  {
+   "id": "setQuotaBox",
+   "line": 4703,
+   "jsRefs": [
+    4703
+   ]
+  },
+  {
+   "id": "setApi",
+   "line": 4706,
+   "jsRefs": [
+    4706,
+    5745
+   ]
+  },
+  {
+   "id": "setPreset",
+   "line": 4713,
+   "jsRefs": [
+    4713,
+    5815
+   ]
+  },
+  {
+   "id": "setHistMax",
+   "line": 4720,
+   "jsRefs": [
+    4720,
+    5845
+   ]
+  },
+  {
+   "id": "setSysPreset",
+   "line": 4729,
+   "jsRefs": [
+    4729,
+    5827
+   ]
+  },
+  {
+   "id": "setShapeRow",
+   "line": 4776,
+   "jsRefs": [
+    4776,
+    6095
+   ]
+  }
+ ],
+ "funcs": [
+  {
+   "name": "shade",
+   "line": 1008,
+   "endLine": 1012,
+   "script": 0,
+   "chars": 295
+  },
+  {
+   "name": "resolve",
+   "line": 1013,
+   "endLine": 1018,
+   "script": 0,
+   "chars": 265
+  },
+  {
+   "name": "resolveBg",
+   "line": 1039,
+   "endLine": 1042,
+   "script": 0,
+   "chars": 131
+  },
+  {
+   "name": "systemDark",
+   "line": 1043,
+   "endLine": 1045,
+   "script": 0,
+   "chars": 144
+  },
+  {
+   "name": "resolveBgReal",
+   "line": 1046,
+   "endLine": 1049,
+   "script": 0,
+   "chars": 139
+  },
+  {
+   "name": "toast",
+   "line": 2075,
+   "endLine": 2081,
+   "script": 3,
+   "chars": 211
+  },
+  {
+   "name": "copyText",
+   "line": 2082,
+   "endLine": 2095,
+   "script": 3,
+   "chars": 414
+  },
+  {
+   "name": "openUrl",
+   "line": 2096,
+   "endLine": 2106,
+   "script": 3,
+   "chars": 302
+  },
+  {
+   "name": "renderOfficers",
+   "line": 2108,
+   "endLine": 2119,
+   "script": 3,
+   "chars": 413
+  },
+  {
+   "name": "currentList",
+   "line": 2119,
+   "endLine": 2134,
+   "script": 3,
+   "chars": 472
+  },
+  {
+   "name": "searchGlobal",
+   "line": 2137,
+   "endLine": 2171,
+   "script": 3,
+   "chars": 1445
+  },
+  {
+   "name": "hit",
+   "line": 2142,
+   "endLine": 2145,
+   "script": 3,
+   "chars": 231
+  },
+  {
+   "name": "renderGlobalHits",
+   "line": 2172,
+   "endLine": 2191,
+   "script": 3,
+   "chars": 804
+  },
+  {
+   "name": "renderGrid",
+   "line": 2192,
+   "endLine": 2221,
+   "script": 3,
+   "chars": 1312
+  },
+  {
+   "name": "renderPatch",
+   "line": 2222,
+   "endLine": 2227,
+   "script": 3,
+   "chars": 246
+  },
+  {
+   "name": "openDetail",
+   "line": 2229,
+   "endLine": 2241,
+   "script": 3,
+   "chars": 563
+  },
+  {
+   "name": "closeDetail",
+   "line": 2242,
+   "endLine": 2248,
+   "script": 3,
+   "chars": 172
+  },
+  {
+   "name": "openMember",
+   "line": 2249,
+   "endLine": 2264,
+   "script": 3,
+   "chars": 351
+  },
+  {
+   "name": "openShared",
+   "line": 2265,
+   "endLine": 2279,
+   "script": 3,
+   "chars": 286
+  },
+  {
+   "name": "brwName",
+   "line": 2283,
+   "endLine": 2292,
+   "script": 3,
+   "chars": 331
+  },
+  {
+   "name": "brwSrc",
+   "line": 2296,
+   "endLine": 2300,
+   "script": 3,
+   "chars": 87
+  },
+  {
+   "name": "brwRender",
+   "line": 2301,
+   "endLine": 2319,
+   "script": 3,
+   "chars": 725
+  },
+  {
+   "name": "brwPush",
+   "line": 2320,
+   "endLine": 2332,
+   "script": 3,
+   "chars": 506
+  },
+  {
+   "name": "inHash",
+   "line": 2327,
+   "endLine": 2338,
+   "script": 3,
+   "chars": 510
+  },
+  {
+   "name": "brwAddTab",
+   "line": 2333,
+   "endLine": 2338,
+   "script": 3,
+   "chars": 144
+  },
+  {
+   "name": "brwClose",
+   "line": 2339,
+   "endLine": 2346,
+   "script": 3,
+   "chars": 267
+  },
+  {
+   "name": "brwInit",
+   "line": 2347,
+   "endLine": 2422,
+   "script": 3,
+   "chars": 2690
+  },
+  {
+   "name": "brwGoto",
+   "line": 2423,
+   "endLine": 2435,
+   "script": 3,
+   "chars": 283
+  },
+  {
+   "name": "brwQrPanel",
+   "line": 2436,
+   "endLine": 2451,
+   "script": 3,
+   "chars": 806
+  },
+  {
+   "name": "loadPreview",
+   "line": 2452,
+   "endLine": 2457,
+   "script": 3,
+   "chars": 95
+  },
+  {
+   "name": "resSt",
+   "line": 2466,
+   "endLine": 2467,
+   "script": 3,
+   "chars": 54
+  },
+  {
+   "name": "renderRes",
+   "line": 2477,
+   "endLine": 2523,
+   "script": 3,
+   "chars": 2310
+  },
+  {
+   "name": "tplOutlinePrompt",
+   "line": 2712,
+   "endLine": 2715,
+   "script": 3,
+   "chars": 147
+  },
+  {
+   "name": "renderTemplates",
+   "line": 2716,
+   "endLine": 2739,
+   "script": 3,
+   "chars": 1173
+  },
+  {
+   "name": "noticeDoneMap",
+   "line": 2747,
+   "endLine": 2750,
+   "script": 3,
+   "chars": 116
+  },
+  {
+   "name": "noticeState",
+   "line": 2750,
+   "endLine": 2761,
+   "script": 3,
+   "chars": 359
+  },
+  {
+   "name": "renderNotice",
+   "line": 2763,
+   "endLine": 2809,
+   "script": 3,
+   "chars": 2248
+  },
+  {
+   "name": "notifyTodayStr",
+   "line": 2827,
+   "endLine": 2828,
+   "script": 3,
+   "chars": 167
+  },
+  {
+   "name": "notifyFiredMap",
+   "line": 2828,
+   "endLine": 2829,
+   "script": 3,
+   "chars": 121
+  },
+  {
+   "name": "notifySupported",
+   "line": 2829,
+   "endLine": 2830,
+   "script": 3,
+   "chars": 62
+  },
+  {
+   "name": "notifyGranted",
+   "line": 2830,
+   "endLine": 2831,
+   "script": 3,
+   "chars": 94
+  },
+  {
+   "name": "scanNotices",
+   "line": 2831,
+   "endLine": 2849,
+   "script": 3,
+   "chars": 898
+  },
+  {
+   "name": "body",
+   "line": 2841,
+   "endLine": 2845,
+   "script": 3,
+   "chars": 277
+  },
+  {
+   "name": "ledgerItems",
+   "line": 2890,
+   "endLine": 2893,
+   "script": 3,
+   "chars": 114
+  },
+  {
+   "name": "saveLedger",
+   "line": 2893,
+   "endLine": 2894,
+   "script": 3,
+   "chars": 71
+  },
+  {
+   "name": "renderLedgerTpls",
+   "line": 2895,
+   "endLine": 2909,
+   "script": 3,
+   "chars": 670
+  },
+  {
+   "name": "renderLedger",
+   "line": 2910,
+   "endLine": 2940,
+   "script": 3,
+   "chars": 1353
+  },
+  {
+   "name": "no",
+   "line": 2951,
+   "endLine": 2955,
+   "script": 3,
+   "chars": 326
+  },
+  {
+   "name": "handoverDoneMap",
+   "line": 3012,
+   "endLine": 3015,
+   "script": 3,
+   "chars": 120
+  },
+  {
+   "name": "renderArchive",
+   "line": 3016,
+   "endLine": 3044,
+   "script": 3,
+   "chars": 1405
+  },
+  {
+   "name": "openRepo",
+   "line": 3076,
+   "endLine": 3090,
+   "script": 3,
+   "chars": 247
+  },
+  {
+   "name": "renderPortal",
+   "line": 3094,
+   "endLine": 3113,
+   "script": 3,
+   "chars": 914
+  },
+  {
+   "name": "enter",
+   "line": 3115,
+   "endLine": 3121,
+   "script": 3,
+   "chars": 134
+  },
+  {
+   "name": "initGate",
+   "line": 3122,
+   "endLine": 3142,
+   "script": 3,
+   "chars": 666
+  },
+  {
+   "name": "submit",
+   "line": 3133,
+   "endLine": 3138,
+   "script": 3,
+   "chars": 201
+  },
+  {
+   "name": "paintDevNote",
+   "line": 3160,
+   "endLine": 3166,
+   "script": 3,
+   "chars": 306
+  },
+  {
+   "name": "ensureFolds",
+   "line": 3168,
+   "endLine": 3187,
+   "script": 3,
+   "chars": 773
+  },
+  {
+   "name": "applyFold",
+   "line": 3188,
+   "endLine": 3195,
+   "script": 3,
+   "chars": 274
+  },
+  {
+   "name": "paintSubnav",
+   "line": 3196,
+   "endLine": 3206,
+   "script": 3,
+   "chars": 410
+  },
+  {
+   "name": "route",
+   "line": 3207,
+   "endLine": 3257,
+   "script": 3,
+   "chars": 2214
+  },
+  {
+   "name": "raw",
+   "line": 3211,
+   "endLine": 3225,
+   "script": 3,
+   "chars": 678
+  },
+  {
+   "name": "mainSingle",
+   "line": 3217,
+   "endLine": 3225,
+   "script": 3,
+   "chars": 335
+  },
+  {
+   "name": "on",
+   "line": 3237,
+   "endLine": 3248,
+   "script": 3,
+   "chars": 369
+  },
+  {
+   "name": "recall",
+   "line": 3271,
+   "endLine": 3271,
+   "script": 3,
+   "chars": 91
+  },
+  {
+   "name": "save",
+   "line": 3272,
+   "endLine": 3272,
+   "script": 3,
+   "chars": 70
+  },
+  {
+   "name": "fit",
+   "line": 3273,
+   "endLine": 3276,
+   "script": 3,
+   "chars": 117
+  },
+  {
+   "name": "paint",
+   "line": 3277,
+   "endLine": 3289,
+   "script": 3,
+   "chars": 347
+  },
+  {
+   "name": "act",
+   "line": 3290,
+   "endLine": 3301,
+   "script": 3,
+   "chars": 346
+  },
+  {
+   "name": "init",
+   "line": 3369,
+   "endLine": 3413,
+   "script": 3,
+   "chars": 2023
+  },
+  {
+   "name": "renderPop",
+   "line": 3378,
+   "endLine": 3390,
+   "script": 3,
+   "chars": 741
+  },
+  {
+   "name": "openPop",
+   "line": 3391,
+   "endLine": 3396,
+   "script": 3,
+   "chars": 185
+  },
+  {
+   "name": "closePop",
+   "line": 3398,
+   "endLine": 3403,
+   "script": 3,
+   "chars": 117
+  },
+  {
+   "name": "renderAiSites",
+   "line": 3543,
+   "endLine": 3565,
+   "script": 3,
+   "chars": 970
+  },
+  {
+   "name": "openAiSite",
+   "line": 3566,
+   "endLine": 3573,
+   "script": 3,
+   "chars": 144
+  },
+  {
+   "name": "b64enc",
+   "line": 3575,
+   "endLine": 3576,
+   "script": 3,
+   "chars": 71
+  },
+  {
+   "name": "b64dec",
+   "line": 3576,
+   "endLine": 3577,
+   "script": 3,
+   "chars": 69
+  },
+  {
+   "name": "qrDraw",
+   "line": 3578,
+   "endLine": 3598,
+   "script": 3,
+   "chars": 495
+  },
+  {
+   "name": "qrSelf",
+   "line": 3599,
+   "endLine": 3605,
+   "script": 3,
+   "chars": 149
+  },
+  {
+   "name": "relayBuild",
+   "line": 3606,
+   "endLine": 3624,
+   "script": 3,
+   "chars": 857
+  },
+  {
+   "name": "relayMake",
+   "line": 3625,
+   "endLine": 3641,
+   "script": 3,
+   "chars": 553
+  },
+  {
+   "name": "relayCheck",
+   "line": 3642,
+   "endLine": 4417,
+   "script": 3,
+   "chars": 32015
+  },
+  {
+   "name": "inApp",
+   "line": 4471,
+   "endLine": 4471,
+   "script": 4,
+   "chars": 104
+  },
+  {
+   "name": "copyUrl",
+   "line": 4472,
+   "endLine": 4483,
+   "script": 4,
+   "chars": 462
+  },
+  {
+   "name": "remember",
+   "line": 4523,
+   "endLine": 4523,
+   "script": 5,
+   "chars": 74
+  },
+  {
+   "name": "recalled",
+   "line": 4524,
+   "endLine": 4524,
+   "script": 5,
+   "chars": 91
+  },
+  {
+   "name": "show",
+   "line": 4526,
+   "endLine": 4531,
+   "script": 5,
+   "chars": 221
+  },
+  {
+   "name": "hide",
+   "line": 4532,
+   "endLine": 4532,
+   "script": 5,
+   "chars": 37
+  },
+  {
+   "name": "paint",
+   "line": 4547,
+   "endLine": 4576,
+   "script": 5,
+   "chars": 973
+  },
+  {
+   "name": "today",
+   "line": 4804,
+   "endLine": 4819,
+   "script": 6,
+   "chars": 558
+  },
+  {
+   "name": "histMax",
+   "line": 4837,
+   "endLine": 4840,
+   "script": 6,
+   "chars": 129
+  },
+  {
+   "name": "saveHist",
+   "line": 4844,
+   "endLine": 4844,
+   "script": 6,
+   "chars": 104
+  },
+  {
+   "name": "readChips",
+   "line": 4862,
+   "endLine": 4868,
+   "script": 6,
+   "chars": 340
+  },
+  {
+   "name": "renderChips",
+   "line": 4869,
+   "endLine": 4877,
+   "script": 6,
+   "chars": 252
+  },
+  {
+   "name": "list",
+   "line": 4972,
+   "endLine": 4986,
+   "script": 6,
+   "chars": 634
+  },
+  {
+   "name": "list",
+   "line": 4978,
+   "endLine": 4984,
+   "script": 6,
+   "chars": 306
+  },
+  {
+   "name": "viewName",
+   "line": 5010,
+   "endLine": 5014,
+   "script": 6,
+   "chars": 162
+  },
+  {
+   "name": "h",
+   "line": 5011,
+   "endLine": 5020,
+   "script": 6,
+   "chars": 408
+  },
+  {
+   "name": "hereCount",
+   "line": 5015,
+   "endLine": 5020,
+   "script": 6,
+   "chars": 269
+  },
+  {
+   "name": "v",
+   "line": 5016,
+   "endLine": 5048,
+   "script": 6,
+   "chars": 1406
+  },
+  {
+   "name": "petCall",
+   "line": 5021,
+   "endLine": 5048,
+   "script": 6,
+   "chars": 1161
+  },
+  {
+   "name": "goSeat",
+   "line": 5049,
+   "endLine": 5058,
+   "script": 6,
+   "chars": 437
+  },
+  {
+   "name": "findRes",
+   "line": 5063,
+   "endLine": 5106,
+   "script": 6,
+   "chars": 1580
+  },
+  {
+   "name": "match",
+   "line": 5083,
+   "endLine": 5087,
+   "script": 6,
+   "chars": 189
+  },
+  {
+   "name": "toggle",
+   "line": 5109,
+   "endLine": 5115,
+   "script": 6,
+   "chars": 261
+  },
+  {
+   "name": "renderMsg",
+   "line": 5125,
+   "endLine": 5132,
+   "script": 6,
+   "chars": 413
+  },
+  {
+   "name": "setMsg",
+   "line": 5135,
+   "endLine": 5135,
+   "script": 6,
+   "chars": 81
+  },
+  {
+   "name": "retryBtn",
+   "line": 5136,
+   "endLine": 5141,
+   "script": 6,
+   "chars": 244
+  },
+  {
+   "name": "regenBtn",
+   "line": 5142,
+   "endLine": 5147,
+   "script": 6,
+   "chars": 246
+  },
+  {
+   "name": "bubble",
+   "line": 5148,
+   "endLine": 5178,
+   "script": 6,
+   "chars": 1346
+  },
+  {
+   "name": "say",
+   "line": 5161,
+   "endLine": 5161,
+   "script": 6,
+   "chars": 46
+  },
+  {
+   "name": "actBtn",
+   "line": 5185,
+   "endLine": 5227,
+   "script": 6,
+   "chars": 1419
+  },
+  {
+   "name": "openLab",
+   "line": 5252,
+   "endLine": 5259,
+   "script": 6,
+   "chars": 448
+  },
+  {
+   "name": "parseAction",
+   "line": 5263,
+   "endLine": 5271,
+   "script": 6,
+   "chars": 384
+  },
+  {
+   "name": "fireActions",
+   "line": 5272,
+   "endLine": 5278,
+   "script": 6,
+   "chars": 181
+  },
+  {
+   "name": "jumpToTask",
+   "line": 5281,
+   "endLine": 5292,
+   "script": 6,
+   "chars": 306
+  },
+  {
+   "name": "step",
+   "line": 5283,
+   "endLine": 5290,
+   "script": 6,
+   "chars": 227
+  },
+  {
+   "name": "attachActions",
+   "line": 5295,
+   "endLine": 5314,
+   "script": 6,
+   "chars": 693
+  },
+  {
+   "name": "many",
+   "line": 5305,
+   "endLine": 5312,
+   "script": 6,
+   "chars": 284
+  },
+  {
+   "name": "ask",
+   "line": 5315,
+   "endLine": 5363,
+   "script": 6,
+   "chars": 1664
+  },
+  {
+   "name": "many",
+   "line": 5343,
+   "endLine": 5356,
+   "script": 6,
+   "chars": 482
+  },
+  {
+   "name": "saveOn",
+   "line": 5372,
+   "endLine": 5372,
+   "script": 6,
+   "chars": 91
+  },
+  {
+   "name": "syncPetState",
+   "line": 5377,
+   "endLine": 5377,
+   "script": 6,
+   "chars": 82
+  },
+  {
+   "name": "aiReady",
+   "line": 5379,
+   "endLine": 5379,
+   "script": 6,
+   "chars": 96
+  },
+  {
+   "name": "paintNet",
+   "line": 5380,
+   "endLine": 5389,
+   "script": 6,
+   "chars": 421
+  },
+  {
+   "name": "sysPrompt",
+   "line": 5405,
+   "endLine": 5405,
+   "script": 6,
+   "chars": 97
+  },
+  {
+   "name": "historyMsgs",
+   "line": 5408,
+   "endLine": 5414,
+   "script": 6,
+   "chars": 316
+  },
+  {
+   "name": "customCfg",
+   "line": 5416,
+   "endLine": 5418,
+   "script": 6,
+   "chars": 108
+  },
+  {
+   "name": "customReady",
+   "line": 5419,
+   "endLine": 5421,
+   "script": 6,
+   "chars": 91
+  },
+  {
+   "name": "speakReply",
+   "line": 5422,
+   "endLine": 5424,
+   "script": 6,
+   "chars": 120
+  },
+  {
+   "name": "setBusy",
+   "line": 5426,
+   "endLine": 5432,
+   "script": 6,
+   "chars": 219
+  },
+  {
+   "name": "askAI",
+   "line": 5433,
+   "endLine": 5440,
+   "script": 6,
+   "chars": 243
+  },
+  {
+   "name": "askCloud",
+   "line": 5441,
+   "endLine": 5479,
+   "script": 6,
+   "chars": 1502
+  },
+  {
+   "name": "askCustom",
+   "line": 5480,
+   "endLine": 5515,
+   "script": 6,
+   "chars": 1751
+  },
+  {
+   "name": "raw",
+   "line": 5495,
+   "endLine": 5514,
+   "script": 6,
+   "chars": 1008
+  },
+  {
+   "name": "txt",
+   "line": 5500,
+   "endLine": 5514,
+   "script": 6,
+   "chars": 697
+  },
+  {
+   "name": "$",
+   "line": 5547,
+   "endLine": 5547,
+   "script": 7,
+   "chars": 53
+  },
+  {
+   "name": "open",
+   "line": 5551,
+   "endLine": 5551,
+   "script": 7,
+   "chars": 84
+  },
+  {
+   "name": "close",
+   "line": 5552,
+   "endLine": 5552,
+   "script": 7,
+   "chars": 79
+  },
+  {
+   "name": "applyAccent",
+   "line": 5560,
+   "endLine": 5567,
+   "script": 7,
+   "chars": 288
+  },
+  {
+   "name": "paintAccent",
+   "line": 5568,
+   "endLine": 5584,
+   "script": 7,
+   "chars": 777
+  },
+  {
+   "name": "paintFont",
+   "line": 5594,
+   "endLine": 5602,
+   "script": 7,
+   "chars": 331
+  },
+  {
+   "name": "applyDensity",
+   "line": 5613,
+   "endLine": 5615,
+   "script": 7,
+   "chars": 117
+  },
+  {
+   "name": "paintDensity",
+   "line": 5616,
+   "endLine": 5624,
+   "script": 7,
+   "chars": 335
+  },
+  {
+   "name": "applyRadius",
+   "line": 5635,
+   "endLine": 5637,
+   "script": 7,
+   "chars": 125
+  },
+  {
+   "name": "paintRadius",
+   "line": 5638,
+   "endLine": 5646,
+   "script": 7,
+   "chars": 334
+  },
+  {
+   "name": "applyBg",
+   "line": 5657,
+   "endLine": 5670,
+   "script": 7,
+   "chars": 547
+  },
+  {
+   "name": "paintBg",
+   "line": 5671,
+   "endLine": 5679,
+   "script": 7,
+   "chars": 320
+  },
+  {
+   "name": "onScheme",
+   "line": 5687,
+   "endLine": 5687,
+   "script": 7,
+   "chars": 94
+  },
+  {
+   "name": "curPresetId",
+   "line": 5703,
+   "endLine": 5709,
+   "script": 7,
+   "chars": 382
+  },
+  {
+   "name": "applyPreset",
+   "line": 5710,
+   "endLine": 5716,
+   "script": 7,
+   "chars": 358
+  },
+  {
+   "name": "paintPreset",
+   "line": 5717,
+   "endLine": 5732,
+   "script": 7,
+   "chars": 656
+  },
+  {
+   "name": "paintBe",
+   "line": 5737,
+   "endLine": 5746,
+   "script": 7,
+   "chars": 399
+  },
+  {
+   "name": "paintPref",
+   "line": 5755,
+   "endLine": 5762,
+   "script": 7,
+   "chars": 287
+  },
+  {
+   "name": "list",
+   "line": 5764,
+   "endLine": 5780,
+   "script": 7,
+   "chars": 816
+  },
+  {
+   "name": "st",
+   "line": 5768,
+   "endLine": 5778,
+   "script": 7,
+   "chars": 633
+  },
+  {
+   "name": "paintEff",
+   "line": 5786,
+   "endLine": 5793,
+   "script": 7,
+   "chars": 279
+  },
+  {
+   "name": "loadTemp",
+   "line": 5802,
+   "endLine": 5805,
+   "script": 7,
+   "chars": 187
+  },
+  {
+   "name": "saveTemp",
+   "line": 5806,
+   "endLine": 5806,
+   "script": 7,
+   "chars": 150
+  },
+  {
+   "name": "loadCfg",
+   "line": 5808,
+   "endLine": 5812,
+   "script": 7,
+   "chars": 204
+  },
+  {
+   "name": "saveCfg",
+   "line": 5813,
+   "endLine": 5813,
+   "script": 7,
+   "chars": 135
+  },
+  {
+   "name": "paintSys",
+   "line": 5834,
+   "endLine": 5834,
+   "script": 7,
+   "chars": 67
+  },
+  {
+   "name": "paintHistMax",
+   "line": 5846,
+   "endLine": 5854,
+   "script": 7,
+   "chars": 331
+  },
+  {
+   "name": "paintChips",
+   "line": 5863,
+   "endLine": 5866,
+   "script": 7,
+   "chars": 133
+  },
+  {
+   "name": "cfgReady",
+   "line": 5876,
+   "endLine": 5876,
+   "script": 7,
+   "chars": 94
+  },
+  {
+   "name": "raw",
+   "line": 5890,
+   "endLine": 5896,
+   "script": 7,
+   "chars": 348
+  },
+  {
+   "name": "paintSw",
+   "line": 5901,
+   "endLine": 5901,
+   "script": 7,
+   "chars": 116
+  },
+  {
+   "name": "paintNotify",
+   "line": 5909,
+   "endLine": 5909,
+   "script": 7,
+   "chars": 75
+  },
+  {
+   "name": "voiceSex",
+   "line": 5927,
+   "endLine": 5932,
+   "script": 7,
+   "chars": 182
+  },
+  {
+   "name": "n",
+   "line": 5928,
+   "endLine": 5936,
+   "script": 7,
+   "chars": 346
+  },
+  {
+   "name": "zhVoices",
+   "line": 5933,
+   "endLine": 5936,
+   "script": 7,
+   "chars": 188
+  },
+  {
+   "name": "voiceRank",
+   "line": 5939,
+   "endLine": 5944,
+   "script": 7,
+   "chars": 181
+  },
+  {
+   "name": "sortedZhVoices",
+   "line": 5945,
+   "endLine": 5949,
+   "script": 7,
+   "chars": 146
+  },
+  {
+   "name": "fillVoices",
+   "line": 5950,
+   "endLine": 5962,
+   "script": 7,
+   "chars": 603
+  },
+  {
+   "name": "loadVoiceTune",
+   "line": 5968,
+   "endLine": 5972,
+   "script": 7,
+   "chars": 241
+  },
+  {
+   "name": "petEngine",
+   "line": 5978,
+   "endLine": 5978,
+   "script": 7,
+   "chars": 89
+  },
+  {
+   "name": "systemSpeak",
+   "line": 5981,
+   "endLine": 5994,
+   "script": 7,
+   "chars": 646
+  },
+  {
+   "name": "ensureSano",
+   "line": 6003,
+   "endLine": 6012,
+   "script": 7,
+   "chars": 427
+  },
+  {
+   "name": "sanoAudio",
+   "line": 6013,
+   "endLine": 6020,
+   "script": 7,
+   "chars": 287
+  },
+  {
+   "name": "speakLocal",
+   "line": 6021,
+   "endLine": 6038,
+   "script": 7,
+   "chars": 827
+  },
+  {
+   "name": "petSpeechHandler",
+   "line": 6041,
+   "endLine": 6045,
+   "script": 7,
+   "chars": 121
+  },
+  {
+   "name": "paintEngine",
+   "line": 6051,
+   "endLine": 6056,
+   "script": 7,
+   "chars": 215
+  },
+  {
+   "name": "petHosts",
+   "line": 6074,
+   "endLine": 6078,
+   "script": 7,
+   "chars": 237
+  },
+  {
+   "name": "nativeVoiceBtn",
+   "line": 6079,
+   "endLine": 6083,
+   "script": 7,
+   "chars": 271
+  },
+  {
+   "name": "paintPetVoice",
+   "line": 6084,
+   "endLine": 6084,
+   "script": 7,
+   "chars": 84
+  },
+  {
+   "name": "fillShapes",
+   "line": 6096,
+   "endLine": 6105,
+   "script": 7,
+   "chars": 513
+  },
+  {
+   "name": "paintShow",
+   "line": 6107,
+   "endLine": 6107,
+   "script": 7,
+   "chars": 56
+  },
+  {
+   "name": "readPetLines",
+   "line": 6123,
+   "endLine": 6126,
+   "script": 7,
+   "chars": 156
+  },
+  {
+   "name": "paintPetLines",
+   "line": 6127,
+   "endLine": 6127,
+   "script": 7,
+   "chars": 91
+  },
+  {
+   "name": "paintAll",
+   "line": 6134,
+   "endLine": 6134,
+   "script": 7,
+   "chars": 274
+  },
+  {
+   "name": "defaultLines",
+   "line": 6151,
+   "endLine": 6159,
+   "script": 8,
+   "chars": 188
+  },
+  {
+   "name": "parsePetLines",
+   "line": 6160,
+   "endLine": 6164,
+   "script": 8,
+   "chars": 249
+  },
+  {
+   "name": "dafeiyuOpts",
+   "line": 6166,
+   "endLine": 6189,
+   "script": 8,
+   "chars": 807
+  },
+  {
+   "name": "mountDafeiyu",
+   "line": 6191,
+   "endLine": 6194,
+   "script": 8,
+   "chars": 195
+  },
+  {
+   "name": "mountImage",
+   "line": 6196,
+   "endLine": 6204,
+   "script": 8,
+   "chars": 308
+  },
+  {
+   "name": "shapeName",
+   "line": 6206,
+   "endLine": 6213,
+   "script": 8,
+   "chars": 268
+  },
+  {
+   "name": "grabDyHost",
+   "line": 6217,
+   "endLine": 6223,
+   "script": 8,
+   "chars": 230
+  },
+  {
+   "name": "tuneFish",
+   "line": 6228,
+   "endLine": 6353,
+   "script": 8,
+   "chars": 6050
+  },
+  {
+   "name": "ds",
+   "line": 6258,
+   "endLine": 6266,
+   "script": 8,
+   "chars": 479
+  },
+  {
+   "name": "full",
+   "line": 6262,
+   "endLine": 6266,
+   "script": 8,
+   "chars": 207
+  },
+  {
+   "name": "placePetBar",
+   "line": 6299,
+   "endLine": 6317,
+   "script": 8,
+   "chars": 897
+  },
+  {
+   "name": "tf",
+   "line": 6303,
+   "endLine": 6304,
+   "script": 8,
+   "chars": 157
+  },
+  {
+   "name": "hideOwnMenu",
+   "line": 6351,
+   "endLine": 6351,
+   "script": 8,
+   "chars": 110
+  },
+  {
+   "name": "wireFishNav",
+   "line": 6355,
+   "endLine": 6360,
+   "script": 8,
+   "chars": 208
+  },
+  {
+   "name": "holdDafeiyu",
+   "line": 6362,
+   "endLine": 6374,
+   "script": 8,
+   "chars": 335
+  },
+  {
+   "name": "boot",
+   "line": 6422,
+   "endLine": 6425,
+   "script": 8,
+   "chars": 89
+  },
+  {
+   "name": "loadPet",
+   "line": 6427,
+   "endLine": 6442,
+   "script": 8,
+   "chars": 463
+  },
+  {
+   "name": "tick",
+   "line": 6429,
+   "endLine": 6432,
+   "script": 8,
+   "chars": 99
+  },
+  {
+   "name": "placePanel",
+   "line": 6469,
+   "endLine": 6486,
+   "script": 8,
+   "chars": 818
+  },
+  {
+   "name": "tf",
+   "line": 6473,
+   "endLine": 6475,
+   "script": 8,
+   "chars": 171
+  },
+  {
+   "name": "openChat",
+   "line": 6491,
+   "endLine": 6495,
+   "script": 8,
+   "chars": 129
+  },
+  {
+   "name": "placeStateDot",
+   "line": 6498,
+   "endLine": 6508,
+   "script": 8,
+   "chars": 495
+  },
+  {
+   "name": "syncStateDot",
+   "line": 6509,
+   "endLine": 6513,
+   "script": 8,
+   "chars": 182
+  },
+  {
+   "name": "mountStateDot",
+   "line": 6515,
+   "endLine": 6525,
+   "script": 8,
+   "chars": 411
+  },
+  {
+   "name": "petHosts",
+   "line": 6568,
+   "endLine": 6575,
+   "script": 8,
+   "chars": 278
+  },
+  {
+   "name": "clampPanel",
+   "line": 6627,
+   "endLine": 6645,
+   "script": 8,
+   "chars": 795
+  },
+  {
+   "name": "raw",
+   "line": 6655,
+   "endLine": 6660,
+   "script": 8,
+   "chars": 381
+  },
+  {
+   "name": "close",
+   "line": 6682,
+   "endLine": 6682,
+   "script": 9,
+   "chars": 77
+  },
+  {
+   "name": "open",
+   "line": 6683,
+   "endLine": 6683,
+   "script": 9,
+   "chars": 70
+  },
+  {
+   "name": "put",
+   "line": 6684,
+   "endLine": 6687,
+   "script": 9,
+   "chars": 129
+  },
+  {
+   "name": "row",
+   "line": 6688,
+   "endLine": 6694,
+   "script": 9,
+   "chars": 267
+  },
+  {
+   "name": "sep",
+   "line": 6695,
+   "endLine": 6695,
+   "script": 9,
+   "chars": 88
+  },
+  {
+   "name": "head",
+   "line": 6696,
+   "endLine": 6696,
+   "script": 9,
+   "chars": 107
+  },
+  {
+   "name": "clickBtn",
+   "line": 6697,
+   "endLine": 6701,
+   "script": 9,
+   "chars": 214
+  },
+  {
+   "name": "pageMain",
+   "line": 6703,
+   "endLine": 6714,
+   "script": 9,
+   "chars": 685
+  },
+  {
+   "name": "pageSkills",
+   "line": 6716,
+   "endLine": 6726,
+   "script": 9,
+   "chars": 624
+  },
+  {
+   "name": "pagePlugins",
+   "line": 6728,
+   "endLine": 6754,
+   "script": 9,
+   "chars": 1514
+  }
+ ]
+}

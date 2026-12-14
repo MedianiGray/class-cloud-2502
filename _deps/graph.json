@@ -1,0 +1,1752 @@
+{
+ "dupdetail": [
+  {
+   "name": "raw",
+   "n": 4,
+   "rows": [
+    {
+     "line": 3211,
+     "endLine": 3225,
+     "script": 3,
+     "chars": 678,
+     "keys": [],
+     "callees": [],
+     "ids": [],
+     "callers": [],
+     "head": "const raw = (location.hash || \"#/main\").replace(/^#\\//, \"\").split(\"?\")[0];"
+    },
+    {
+     "line": 5495,
+     "endLine": 5514,
+     "script": 6,
+     "chars": 1008,
+     "keys": [],
+     "callees": [
+      "attachActions",
+      "fireActions",
+      "parseAction",
+      "regenBtn",
+      "retryBtn",
+      "setBusy",
+      "setMsg",
+      "speakReply"
+     ],
+     "ids": [],
+     "callers": [],
+     "head": "var raw = (d && (d.message || (d.error && (d.error.message || d.error.code)) || d.code)) || \"没有返回内容\""
+    },
+    {
+     "line": 5890,
+     "endLine": 5896,
+     "script": 7,
+     "chars": 348,
+     "keys": [],
+     "callees": [],
+     "ids": [],
+     "callers": [],
+     "head": "var raw = (d && (d.error && (d.error.message || d.error.code)) || d.message || d.code || (\"HTTP \" + "
+    },
+    {
+     "line": 6655,
+     "endLine": 6660,
+     "script": 8,
+     "chars": 381,
+     "keys": [],
+     "callees": [],
+     "ids": [],
+     "callers": [],
+     "head": "var raw = (location.hash || \"#/main\").replace(/^#\\//, \"\").split(\"?\")[0];"
+    }
+   ],
+   "allKeys": [],
+   "sharedKeys": [],
+   "onlyKeys": []
+  },
+  {
+   "name": "list",
+   "n": 3,
+   "rows": [
+    {
+     "line": 4972,
+     "endLine": 4986,
+     "script": 6,
+     "chars": 634,
+     "keys": [],
+     "callees": [
+      "petCall"
+     ],
+     "ids": [],
+     "callers": [],
+     "head": "var list = (typeof window.__PET_LIST === \"function\") ? window.__PET_LIST() : [];"
+    },
+    {
+     "line": 4978,
+     "endLine": 4984,
+     "script": 6,
+     "chars": 306,
+     "keys": [],
+     "callees": [
+      "petCall"
+     ],
+     "ids": [],
+     "callers": [],
+     "head": "var list = (typeof window.__PET_LIST === \"function\") ? window.__PET_LIST() : [];"
+    },
+    {
+     "line": 5764,
+     "endLine": 5780,
+     "script": 7,
+     "chars": 816,
+     "keys": [
+      "cl_ai_pref"
+     ],
+     "callees": [
+      "paintPref"
+     ],
+     "ids": [],
+     "callers": [],
+     "head": "var list = (d && d.pool) || (d && d.list) || [];"
+    }
+   ],
+   "allKeys": [
+    "cl_ai_pref"
+   ],
+   "sharedKeys": [],
+   "onlyKeys": [
+    {
+     "line": 5764,
+     "keys": [
+      "cl_ai_pref"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "paint",
+   "n": 2,
+   "rows": [
+    {
+     "line": 3277,
+     "endLine": 3289,
+     "script": 3,
+     "chars": 347,
+     "keys": [],
+     "callees": [
+      "recall"
+     ],
+     "ids": [],
+     "callers": [
+      "act"
+     ],
+     "head": "function paint(){"
+    },
+    {
+     "line": 4547,
+     "endLine": 4576,
+     "script": 5,
+     "chars": 973,
+     "keys": [],
+     "callees": [
+      "hide",
+      "recalled",
+      "show"
+     ],
+     "ids": [],
+     "callers": [
+      "act"
+     ],
+     "head": "function paint(){"
+    }
+   ],
+   "allKeys": [],
+   "sharedKeys": [],
+   "onlyKeys": []
+  },
+  {
+   "name": "many",
+   "n": 2,
+   "rows": [
+    {
+     "line": 5305,
+     "endLine": 5312,
+     "script": 6,
+     "chars": 284,
+     "keys": [],
+     "callees": [
+      "actBtn"
+     ],
+     "ids": [],
+     "callers": [],
+     "head": "var many = (typeof RULES[i].acts === \"function\") ? RULES[i].acts() : RULES[i].acts;"
+    },
+    {
+     "line": 5343,
+     "endLine": 5356,
+     "script": 6,
+     "chars": 482,
+     "keys": [],
+     "callees": [
+      "actBtn",
+      "bubble",
+      "findRes"
+     ],
+     "ids": [],
+     "callers": [],
+     "head": "var many = (typeof hit.acts === \"function\") ? hit.acts() : hit.acts;"
+    }
+   ],
+   "allKeys": [],
+   "sharedKeys": [],
+   "onlyKeys": []
+  },
+  {
+   "name": "open",
+   "n": 2,
+   "rows": [
+    {
+     "line": 5551,
+     "endLine": 5551,
+     "script": 7,
+     "chars": 84,
+     "keys": [],
+     "callees": [
+      "paintAll"
+     ],
+     "ids": [],
+     "callers": [],
+     "head": "function open(){ modal.classList.add(\"on\"); scrim.classList.add(\"on\"); paintAll(); }"
+    },
+    {
+     "line": 6683,
+     "endLine": 6683,
+     "script": 9,
+     "chars": 70,
+     "keys": [],
+     "callees": [],
+     "ids": [],
+     "callers": [],
+     "head": "function open(){ menu.classList.add(\"on\"); plus.classList.add(\"on\"); }"
+    }
+   ],
+   "allKeys": [],
+   "sharedKeys": [],
+   "onlyKeys": []
+  },
+  {
+   "name": "close",
+   "n": 2,
+   "rows": [
+    {
+     "line": 5552,
+     "endLine": 5552,
+     "script": 7,
+     "chars": 79,
+     "keys": [],
+     "callees": [],
+     "ids": [],
+     "callers": [
+      "pageMain",
+      "pagePlugins",
+      "put"
+     ],
+     "head": "function close(){ modal.classList.remove(\"on\"); scrim.classList.remove(\"on\"); }"
+    },
+    {
+     "line": 6682,
+     "endLine": 6682,
+     "script": 9,
+     "chars": 77,
+     "keys": [],
+     "callees": [],
+     "ids": [],
+     "callers": [
+      "pageMain",
+      "pagePlugins",
+      "put"
+     ],
+     "head": "function close(){ menu.classList.remove(\"on\"); plus.classList.remove(\"on\"); }"
+    }
+   ],
+   "allKeys": [],
+   "sharedKeys": [],
+   "onlyKeys": []
+  },
+  {
+   "name": "petHosts",
+   "n": 2,
+   "rows": [
+    {
+     "line": 6074,
+     "endLine": 6078,
+     "script": 7,
+     "chars": 237,
+     "keys": [],
+     "callees": [],
+     "ids": [],
+     "callers": [
+      "nativeVoiceBtn"
+     ],
+     "head": "function petHosts(){"
+    },
+    {
+     "line": 6568,
+     "endLine": 6575,
+     "script": 8,
+     "chars": 278,
+     "keys": [],
+     "callees": [],
+     "ids": [],
+     "callers": [
+      "nativeVoiceBtn"
+     ],
+     "head": "function petHosts(){"
+    }
+   ],
+   "allKeys": [],
+   "sharedKeys": [],
+   "onlyKeys": []
+  },
+  {
+   "name": "tf",
+   "n": 2,
+   "rows": [
+    {
+     "line": 6303,
+     "endLine": 6304,
+     "script": 8,
+     "chars": 157,
+     "keys": [],
+     "callees": [],
+     "ids": [],
+     "callers": [],
+     "head": "var tf = (dyHost.style.transform || \"\").match(/translate(?:3d)?\\(([-\\d.]+)px,\\s*([-\\d.]+)px/);"
+    },
+    {
+     "line": 6473,
+     "endLine": 6475,
+     "script": 8,
+     "chars": 171,
+     "keys": [],
+     "callees": [],
+     "ids": [],
+     "callers": [],
+     "head": "var tf = (fishHost.style.transform || \"\").match(/translate(?:3d)?\\(([-\\d.]+)px,\\s*([-\\d.]+)px/);"
+    }
+   ],
+   "allKeys": [],
+   "sharedKeys": [],
+   "onlyKeys": []
+  }
+ ],
+ "keymap": {
+  "cl_accent": {
+   "read": [
+    1021,
+    5569,
+    5704
+   ],
+   "write": [
+    5579,
+    5587,
+    5711
+   ],
+   "del": [],
+   "funcs": [
+    {
+     "fn": "paintAccent",
+     "line": 5568,
+     "script": 7,
+     "callees": [
+      "applyAccent"
+     ]
+    },
+    {
+     "fn": "curPresetId",
+     "line": 5703,
+     "script": 7,
+     "callees": []
+    },
+    {
+     "fn": "applyPreset",
+     "line": 5710,
+     "script": 7,
+     "callees": [
+      "applyAccent",
+      "applyBg",
+      "applyDensity",
+      "paintAccent",
+      "paintBg",
+      "paintDensity",
+      "paintFont",
+      "paintPreset"
+     ]
+    }
+   ],
+   "views": [],
+   "rawRefs": 0
+  },
+  "cl_access_v1": {
+   "read": [],
+   "write": [],
+   "del": [],
+   "funcs": [],
+   "views": [],
+   "rawRefs": 1
+  },
+  "cl_ai_backend": {
+   "read": [
+    5379,
+    5381,
+    5437,
+    5738
+   ],
+   "write": [
+    5749
+   ],
+   "del": [],
+   "funcs": [
+    {
+     "fn": "aiReady",
+     "line": 5379,
+     "script": 6,
+     "callees": [
+      "customReady"
+     ]
+    },
+    {
+     "fn": "paintNet",
+     "line": 5380,
+     "script": 6,
+     "callees": [
+      "aiReady",
+      "syncPetState"
+     ]
+    },
+    {
+     "fn": "askAI",
+     "line": 5433,
+     "script": 6,
+     "callees": [
+      "askCloud",
+      "askCustom",
+      "bubble",
+      "customReady",
+      "setBusy"
+     ]
+    },
+    {
+     "fn": "paintBe",
+     "line": 5737,
+     "script": 7,
+     "callees": [
+      "$"
+     ]
+    }
+   ],
+   "views": [],
+   "rawRefs": 0
+  },
+  "cl_ai_cfg_v1": {
+   "read": [],
+   "write": [],
+   "del": [],
+   "funcs": [],
+   "views": [],
+   "rawRefs": 1
+  },
+  "cl_ai_chips_v1": {
+   "read": [],
+   "write": [
+    5869
+   ],
+   "del": [],
+   "funcs": [],
+   "views": [],
+   "rawRefs": 1
+  },
+  "cl_ai_effort": {
+   "read": [
+    5444,
+    5787
+   ],
+   "write": [
+    5796
+   ],
+   "del": [],
+   "funcs": [
+    {
+     "fn": "askCloud",
+     "line": 5441,
+     "script": 6,
+     "callees": [
+      "attachActions",
+      "fireActions",
+      "historyMsgs",
+      "parseAction",
+      "regenBtn",
+      "retryBtn",
+      "setBusy",
+      "setMsg",
+      "speakReply",
+      "sysPrompt"
+     ]
+    },
+    {
+     "fn": "paintEff",
+     "line": 5786,
+     "script": 7,
+     "callees": []
+    }
+   ],
+   "views": [],
+   "rawRefs": 0
+  },
+  "cl_ai_hist_max": {
+   "read": [
+    5847
+   ],
+   "write": [
+    5857
+   ],
+   "del": [],
+   "funcs": [
+    {
+     "fn": "paintHistMax",
+     "line": 5846,
+     "script": 7,
+     "callees": []
+    }
+   ],
+   "views": [],
+   "rawRefs": 1
+  },
+  "cl_ai_hist_v1": {
+   "read": [],
+   "write": [],
+   "del": [],
+   "funcs": [],
+   "views": [],
+   "rawRefs": 1
+  },
+  "cl_ai_on": {
+   "read": [
+    5371
+   ],
+   "write": [
+    5372
+   ],
+   "del": [],
+   "funcs": [
+    {
+     "fn": "saveOn",
+     "line": 5372,
+     "script": 6,
+     "callees": []
+    }
+   ],
+   "views": [],
+   "rawRefs": 0
+  },
+  "cl_ai_pitch": {
+   "read": [
+    5970,
+    5990
+   ],
+   "write": [
+    5974
+   ],
+   "del": [],
+   "funcs": [
+    {
+     "fn": "loadVoiceTune",
+     "line": 5968,
+     "script": 7,
+     "callees": []
+    },
+    {
+     "fn": "systemSpeak",
+     "line": 5981,
+     "script": 7,
+     "callees": [
+      "sortedZhVoices"
+     ]
+    }
+   ],
+   "views": [],
+   "rawRefs": 0
+  },
+  "cl_ai_pref": {
+   "read": [
+    5444,
+    5756,
+    5775
+   ],
+   "write": [
+    5776
+   ],
+   "del": [
+    5776
+   ],
+   "funcs": [
+    {
+     "fn": "askCloud",
+     "line": 5441,
+     "script": 6,
+     "callees": [
+      "attachActions",
+      "fireActions",
+      "historyMsgs",
+      "parseAction",
+      "regenBtn",
+      "retryBtn",
+      "setBusy",
+      "setMsg",
+      "speakReply",
+      "sysPrompt"
+     ]
+    },
+    {
+     "fn": "paintPref",
+     "line": 5755,
+     "script": 7,
+     "callees": []
+    },
+    {
+     "fn": "list",
+     "line": 5764,
+     "script": 7,
+     "callees": [
+      "paintPref"
+     ]
+    },
+    {
+     "fn": "st",
+     "line": 5768,
+     "script": 7,
+     "callees": [
+      "paintPref"
+     ]
+    }
+   ],
+   "views": [],
+   "rawRefs": 0
+  },
+  "cl_ai_rate": {
+   "read": [
+    5969,
+    5989,
+    6023
+   ],
+   "write": [
+    5973
+   ],
+   "del": [],
+   "funcs": [
+    {
+     "fn": "loadVoiceTune",
+     "line": 5968,
+     "script": 7,
+     "callees": []
+    },
+    {
+     "fn": "systemSpeak",
+     "line": 5981,
+     "script": 7,
+     "callees": [
+      "sortedZhVoices"
+     ]
+    },
+    {
+     "fn": "speakLocal",
+     "line": 6021,
+     "script": 7,
+     "callees": [
+      "ensureSano",
+      "sanoAudio",
+      "systemSpeak"
+     ]
+    }
+   ],
+   "views": [],
+   "rawRefs": 0
+  },
+  "cl_ai_speak": {
+   "read": [
+    5423,
+    5902,
+    5904
+   ],
+   "write": [
+    5905
+   ],
+   "del": [],
+   "funcs": [
+    {
+     "fn": "speakReply",
+     "line": 5422,
+     "script": 6,
+     "callees": []
+    }
+   ],
+   "views": [],
+   "rawRefs": 0
+  },
+  "cl_ai_sys": {
+   "read": [
+    5405,
+    5834
+   ],
+   "write": [
+    5835,
+    5839
+   ],
+   "del": [],
+   "funcs": [
+    {
+     "fn": "sysPrompt",
+     "line": 5405,
+     "script": 6,
+     "callees": []
+    },
+    {
+     "fn": "paintSys",
+     "line": 5834,
+     "script": 7,
+     "callees": []
+    }
+   ],
+   "views": [],
+   "rawRefs": 0
+  },
+  "cl_ai_temp": {
+   "read": [
+    5482,
+    5803
+   ],
+   "write": [
+    5806
+   ],
+   "del": [],
+   "funcs": [
+    {
+     "fn": "askCustom",
+     "line": 5480,
+     "script": 6,
+     "callees": [
+      "attachActions",
+      "customCfg",
+      "fireActions",
+      "historyMsgs",
+      "parseAction",
+      "regenBtn",
+      "retryBtn",
+      "setBusy",
+      "setMsg",
+      "speakReply",
+      "sysPrompt"
+     ]
+    },
+    {
+     "fn": "loadTemp",
+     "line": 5802,
+     "script": 7,
+     "callees": []
+    },
+    {
+     "fn": "saveTemp",
+     "line": 5806,
+     "script": 7,
+     "callees": []
+    }
+   ],
+   "views": [],
+   "rawRefs": 0
+  },
+  "cl_bg": {
+   "read": [
+    1052,
+    5672,
+    5687,
+    5704
+   ],
+   "write": [
+    5682,
+    5712
+   ],
+   "del": [],
+   "funcs": [
+    {
+     "fn": "paintBg",
+     "line": 5671,
+     "script": 7,
+     "callees": []
+    },
+    {
+     "fn": "onScheme",
+     "line": 5687,
+     "script": 7,
+     "callees": [
+      "applyBg",
+      "paintBg"
+     ]
+    },
+    {
+     "fn": "curPresetId",
+     "line": 5703,
+     "script": 7,
+     "callees": []
+    },
+    {
+     "fn": "applyPreset",
+     "line": 5710,
+     "script": 7,
+     "callees": [
+      "applyAccent",
+      "applyBg",
+      "applyDensity",
+      "paintAccent",
+      "paintBg",
+      "paintDensity",
+      "paintFont",
+      "paintPreset"
+     ]
+    }
+   ],
+   "views": [],
+   "rawRefs": 0
+  },
+  "cl_density": {
+   "read": [
+    1068,
+    5617,
+    5630,
+    5705
+   ],
+   "write": [
+    5627,
+    5714
+   ],
+   "del": [],
+   "funcs": [
+    {
+     "fn": "paintDensity",
+     "line": 5616,
+     "script": 7,
+     "callees": []
+    },
+    {
+     "fn": "curPresetId",
+     "line": 5703,
+     "script": 7,
+     "callees": []
+    },
+    {
+     "fn": "applyPreset",
+     "line": 5710,
+     "script": 7,
+     "callees": [
+      "applyAccent",
+      "applyBg",
+      "applyDensity",
+      "paintAccent",
+      "paintBg",
+      "paintDensity",
+      "paintFont",
+      "paintPreset"
+     ]
+    }
+   ],
+   "views": [],
+   "rawRefs": 0
+  },
+  "cl_envbar_v1": {
+   "read": [
+    3271,
+    4524
+   ],
+   "write": [],
+   "del": [],
+   "funcs": [],
+   "views": [],
+   "rawRefs": 1
+  },
+  "cl_font_scale": {
+   "read": [
+    1065,
+    5595,
+    5705
+   ],
+   "write": [
+    5605,
+    5713
+   ],
+   "del": [],
+   "funcs": [
+    {
+     "fn": "paintFont",
+     "line": 5594,
+     "script": 7,
+     "callees": []
+    },
+    {
+     "fn": "curPresetId",
+     "line": 5703,
+     "script": 7,
+     "callees": []
+    },
+    {
+     "fn": "applyPreset",
+     "line": 5710,
+     "script": 7,
+     "callees": [
+      "applyAccent",
+      "applyBg",
+      "applyDensity",
+      "paintAccent",
+      "paintBg",
+      "paintDensity",
+      "paintFont",
+      "paintPreset"
+     ]
+    }
+   ],
+   "views": [],
+   "rawRefs": 0
+  },
+  "cl_handover_v1": {
+   "read": [],
+   "write": [],
+   "del": [],
+   "funcs": [],
+   "views": [],
+   "rawRefs": 1
+  },
+  "cl_ledger_v1": {
+   "read": [],
+   "write": [],
+   "del": [],
+   "funcs": [],
+   "views": [],
+   "rawRefs": 1
+  },
+  "cl_notice_done_v1": {
+   "read": [],
+   "write": [],
+   "del": [],
+   "funcs": [],
+   "views": [],
+   "rawRefs": 1
+  },
+  "cl_notify": {
+   "read": [],
+   "write": [],
+   "del": [],
+   "funcs": [
+    {
+     "fn": "notifyTodayStr",
+     "line": 2827,
+     "script": 3,
+     "callees": []
+    }
+   ],
+   "views": [],
+   "rawRefs": 1
+  },
+  "cl_notify_fired_v1": {
+   "read": [],
+   "write": [],
+   "del": [],
+   "funcs": [
+    {
+     "fn": "notifyTodayStr",
+     "line": 2827,
+     "script": 3,
+     "callees": []
+    }
+   ],
+   "views": [],
+   "rawRefs": 1
+  },
+  "cl_pet_engine": {
+   "read": [
+    5978
+   ],
+   "write": [
+    6060
+   ],
+   "del": [],
+   "funcs": [
+    {
+     "fn": "petEngine",
+     "line": 5978,
+     "script": 7,
+     "callees": []
+    }
+   ],
+   "views": [],
+   "rawRefs": 0
+  },
+  "cl_pet_lines": {
+   "read": [
+    6127,
+    6161
+   ],
+   "write": [
+    6129
+   ],
+   "del": [],
+   "funcs": [
+    {
+     "fn": "paintPetLines",
+     "line": 6127,
+     "script": 7,
+     "callees": []
+    },
+    {
+     "fn": "parsePetLines",
+     "line": 6160,
+     "script": 8,
+     "callees": [
+      "defaultLines"
+     ]
+    }
+   ],
+   "views": [],
+   "rawRefs": 0
+  },
+  "cl_pet_shape_v2": {
+   "read": [
+    5027,
+    6103,
+    6740
+   ],
+   "write": [],
+   "del": [],
+   "funcs": [
+    {
+     "fn": "v",
+     "line": 5016,
+     "script": 6,
+     "callees": [
+      "bubble",
+      "petCall"
+     ]
+    },
+    {
+     "fn": "petCall",
+     "line": 5021,
+     "script": 6,
+     "callees": [
+      "bubble"
+     ]
+    },
+    {
+     "fn": "fillShapes",
+     "line": 6096,
+     "script": 7,
+     "callees": []
+    },
+    {
+     "fn": "pagePlugins",
+     "line": 6728,
+     "script": 9,
+     "callees": [
+      "clickBtn",
+      "close",
+      "head",
+      "pageMain",
+      "row",
+      "sep",
+      "toast"
+     ]
+    }
+   ],
+   "views": [],
+   "rawRefs": 1
+  },
+  "cl_radius": {
+   "read": [
+    1071,
+    5639,
+    5652
+   ],
+   "write": [
+    5649
+   ],
+   "del": [],
+   "funcs": [
+    {
+     "fn": "paintRadius",
+     "line": 5638,
+     "script": 7,
+     "callees": []
+    }
+   ],
+   "views": [],
+   "rawRefs": 0
+  }
+ },
+ "views": [
+  {
+   "id": "view-home",
+   "line": 1133,
+   "jsRefs": [
+    1133
+   ],
+   "funcs": []
+  },
+  {
+   "id": "view-library",
+   "line": 1167,
+   "jsRefs": [
+    1167
+   ],
+   "funcs": []
+  },
+  {
+   "id": "view-portal",
+   "line": 1231,
+   "jsRefs": [
+    1231
+   ],
+   "funcs": []
+  },
+  {
+   "id": "view-res",
+   "line": 1258,
+   "jsRefs": [
+    1258
+   ],
+   "funcs": []
+  },
+  {
+   "id": "view-templates",
+   "line": 1284,
+   "jsRefs": [
+    1284
+   ],
+   "funcs": []
+  },
+  {
+   "id": "view-notice",
+   "line": 1296,
+   "jsRefs": [
+    1296
+   ],
+   "funcs": []
+  },
+  {
+   "id": "view-ledger",
+   "line": 1309,
+   "jsRefs": [
+    1309
+   ],
+   "funcs": []
+  },
+  {
+   "id": "view-archive",
+   "line": 1346,
+   "jsRefs": [
+    1346
+   ],
+   "funcs": []
+  },
+  {
+   "id": "view-more",
+   "line": 1372,
+   "jsRefs": [
+    1372
+   ],
+   "funcs": []
+  },
+  {
+   "id": "view-access",
+   "line": 1442,
+   "jsRefs": [
+    1442
+   ],
+   "funcs": []
+  },
+  {
+   "id": "view-plus",
+   "line": 1487,
+   "jsRefs": [
+    1487,
+    3249
+   ],
+   "funcs": [
+    "route"
+   ]
+  },
+  {
+   "id": "view-maint",
+   "line": 1746,
+   "jsRefs": [
+    1746
+   ],
+   "funcs": []
+  }
+ ],
+ "callIndex": {
+  "$": [
+   "paintBe"
+  ],
+  "actBtn": [
+   "ask",
+   "attachActions",
+   "fireActions",
+   "many"
+  ],
+  "aiReady": [
+   "ask",
+   "paintNet"
+  ],
+  "applyAccent": [
+   "applyPreset",
+   "paintAccent"
+  ],
+  "applyBg": [
+   "applyPreset",
+   "onScheme"
+  ],
+  "applyDensity": [
+   "applyPreset"
+  ],
+  "applyFold": [
+   "ensureFolds",
+   "on",
+   "route"
+  ],
+  "applyPreset": [
+   "paintPreset"
+  ],
+  "askAI": [
+   "ask",
+   "regenBtn",
+   "retryBtn"
+  ],
+  "askCloud": [
+   "askAI"
+  ],
+  "askCustom": [
+   "askAI"
+  ],
+  "attachActions": [
+   "askCloud",
+   "askCustom",
+   "raw",
+   "txt"
+  ],
+  "b64dec": [
+   "relayCheck"
+  ],
+  "b64enc": [
+   "b64dec",
+   "relayBuild"
+  ],
+  "boot": [
+   "loadPet",
+   "tick"
+  ],
+  "brwAddTab": [
+   "brwGoto",
+   "brwInit",
+   "inHash"
+  ],
+  "brwClose": [
+   "brwInit"
+  ],
+  "brwGoto": [
+   "brwInit"
+  ],
+  "brwInit": [
+   "loadPreview",
+   "openAiSite",
+   "relayCheck"
+  ],
+  "brwName": [
+   "brwAddTab",
+   "brwGoto",
+   "brwPush",
+   "inHash"
+  ],
+  "brwPush": [
+   "loadPreview",
+   "openAiSite",
+   "relayCheck"
+  ],
+  "brwQrPanel": [
+   "brwInit"
+  ],
+  "brwRender": [
+   "brwAddTab",
+   "brwGoto",
+   "brwInit",
+   "brwPush",
+   "inHash"
+  ],
+  "brwSrc": [
+   "brwRender"
+  ],
+  "bubble": [
+   "actBtn",
+   "ask",
+   "askAI",
+   "goSeat",
+   "many",
+   "petCall",
+   "v"
+  ],
+  "clickBtn": [
+   "pagePlugins"
+  ],
+  "close": [
+   "pageMain",
+   "pagePlugins",
+   "put"
+  ],
+  "closePop": [
+   "init"
+  ],
+  "copyText": [
+   "openUrl",
+   "relayBuild",
+   "relayCheck"
+  ],
+  "curPresetId": [
+   "paintPreset"
+  ],
+  "currentList": [
+   "renderGrid"
+  ],
+  "customCfg": [
+   "askCustom",
+   "customReady"
+  ],
+  "customReady": [
+   "aiReady",
+   "askAI"
+  ],
+  "dafeiyuOpts": [
+   "mountDafeiyu"
+  ],
+  "defaultLines": [
+   "parsePetLines"
+  ],
+  "ensureFolds": [
+   "on",
+   "route"
+  ],
+  "ensureSano": [
+   "speakLocal"
+  ],
+  "enter": [
+   "initGate",
+   "submit"
+  ],
+  "fillShapes": [
+   "paintAll"
+  ],
+  "findRes": [
+   "ask",
+   "many"
+  ],
+  "fireActions": [
+   "askCloud",
+   "askCustom",
+   "raw",
+   "txt"
+  ],
+  "fit": [
+   "act"
+  ],
+  "goSeat": [
+   "ask"
+  ],
+  "grabDyHost": [
+   "holdDafeiyu"
+  ],
+  "handoverDoneMap": [
+   "renderArchive"
+  ],
+  "head": [
+   "pagePlugins",
+   "pageSkills"
+  ],
+  "hereCount": [
+   "h"
+  ],
+  "hide": [
+   "paint"
+  ],
+  "hideOwnMenu": [
+   "tuneFish"
+  ],
+  "histMax": [
+   "saveHist"
+  ],
+  "historyMsgs": [
+   "askCloud",
+   "askCustom"
+  ],
+  "hit": [
+   "searchGlobal"
+  ],
+  "ledgerItems": [
+   "no",
+   "renderLedger"
+  ],
+  "list": [],
+  "loadCfg": [
+   "paintAll"
+  ],
+  "loadTemp": [
+   "loadCfg"
+  ],
+  "loadVoiceTune": [
+   "paintAll"
+  ],
+  "many": [],
+  "match": [
+   "findRes"
+  ],
+  "mountDafeiyu": [
+   "holdDafeiyu"
+  ],
+  "noticeDoneMap": [
+   "renderNotice",
+   "scanNotices"
+  ],
+  "noticeState": [
+   "renderNotice",
+   "scanNotices"
+  ],
+  "notifyFiredMap": [
+   "notifySupported",
+   "scanNotices"
+  ],
+  "notifyGranted": [
+   "scanNotices"
+  ],
+  "notifySupported": [
+   "notifyGranted",
+   "scanNotices"
+  ],
+  "notifyTodayStr": [
+   "notifyFiredMap",
+   "scanNotices"
+  ],
+  "open": [],
+  "openAiSite": [
+   "relayCheck"
+  ],
+  "openDetail": [
+   "openMember",
+   "openRepo",
+   "openShared"
+  ],
+  "openPop": [
+   "init"
+  ],
+  "openUrl": [
+   "act",
+   "openAiSite",
+   "relayCheck"
+  ],
+  "pageMain": [
+   "pagePlugins",
+   "pageSkills"
+  ],
+  "paint": [
+   "act"
+  ],
+  "paintAccent": [
+   "applyPreset",
+   "paintAll"
+  ],
+  "paintAll": [
+   "open"
+  ],
+  "paintBe": [
+   "paintAll"
+  ],
+  "paintBg": [
+   "applyPreset",
+   "onScheme",
+   "paintAll"
+  ],
+  "paintChips": [
+   "paintAll"
+  ],
+  "paintDensity": [
+   "applyPreset",
+   "paintAll"
+  ],
+  "paintDevNote": [
+   "route"
+  ],
+  "paintEff": [
+   "paintAll"
+  ],
+  "paintFont": [
+   "applyPreset",
+   "paintAll"
+  ],
+  "paintHistMax": [
+   "paintAll"
+  ],
+  "paintPetLines": [
+   "paintAll"
+  ],
+  "paintPetVoice": [
+   "paintAll"
+  ],
+  "paintPref": [
+   "list",
+   "paintAll",
+   "st"
+  ],
+  "paintPreset": [
+   "applyPreset",
+   "paintAll"
+  ],
+  "paintRadius": [
+   "paintAll"
+  ],
+  "paintShow": [
+   "paintAll"
+  ],
+  "paintSubnav": [
+   "on",
+   "route"
+  ],
+  "paintSw": [
+   "paintNotify",
+   "paintPetVoice",
+   "paintShow"
+  ],
+  "paintSys": [
+   "paintAll"
+  ],
+  "parseAction": [
+   "askCloud",
+   "askCustom",
+   "raw",
+   "txt"
+  ],
+  "parsePetLines": [
+   "dafeiyuOpts"
+  ],
+  "petCall": [
+   "ask",
+   "list",
+   "v"
+  ],
+  "petEngine": [
+   "paintEngine",
+   "petSpeechHandler"
+  ],
+  "petHosts": [
+   "nativeVoiceBtn"
+  ],
+  "placePanel": [
+   "openChat"
+  ],
+  "placePetBar": [
+   "tuneFish"
+  ],
+  "placeStateDot": [
+   "mountStateDot"
+  ],
+  "put": [
+   "pageMain",
+   "pageSkills"
+  ],
+  "qrDraw": [
+   "qrSelf",
+   "relayCheck"
+  ],
+  "raw": [],
+  "readChips": [
+   "renderChips"
+  ],
+  "recall": [
+   "paint"
+  ],
+  "recalled": [
+   "paint"
+  ],
+  "regenBtn": [
+   "askCloud",
+   "askCustom",
+   "raw",
+   "txt"
+  ],
+  "relayBuild": [
+   "relayMake"
+  ],
+  "relayCheck": [
+   "route"
+  ],
+  "renderAiSites": [
+   "relayCheck"
+  ],
+  "renderGlobalHits": [
+   "renderGrid"
+  ],
+  "renderGrid": [
+   "enter",
+   "initGate"
+  ],
+  "renderMsg": [
+   "bubble",
+   "setMsg"
+  ],
+  "renderOfficers": [
+   "renderGrid"
+  ],
+  "renderPop": [
+   "closePop",
+   "init",
+   "openPop"
+  ],
+  "resSt": [
+   "renderRes"
+  ],
+  "resolve": [
+   "relayCheck"
+  ],
+  "resolveBg": [
+   "resolveBgReal"
+  ],
+  "retryBtn": [
+   "askCloud",
+   "askCustom",
+   "raw",
+   "txt"
+  ],
+  "row": [
+   "pageMain",
+   "pagePlugins",
+   "pageSkills"
+  ],
+  "sanoAudio": [
+   "speakLocal"
+  ],
+  "save": [
+   "act"
+  ],
+  "saveHist": [
+   "bubble"
+  ],
+  "say": [
+   "bubble"
+  ],
+  "searchGlobal": [
+   "init",
+   "renderGlobalHits",
+   "renderPop"
+  ],
+  "sep": [
+   "pageMain",
+   "pagePlugins",
+   "pageSkills"
+  ],
+  "setBusy": [
+   "askAI",
+   "askCloud",
+   "askCustom",
+   "raw",
+   "txt"
+  ],
+  "setMsg": [
+   "askCloud",
+   "askCustom",
+   "raw",
+   "txt"
+  ],
+  "shade": [
+   "resolve"
+  ],
+  "show": [
+   "paint"
+  ],
+  "sortedZhVoices": [
+   "fillVoices",
+   "systemSpeak"
+  ],
+  "speakLocal": [
+   "petSpeechHandler"
+  ],
+  "speakReply": [
+   "askCloud",
+   "askCustom",
+   "raw",
+   "txt"
+  ],
+  "step": [
+   "jumpToTask"
+  ],
+  "submit": [
+   "initGate"
+  ],
+  "syncPetState": [
+   "paintNet",
+   "setBusy"
+  ],
+  "syncStateDot": [
+   "mountStateDot"
+  ],
+  "sysPrompt": [
+   "askCloud",
+   "askCustom"
+  ],
+  "systemDark": [
+   "resolveBgReal"
+  ],
+  "systemSpeak": [
+   "speakLocal"
+  ],
+  "tf": [],
+  "tick": [
+   "loadPet"
+  ],
+  "toast": [
+   "actBtn",
+   "brwInit",
+   "brwQrPanel",
+   "bubble",
+   "copyText",
+   "enter",
+   "openUrl",
+   "pagePlugins",
+   "qrSelf",
+   "relayBuild",
+   "relayCheck",
+   "relayMake",
+   "say",
+   "tuneFish"
+  ],
+  "toggle": [
+   "actBtn",
+   "openLab"
+  ],
+  "tuneFish": [
+   "wireFishNav"
+  ],
+  "voiceRank": [
+   "sortedZhVoices"
+  ],
+  "voiceSex": [
+   "fillVoices",
+   "voiceRank"
+  ],
+  "wireFishNav": [
+   "holdDafeiyu"
+  ],
+  "zhVoices": [
+   "n",
+   "sortedZhVoices"
+  ]
+ }
+}
