@@ -1,0 +1,548 @@
+[
+ {
+  "name": "__PET_SWITCH",
+  "defined_in": [
+   "T"
+  ],
+  "used_in": [
+   "Q",
+   "S",
+   "T",
+   "U"
+  ],
+  "def_lines": [
+   7670
+  ],
+  "use_count": 11,
+  "use_lines": [
+   6219,
+   6222,
+   6226,
+   6227,
+   7398,
+   7398,
+   7402,
+   7402,
+   7716,
+   8034,
+   8034
+  ]
+ },
+ {
+  "name": "__PET",
+  "defined_in": [
+   "Q",
+   "T"
+  ],
+  "used_in": [
+   "Q",
+   "S",
+   "html"
+  ],
+  "def_lines": [
+   6238,
+   7679,
+   7689,
+   7692,
+   7704
+  ],
+  "use_count": 7,
+  "use_lines": [
+   3038,
+   6216,
+   7399,
+   7401,
+   7422,
+   7422,
+   7422
+  ]
+ },
+ {
+  "name": "__PET_HIDE",
+  "defined_in": [
+   "T"
+  ],
+  "used_in": [
+   "Q",
+   "S",
+   "U"
+  ],
+  "def_lines": [
+   7698
+  ],
+  "use_count": 6,
+  "use_lines": [
+   6237,
+   6237,
+   7403,
+   7403,
+   8030,
+   8030
+  ]
+ },
+ {
+  "name": "__PET_BAR",
+  "defined_in": [
+   "T"
+  ],
+  "used_in": [
+   "T",
+   "U"
+  ],
+  "def_lines": [
+   7610
+  ],
+  "use_count": 8,
+  "use_lines": [
+   7836,
+   7836,
+   7843,
+   7843,
+   7880,
+   7880,
+   8027,
+   8027
+  ]
+ },
+ {
+  "name": "__PET_LIST",
+  "defined_in": [
+   "T"
+  ],
+  "used_in": [
+   "Q",
+   "S"
+  ],
+  "def_lines": [
+   7710
+  ],
+  "use_count": 6,
+  "use_lines": [
+   6166,
+   6166,
+   6172,
+   6172,
+   7389,
+   7389
+  ]
+ },
+ {
+  "name": "__SETTINGS_OPEN",
+  "defined_in": [
+   "S"
+  ],
+  "used_in": [
+   "Q",
+   "U"
+  ],
+  "def_lines": [
+   6798
+  ],
+  "use_count": 4,
+  "use_lines": [
+   6315,
+   6315,
+   8006,
+   8006
+  ]
+ },
+ {
+  "name": "__BOT_STATE",
+  "defined_in": [
+   "Q"
+  ],
+  "used_in": [
+   "Q",
+   "T"
+  ],
+  "def_lines": [
+   6573
+  ],
+  "use_count": 3,
+  "use_lines": [
+   6585,
+   6625,
+   7803
+  ]
+ },
+ {
+  "name": "__APPLY_LOOK",
+  "defined_in": [
+   "A"
+  ],
+  "used_in": [
+   "S"
+  ],
+  "def_lines": [
+   1093
+  ],
+  "use_count": 10,
+  "use_lines": [
+   6806,
+   6806,
+   6839,
+   6839,
+   6861,
+   6861,
+   6884,
+   6884,
+   6907,
+   6907
+  ]
+ },
+ {
+  "name": "__ACCENT_RESOLVE",
+  "defined_in": [
+   "A"
+  ],
+  "used_in": [
+   "S"
+  ],
+  "def_lines": [
+   1036
+  ],
+  "use_count": 6,
+  "use_lines": [
+   6807,
+   6807,
+   6828,
+   6828,
+   6972,
+   6972
+  ]
+ },
+ {
+  "name": "__SEARCH_OPEN",
+  "defined_in": [
+   "M"
+  ],
+  "used_in": [
+   "Q"
+  ],
+  "def_lines": [
+   4596
+  ],
+  "use_count": 4,
+  "use_lines": [
+   6102,
+   6102,
+   6434,
+   6434
+  ]
+ },
+ {
+  "name": "__speakText",
+  "defined_in": [
+   "S"
+  ],
+  "used_in": [
+   "Q"
+  ],
+  "def_lines": [
+   7337
+  ],
+  "use_count": 4,
+  "use_lines": [
+   6364,
+   6364,
+   6620,
+   6620
+  ]
+ },
+ {
+  "name": "__BG_RESOLVE",
+  "defined_in": [
+   "A"
+  ],
+  "used_in": [
+   "S"
+  ],
+  "def_lines": [
+   1062
+  ],
+  "use_count": 2,
+  "use_lines": [
+   6908,
+   6908
+  ]
+ },
+ {
+  "name": "__BOT_ASK",
+  "defined_in": [
+   "Q"
+  ],
+  "used_in": [
+   "M"
+  ],
+  "def_lines": [
+   6780
+  ],
+  "use_count": 2,
+  "use_lines": [
+   4621,
+   4621
+  ]
+ },
+ {
+  "name": "__BOT_OPEN",
+  "defined_in": [
+   "Q"
+  ],
+  "used_in": [
+   "T"
+  ],
+  "def_lines": [
+   6782
+  ],
+  "use_count": 2,
+  "use_lines": [
+   7785,
+   7785
+  ]
+ },
+ {
+  "name": "__CHIPS_GET",
+  "defined_in": [
+   "Q"
+  ],
+  "used_in": [
+   "S"
+  ],
+  "def_lines": [
+   6069
+  ],
+  "use_count": 2,
+  "use_lines": [
+   7130,
+   7130
+  ]
+ },
+ {
+  "name": "__CHIPS_RENDER",
+  "defined_in": [
+   "Q"
+  ],
+  "used_in": [
+   "S"
+  ],
+  "def_lines": [
+   6070
+  ],
+  "use_count": 2,
+  "use_lines": [
+   7135,
+   7135
+  ]
+ },
+ {
+  "name": "__CLEAR_HIST",
+  "defined_in": [
+   "Q"
+  ],
+  "used_in": [
+   "U"
+  ],
+  "def_lines": [
+   6036
+  ],
+  "use_count": 2,
+  "use_lines": [
+   8043,
+   8043
+  ]
+ },
+ {
+  "name": "__EXPORT_HIST",
+  "defined_in": [
+   "Q"
+  ],
+  "used_in": [
+   "U"
+  ],
+  "def_lines": [
+   6037
+  ],
+  "use_count": 2,
+  "use_lines": [
+   8041,
+   8041
+  ]
+ },
+ {
+  "name": "__PET_HOSTS",
+  "defined_in": [
+   "T"
+  ],
+  "used_in": [
+   "S"
+  ],
+  "def_lines": [
+   7868
+  ],
+  "use_count": 2,
+  "use_lines": [
+   7366,
+   7366
+  ]
+ },
+ {
+  "name": "__PET_SPEECH",
+  "defined_in": [
+   "S"
+  ],
+  "used_in": [
+   "T"
+  ],
+  "def_lines": [
+   7339
+  ],
+  "use_count": 2,
+  "use_lines": [
+   7477,
+   7477
+  ]
+ },
+ {
+  "name": "__PET_STATE_SYNC",
+  "defined_in": [
+   "T"
+  ],
+  "used_in": [
+   "Q"
+  ],
+  "def_lines": [
+   7806
+  ],
+  "use_count": 2,
+  "use_lines": [
+   6574,
+   6574
+  ]
+ },
+ {
+  "name": "__clampPanel",
+  "defined_in": [
+   "T"
+  ],
+  "used_in": [
+   "T"
+  ],
+  "def_lines": [
+   7940
+  ],
+  "use_count": 2,
+  "use_lines": [
+   7881,
+   7881
+  ]
+ },
+ {
+  "name": "__paintNet",
+  "defined_in": [
+   "Q"
+  ],
+  "used_in": [
+   "S"
+  ],
+  "def_lines": [
+   6587
+  ],
+  "use_count": 2,
+  "use_lines": [
+   7000,
+   7000
+  ]
+ },
+ {
+  "name": "__LOOK_FS",
+  "defined_in": [
+   "A"
+  ],
+  "used_in": [
+   "S"
+  ],
+  "def_lines": [
+   1065
+  ],
+  "use_count": 1,
+  "use_lines": [
+   6840
+  ]
+ },
+ {
+  "name": "__PET_BAR_TS",
+  "defined_in": [
+   "T"
+  ],
+  "used_in": [
+   "T"
+  ],
+  "def_lines": [
+   7614
+  ],
+  "use_count": 1,
+  "use_lines": [
+   7624
+  ]
+ },
+ {
+  "name": "__botCloseForGame",
+  "defined_in": [],
+  "used_in": [
+   "T"
+  ],
+  "def_lines": [],
+  "use_count": 1,
+  "use_lines": [
+   7638
+  ]
+ },
+ {
+  "name": "__BACKUP",
+  "defined_in": [
+   "M"
+  ],
+  "used_in": [],
+  "def_lines": [
+   3256
+  ],
+  "use_count": 0,
+  "use_lines": []
+ },
+ {
+  "name": "__DATA",
+  "defined_in": [
+   "M"
+  ],
+  "used_in": [],
+  "def_lines": [
+   3143
+  ],
+  "use_count": 0,
+  "use_lines": []
+ },
+ {
+  "name": "__paintEnv",
+  "defined_in": [
+   "E"
+  ],
+  "used_in": [],
+  "def_lines": [
+   5749
+  ],
+  "use_count": 0,
+  "use_lines": []
+ },
+ {
+  "name": "__scanNotices",
+  "defined_in": [
+   "M"
+  ],
+  "used_in": [],
+  "def_lines": [
+   3854
+  ],
+  "use_count": 0,
+  "use_lines": []
+ }
+]
