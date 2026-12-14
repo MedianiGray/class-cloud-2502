@@ -1034,12 +1034,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
   }
   window.ACCENTS = ACCENTS;
   window.__ACCENT_RESOLVE = resolve;
-  var saved = null; try { saved = localStorage.getItem("cl_accent"); } catch(e){}
-  var ac = resolve(saved);
-  var r = document.documentElement.style;
-  r.setProperty("--green", ac.base);
-  r.setProperty("--green2", ac.light);
-  r.setProperty("--green-d", ac.dark);
+  /* 强调色 / 底色 / 字号 / 密度 / 圆角的实际写入见块末 applyLook */
 
   /* 整站底色四档：奶油纸 / 米白 / 雾灰 / 深色；浅色三档墨色不动，深色档连墨色一起翻 */
   var BGTONES = [
@@ -1065,28 +1060,1191 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(160,170,160,.3
   }
   window.BGTONES = BGTONES;
   window.__BG_RESOLVE = resolveBgReal;
-  var bgSaved = null; try { bgSaved = localStorage.getItem("cl_bg"); } catch(e){}
-  var bg = resolveBgReal(bgSaved);
-  r.setProperty("--paper", bg.paper);
-  r.setProperty("--paper2", bg.paper2);
-  r.setProperty("--card", bg.card);
-  r.setProperty("--line", bg.line);
-  r.setProperty("--line2", bg.line2);
-  r.setProperty("--ink", bg.ink);
-  r.setProperty("--ink2", bg.ink2);
-  r.setProperty("--ink3", bg.ink3);
-  document.documentElement.dataset.theme = bg.id === "dark" ? "dark" : "light";
-  /* 字号档位：小 / 标准 / 大，开机即套，避免刷新后大小跳一下 */
+  /* 字号 / 密度 / 圆角 / 底色 / 强调色：统一走 applyLook，设置面板也调它 */
   var FS = { small:"0.92", normal:"1", large:"1.09" };
-  var fk = null; try { fk = localStorage.getItem("cl_font_scale"); } catch(e){}
-  r.zoom = FS[fk] || "1";
-  /* 卡片密度：舒适 / 紧凑，开机即套 */
-  var dk = null; try { dk = localStorage.getItem("cl_density"); } catch(e){}
-  document.documentElement.dataset.density = dk === "compact" ? "compact" : "comfort";
-  /* 圆角档位：紧凑 / 标准 / 圆润，开机即套 */
-  var rk = null; try { rk = localStorage.getItem("cl_radius"); } catch(e){}
-  document.documentElement.dataset.radius = (rk === "sharp" || rk === "round") ? rk : "standard";
+  window.__LOOK_FS = FS;
+  function readKey(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function applyLook(key, value){
+    var r = document.documentElement.style;
+    if (key === "cl_accent") {
+      var ac = resolve(value);
+      r.setProperty("--green", ac.base);
+      r.setProperty("--green2", ac.light);
+      r.setProperty("--green-d", ac.dark);
+      return;
+    }
+    if (key === "cl_bg") {
+      var bg = resolveBgReal(value);
+      r.setProperty("--paper", bg.paper);
+      r.setProperty("--paper2", bg.paper2);
+      r.setProperty("--card", bg.card);
+      r.setProperty("--line", bg.line);
+      r.setProperty("--line2", bg.line2);
+      r.setProperty("--ink", bg.ink);
+      r.setProperty("--ink2", bg.ink2);
+      r.setProperty("--ink3", bg.ink3);
+      document.documentElement.dataset.theme = bg.id === "dark" ? "dark" : "light";
+      return;
+    }
+    if (key === "cl_font_scale") { r.zoom = FS[value] || "1"; return; }
+    if (key === "cl_density") { document.documentElement.dataset.density = value === "compact" ? "compact" : "comfort"; return; }
+    if (key === "cl_radius") { document.documentElement.dataset.radius = (value === "sharp" || value === "round") ? value : "standard"; return; }
+  }
+  window.__APPLY_LOOK = applyLook;
+  /* 开机先套一遍，避免刷新闪一下默认色 */
+  applyLook("cl_accent", readKey("cl_accent"));
+  applyLook("cl_bg", readKey("cl_bg"));
+  applyLook("cl_font_scale", readKey("cl_font_scale"));
+  applyLook("cl_density", readKey("cl_density"));
+  applyLook("cl_radius", readKey("cl_radius"));
 })();
+</script>
+<!-- ▼ 内容区（只改这里）：JSON 必须保持合法，改了不生效就是这里出问题 -->
+<script id="site-data" type="application/json">
+{
+  "gateCode": "2502",
+  "lastSync": "2026-11-10",
+  "kdoc": "https://www.kdocs.cn/folder/",
+  "members": [
+    {
+      "no": "312",
+      "slug": "coPIh8Gpsej1"
+    },
+    {
+      "no": "201",
+      "slug": "ctWvsvDFbsPW"
+    },
+    {
+      "no": "202",
+      "slug": "cnz1JZHoHLro"
+    },
+    {
+      "no": "203",
+      "slug": "caPs8g8EntZf"
+    },
+    {
+      "no": "204",
+      "slug": "ckngLXqMCDWT"
+    },
+    {
+      "no": "205",
+      "slug": "csS511YwbGwB"
+    },
+    {
+      "no": "206",
+      "slug": "clDRxERyyNSp"
+    },
+    {
+      "no": "207",
+      "slug": "ci5Bc9RuR3ju"
+    },
+    {
+      "no": "208",
+      "slug": "caRisTWLrJUs"
+    },
+    {
+      "no": "209",
+      "slug": "cuoQIVlYn1ML"
+    },
+    {
+      "no": "210",
+      "slug": "cqlaWryabkWl"
+    },
+    {
+      "no": "211",
+      "slug": "cimfiV3s6ujY"
+    },
+    {
+      "no": "212",
+      "slug": "csb3w0NPH4tE"
+    },
+    {
+      "no": "213",
+      "slug": "chLoXcHp8CRt"
+    },
+    {
+      "no": "214",
+      "slug": "ceeqTnq6PCYI"
+    },
+    {
+      "no": "215",
+      "slug": "cuzgdcQfUXfJ"
+    },
+    {
+      "no": "216",
+      "slug": "cdtfWXAEaT42"
+    },
+    {
+      "no": "217",
+      "slug": "csphjmHCUD0y"
+    },
+    {
+      "no": "218",
+      "slug": "cf6pbKoI8gc2"
+    },
+    {
+      "no": "219",
+      "slug": "cezEo2BPznco"
+    },
+    {
+      "no": "220",
+      "slug": "ckmzQdQnLYiW"
+    },
+    {
+      "no": "221",
+      "slug": "celyolXSHzxN"
+    },
+    {
+      "no": "223",
+      "slug": "ct4edqOHe6WU"
+    },
+    {
+      "no": "224",
+      "slug": "caR9ZMnn0bIe"
+    },
+    {
+      "no": "225",
+      "slug": "cgssOMlobSZu"
+    },
+    {
+      "no": "226",
+      "slug": "cqriafeaFoa4"
+    },
+    {
+      "no": "227",
+      "slug": "crDSdWfN3h4u"
+    },
+    {
+      "no": "228",
+      "slug": "cutSzuWv28Yh"
+    },
+    {
+      "no": "229",
+      "slug": "cklDmbods1qn"
+    },
+    {
+      "no": "230",
+      "slug": "ccwldHqBQJxt"
+    },
+    {
+      "no": "231",
+      "slug": "cuqwnGBNSRal"
+    },
+    {
+      "no": "232",
+      "slug": "cixUZF8G4Bfq"
+    },
+    {
+      "no": "233",
+      "slug": "chvv6EbZgWEu"
+    },
+    {
+      "no": "234",
+      "slug": "caTSZAAV1BCP"
+    },
+    {
+      "no": "235",
+      "slug": "cepwUGQkHqVQ"
+    },
+    {
+      "no": "236",
+      "slug": "clwi4hb6kd5W"
+    },
+    {
+      "no": "237",
+      "slug": "ckzKCB7EHMIL"
+    },
+    {
+      "no": "238",
+      "slug": "cqsFDJATdIeT"
+    },
+    {
+      "no": "239",
+      "slug": "ctkSEyS6oty5"
+    },
+    {
+      "no": "240",
+      "slug": "cbMLm40ktQqy"
+    },
+    {
+      "no": "241",
+      "slug": "chNCXDw52DZ2"
+    },
+    {
+      "no": "242",
+      "slug": "cpaBJlArFcrc"
+    },
+    {
+      "no": "243",
+      "slug": "cg3ObUBOo2mJ"
+    },
+    {
+      "no": "244",
+      "slug": "crWiHIzHNRXx"
+    },
+    {
+      "no": "245",
+      "slug": "cuy6qjnhLmJ0"
+    }
+  ],
+  "shared": {
+    "name": "【班级云库】广西农职大网络工程技术（本）2502班",
+    "slug": "ceMSyJ9Ww4NJ"
+  },
+  "root": {
+    "name": "【独立私人别墅】班级同学的独立权限文件夹",
+    "slug": "cdXOHoG80mkJ"
+  },
+  "officers": [
+    {
+      "role": "班长",
+      "duty": "统筹班级日常事务，通知上传下达，对接辅导员与各班委",
+      "channel": "班群 @班长"
+    },
+    {
+      "role": "副班长",
+      "duty": "协助班长，分管专项事务，班长不在时代为联络",
+      "channel": "班群 @副班长"
+    },
+    {
+      "role": "学习委员",
+      "duty": "课程资料归集、作业收缴提醒、学习相关通知与答疑对接",
+      "channel": "班群 @学委"
+    },
+    {
+      "role": "生活委员",
+      "duty": "班费、物资采购与日常福利、同学生活事务对接",
+      "channel": "班群 @生活委员"
+    },
+    {
+      "role": "文体委员",
+      "duty": "文艺体育活动组织、赛事与班级活动协调",
+      "channel": "班群 @文体委员"
+    },
+    {
+      "role": "宣传委员",
+      "duty": "通知公告排版、活动记录与稿件、对外宣传口径",
+      "channel": "班群 @宣传委员"
+    },
+    {
+      "role": "团支书",
+      "duty": "团务事务、思想汇报、评优推优与团组织对接",
+      "channel": "班群 @团支书"
+    }
+  ],
+  "portals": [
+    {
+      "g": "校内业务系统",
+      "note": "需校园网或 VPN",
+      "items": [
+        {
+          "t": "智慧学工 · 学生端",
+          "u": "https://xgxtsudent.gxnzd.com.cn/Student/Page/StudentHome.html",
+          "d": "学籍信息、资助申请、请假、评奖评优等学工业务",
+          "b": "需校内网",
+          "warn": true,
+          "n": "地址取自班级资料原文，若打不开请先核对域名拼写"
+        },
+        {
+          "t": "资源访问控制系统",
+          "u": "https://vpn.gxnzd.com.cn/login",
+          "d": "校外访问校内系统的统一认证入口，登录后按提示接入内网",
+          "b": "校外必走"
+        },
+        {
+          "t": "SSL VPN 门户",
+          "u": "https://ssl.gxnzd.edu.cn/portal/#!/login",
+          "d": "备用 SSL VPN 入口，主入口异常时改走这里",
+          "b": "校外备线"
+        }
+      ]
+    },
+    {
+      "g": "站点与文件仓库",
+      "note": "FTP 仅校园网可达",
+      "items": [
+        {
+          "t": "广西农业职业技术大学官网",
+          "u": "https://www.gxnzd.edu.cn/",
+          "d": "校内新闻、通知公告、机构设置与联系方式",
+          "b": "公网可达"
+        },
+        {
+          "t": "bgty 业务站点",
+          "u": "https://bgty.gxnzd.edu.cn/",
+          "d": "资料中列出的校内子域名，原文未注明具体用途",
+          "b": "需校内网",
+          "warn": true
+        },
+        {
+          "t": "FTP 仓库 · 主节点",
+          "u": "ftp://10.0.91.2",
+          "d": "校内文件仓库，须用资源管理器或 FileZilla 访问",
+          "b": "FTP"
+        },
+        {
+          "t": "FTP 仓库 · 备用节点",
+          "u": "ftp://10.0.91.200",
+          "d": "主节点不通时的备用地址，同样限校园网",
+          "b": "FTP"
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "t": "统一身份认证",
+      "h": "sso.gxnzd.com.cn",
+      "c": "业务"
+    },
+    {
+      "t": "教务系统",
+      "h": "jwxt.gxnzd.com.cn",
+      "c": "业务"
+    },
+    {
+      "t": "心理健康教育大数据…",
+      "h": "xlzx.gxnzd.com.cn",
+      "c": "业务"
+    },
+    {
+      "t": "财务管理平台",
+      "h": "cwc.gxnzd.com.cn",
+      "c": "财务"
+    },
+    {
+      "t": "中国共产党思想理论资源…",
+      "h": "data.lilun.cn",
+      "c": "图书"
+    },
+    {
+      "t": "中国知网",
+      "h": "www.cnki.net",
+      "c": "图书"
+    },
+    {
+      "t": "百度文库",
+      "h": "eduai.baidu.com",
+      "c": "图书"
+    },
+    {
+      "t": "泛研科研项目数据库",
+      "h": "www.funresearch.cn",
+      "c": "图书"
+    },
+    {
+      "t": "高校图书馆考研阅览…",
+      "h": "www.51yantu.cn",
+      "c": "图书"
+    },
+    {
+      "t": "中华数字书苑",
+      "h": "www.apabi.com",
+      "c": "图书"
+    },
+    {
+      "t": "图书馆集群管理系统",
+      "h": "172.16.4.8",
+      "c": "图书"
+    },
+    {
+      "t": "可知电子书",
+      "h": "www.kededge.com",
+      "c": "图书"
+    },
+    {
+      "t": "行知电子书",
+      "h": "172.16.4.15",
+      "c": "图书"
+    },
+    {
+      "t": "方正阿帕比数字资源…",
+      "h": "172.16.4.28",
+      "c": "图书"
+    },
+    {
+      "t": "中文在线",
+      "h": "172.16.4.56",
+      "c": "图书"
+    },
+    {
+      "t": "新道财务数字化训赛…",
+      "h": "10.0.6.39",
+      "c": "实训"
+    },
+    {
+      "t": "数字营销实训",
+      "h": "172.16.5.70",
+      "c": "实训"
+    },
+    {
+      "t": "IMC 理实一体化课程",
+      "h": "10.0.100.24",
+      "c": "实训"
+    },
+    {
+      "t": "跨境电商 B2C 沙盘",
+      "h": "10.0.100.33",
+      "c": "实训"
+    },
+    {
+      "t": "互联网+国际贸易竞赛…",
+      "h": "10.0.100.33",
+      "c": "实训"
+    },
+    {
+      "t": "理实一体化课程平台",
+      "h": "172.16.5.70",
+      "c": "实训"
+    },
+    {
+      "t": "ICMT 市场营销综合实训",
+      "h": "10.0.116.98",
+      "c": "实训"
+    },
+    {
+      "t": "数智沙盘世界",
+      "h": "10.0.116.115",
+      "c": "实训"
+    }
+  ],
+  "vpnEntry": "https://vpn.gxnzd.com.cn/login",
+  "resSt": {
+    "ok": {
+      "label": "",
+      "cls": ""
+    },
+    "verify": {
+      "label": "待核实",
+      "cls": "verify"
+    },
+    "dead": {
+      "label": "已过期",
+      "cls": "dead"
+    }
+  },
+  "repos": [
+    {
+      "key": "study",
+      "name": "专业学习资料",
+      "slug": "cc8KmiqlrcMV",
+      "meta": "3 个文件夹 · 5 份文档",
+      "note": "课程配套材料、专业软件与常用网络资源。"
+    },
+    {
+      "key": "school",
+      "name": "学校相关的事宜",
+      "slug": "cpQ7FYtCJpAE",
+      "meta": "3 个文件夹 · 8 张图片",
+      "note": "校内项目、作业收发与现场留痕。"
+    },
+    {
+      "key": "share",
+      "name": "共享社区",
+      "slug": "ctjLDPYcTofa",
+      "meta": "2 个专栏 · 11 份作业 · 1 个教学动图",
+      "note": "同学提交的作业与上传操作演示，由学委维护。"
+    }
+  ],
+  "templates": [
+    {
+      "id": "notice",
+      "title": "班级通知",
+      "use": "布置事项、时间地点与截止",
+      "body": [
+        "【通知】〔事项标题〕",
+        "各位同学：",
+        "〔一句话说明是什么事、为什么要做〕。",
+        "一、〔事项一：时间 / 地点 / 对象〕",
+        "二、〔事项二：要做什么、交给谁、交到哪〕",
+        "三、〔截止时间与联系方式〕",
+        "请大家〔配合动作〕，有问题在班群里问。",
+        "",
+        "〔发布人 / 班委职务〕　〔日期〕"
+      ],
+      "tips": [
+        "时间、地点、对象写全，截止时间单独成行；",
+        "口径与班群、学校通知保持一致，不另造说法；",
+        "正式通知以班委和学校官方发布为准。"
+      ],
+      "sample": [
+        "【通知】关于收交本周实训报告的通知",
+        "各位同学：",
+        "本周课程实训报告需统一收齐后提交，请按下面要求完成。",
+        "一、提交内容：本周实训报告（纸质稿一份，电子稿交个人文件夹对应目录）。",
+        "二、提交方式：纸质稿于周三〔日期〕18:00 前交给学习委员；电子稿按共享库「专业学习资料」目录命名上传。",
+        "三、注意事项：报告写清姓名尾号与班级，未按时提交的请在班群说明原因。",
+        "如有疑问，在班群里联系学习委员。",
+        "",
+        "学习委员　〔日期〕"
+      ]
+    },
+    {
+      "id": "news",
+      "title": "活动新闻稿",
+      "use": "活动结束后发班群、公众号或上报材料",
+      "body": [
+        "〔活动名称〕顺利开展",
+        "",
+        "〔时间〕，〔主办 / 承办班级〕在〔地点〕开展了〔活动名称〕。〔一句话背景或目的〕。",
+        "活动现场，〔过程：环节一、环节二、参与情况〕。",
+        "〔亮点 / 成效：同学们的反应、收获或可核实的数据〕。",
+        "本次活动〔意义小结〕。后续〔下一步安排〕。",
+        "",
+        "（撰稿：〔姓名〕　审核：〔班委〕）"
+      ],
+      "tips": [
+        "时间、地点、人物、事件齐全，先结论后过程；",
+        "成效写可核实的结果，不堆形容词；照片另附；",
+        "对外发布前由班委审核。"
+      ],
+      "sample": [
+        "网络安全主题班会顺利开展",
+        "",
+        "11 月〔X〕日，网络工程技术（本）2502 班在〔教室〕开展了网络安全主题班会。本次班会围绕日常上网中的账号保护、信息识别与规范用网展开。",
+        "班会先由班委结合案例讲解常见的钓鱼链接、弱口令与个人信息泄露风险，随后同学们就自己遇到的可疑情况进行了交流。",
+        "本次班会帮助同学们理清了日常用网中需要注意的环节，也为后续班级信息安全提醒打下基础。后续将根据情况把相关资料补充到共享库。",
+        "",
+        "（撰稿：〔姓名〕　审核：〔班委〕）"
+      ]
+    },
+    {
+      "id": "summary",
+      "title": "学期 / 活动总结",
+      "use": "学期末或活动后梳理情况、成效、不足与下一步",
+      "body": [
+        "〔时段 / 活动〕总结",
+        "",
+        "一、基本情况：〔时段、范围、主要工作〕",
+        "二、完成情况：",
+        "1. 〔事项与结果〕",
+        "2. 〔事项与结果〕",
+        "三、成效与亮点：〔可量化的成果、反馈〕",
+        "四、存在的不足：〔如实写，不回避〕",
+        "五、下一步安排：〔后续打算〕",
+        "",
+        "〔撰写人 / 职务〕　〔日期〕"
+      ],
+      "tips": [
+        "先列事实再评价，不足写具体、不空泛；",
+        "数据与事例能对应到共享库里的记录；",
+        "定稿后归档到共享库对应目录。"
+      ],
+      "sample": [
+        "本学期学习委员工作总结",
+        "",
+        "一、基本情况：本学期负责班级课程作业与实训材料的收发、学习相关通知转达，并配合班委做好共享库资料归集。",
+        "二、完成情况：",
+        "1. 按课程节点收发作业与实训报告，登记提交情况并在班群提醒未交同学。",
+        "2. 维护共享库专业学习资料目录，整理课程配套材料与操作演示。",
+        "三、成效与亮点：作业提交提醒形成固定节点，共享库目录按课程分类，找材料更直接。",
+        "四、存在的不足：个别材料收集不够及时，部分资料归档口径还不统一；与同学的沟通有时只在群内留言，跟进不够细。",
+        "五、下一步安排：继续按节点提醒收交，补齐缺失资料的目录说明，配合班委完善共享库分类。",
+        "",
+        "学习委员　〔日期〕"
+      ]
+    },
+    {
+      "id": "apply",
+      "title": "申请书 / 自荐材料",
+      "use": "评奖评优、竞选、项目申报等个人申请",
+      "body": [
+        "申请书",
+        "",
+        "尊敬的〔评选组织 / 老师〕：",
+        "我是网络工程技术（本）2502 班〔姓名〕，学号后三位〔___〕。现申请〔奖项 / 职务 / 项目〕。",
+        "一、个人基本情况：〔学习、职务、主要经历〕",
+        "二、主要成绩与事迹：",
+        "1. 〔事迹 + 可核实的结果〕",
+        "2. 〔事迹 + 结果〕",
+        "三、申报理由：〔对照评选条件逐条说明〕",
+        "四、承诺与配合：〔材料真实、按要求补充〕",
+        "恳请审核。",
+        "",
+        "申请人：〔姓名〕　日期：〔___〕"
+      ],
+      "tips": [
+        "对照评选条件逐条写，一条事迹对应一条结果；",
+        "事迹要可核实，不夸大、不虚构；",
+        "证书扫描件存进个人文件夹，按要求随材料附上。"
+      ],
+      "sample": [
+        "申请书",
+        "",
+        "尊敬的评审老师：",
+        "我是网络工程技术（本）2502 班〔姓名〕，学号后三位〔___〕。现申请〔奖项名称〕。",
+        "一、个人基本情况：在校期间完成各门课程学习，担任〔班委职务 / 无〕，参与班级与专业相关活动。",
+        "二、主要成绩与事迹：",
+        "1. 学习方面：按要求完成课程作业与实训，相关材料存于个人文件夹。",
+        "2. 集体方面：参与〔活动 / 分工〕，承担〔具体事项〕。",
+        "三、申报理由：对照评选条件，在〔学习 / 纪律 / 服务集体〕方面符合申报要求，具体情况以可核实的材料为准。",
+        "四、承诺与配合：本人所填材料均真实，如有需要将按要求补充证明材料。",
+        "恳请审核。",
+        "",
+        "申请人：〔姓名〕　日期：〔___〕"
+      ]
+    },
+    {
+      "id": "plan",
+      "title": "活动方案",
+      "use": "办班会、比赛、团建、志愿服务前的安排",
+      "body": [
+        "〔活动名称〕方案",
+        "",
+        "一、活动目的：〔为什么办、想达到什么〕",
+        "二、时间地点：〔时间、地点 / 线上形式〕",
+        "三、参与对象：〔哪些人、预计人数〕",
+        "四、流程安排：",
+        "1. 〔环节、时长、负责人〕",
+        "2. 〔环节、时长、负责人〕",
+        "五、分工与物资：〔人员分工、物资清单、经费来源〕",
+        "六、注意事项：〔安全、签到、应急〕",
+        "七、收尾与归档：〔照片记录、总结、材料存放位置〕"
+      ],
+      "tips": [
+        "分工落到具体的人，流程写清时长；",
+        "物资与经费单列，先确认来源再办；",
+        "活动后留照片和总结，按归档位置存回共享库。"
+      ],
+      "sample": [
+        "班级网络技术分享小会方案",
+        "",
+        "一、活动目的：结合专业学习，让同学们交流常用工具与操作经验，互相补充学习资料。",
+        "二、时间地点：〔日期〕〔时段〕，〔教室 / 线上会议号〕。",
+        "三、参与对象：网络工程技术（本）2502 班全体同学，预计〔__〕人。",
+        "四、流程安排：",
+        "1. 开场与介绍（10 分钟，负责人：〔班委〕）。",
+        "2. 同学依次分享一个常用工具或操作要点（每人 5—8 分钟，负责人：〔主持人〕）。",
+        "3. 现场交流与答疑（15 分钟）。",
+        "五、分工与物资：主持与签到由〔__〕负责，记录拍照由〔__〕负责；物资仅需教室投影与纸笔，无额外经费支出。",
+        "六、注意事项：提前确认教室使用，签到留痕；分享内容不涉及敏感信息。",
+        "七、收尾与归档：照片与分享要点整理后存入共享库「学校相关的事宜」目录，活动后写简短总结。"
+      ]
+    },
+    {
+      "id": "event-kit",
+      "title": "活动配套表",
+      "use": "方案之外的分工、物资、签到与收尾核对",
+      "outline": false,
+      "body": [
+        "〔活动名称〕配套表",
+        "",
+        "一、人员分工",
+        "事项                负责人（职务 / 尾号）    对接事项",
+        "主持 / 开场",
+        "现场组织 / 签到",
+        "物资 / 场地",
+        "拍照 / 记录",
+        "收尾 / 归档",
+        "",
+        "二、物资清单",
+        "物资    数量    来源 / 借还    备注",
+        "",
+        "三、签到表表头（纸质或线下收集，姓名不上公开网页）",
+        "序号    学号后三位    姓名    到场时间    签名",
+        "",
+        "四、收尾核对",
+        "[ ] 物资清点归还，场地复原",
+        "[ ] 照片 / 记录归档到共享库对应目录",
+        "[ ] 费用 / 班费收支登记",
+        "[ ] 活动总结 / 新闻稿跟进",
+        "[ ] 未完成事项转交下一任或班委"
+      ],
+      "tips": [
+        "分工落到具体人；签到姓名只在线下或纸质表填写，不进公开网页；",
+        "物资先确认来源与借还时间，费用单列；",
+        "收尾逐项打勾，材料按归档位置存回共享库。"
+      ]
+    }
+  ],
+  "notices": [
+    {
+      "id": "demo-1",
+      "title": "〔示例〕按时提交本周作业 / 实训报告",
+      "due": "",
+      "src": "班群通知",
+      "link": "#/res",
+      "note": "占位条目，班委按实际通知替换；截止时间按 YYYY-MM-DD 填，留空表示时间待定。"
+    }
+  ],
+  "noticeState": {
+    "todo": "待办",
+    "near": "临近",
+    "overdue": "已过期",
+    "done": "已办"
+  },
+  "ledgerTpls": [
+    {
+      "id": "roster",
+      "title": "名单收集表",
+      "use": "统计人数、分组与必要联系方式；姓名只在线下表单填",
+      "body": [
+        "序号  学号后三位  姓名  联系方式  分组 / 备注",
+        "",
+        "（姓名、联系方式不录入公开网页；本表线下填写后归入共享库）"
+      ],
+      "tips": [
+        "进网页台账的只留学号后三位；",
+        "联系方式按最小必要收集，不在公开页留存。"
+      ]
+    },
+    {
+      "id": "receipt",
+      "title": "回执登记表",
+      "use": "通知签收、材料回收、确认到会",
+      "body": [
+        "序号  学号后三位  事项  回执状态  时间  备注",
+        "",
+        "回执状态：已交 / 未交 / 补交"
+      ],
+      "tips": [
+        "按事项逐人登记，未交的在台账单独标记；",
+        "正式回执以纸质表或官方收集表为准。"
+      ]
+    },
+    {
+      "id": "info",
+      "title": "信息汇总表",
+      "use": "统计特长、住宿、籍贯等办这件事必需的信息",
+      "body": [
+        "序号  学号后三位  字段一  字段二  备注",
+        "",
+        "字段按实际收集项确定，不填与事项无关的隐私"
+      ],
+      "tips": [
+        "只收办这件事必需的字段；",
+        "敏感信息不进公开网页。"
+      ]
+    }
+  ],
+  "archiveDirs": [
+    {
+      "cat": "学期材料",
+      "name": "每学期通知、总结、评优推优材料",
+      "loc": "共享库 · 学期文件夹",
+      "owner": "学委 / 团支书",
+      "status": "持续归档"
+    },
+    {
+      "cat": "活动记录",
+      "name": "活动方案、新闻稿、照片与配套表",
+      "loc": "共享库 · 活动文件夹",
+      "owner": "宣传 / 文体委员",
+      "status": "持续归档"
+    },
+    {
+      "cat": "学习资料",
+      "name": "课程资料、题库、实训成果",
+      "loc": "共享库 · 专业学习库",
+      "owner": "学委",
+      "status": "持续补全"
+    },
+    {
+      "cat": "个人材料",
+      "name": "证书扫描件、个人申报材料",
+      "loc": "个人 WPS 文件夹",
+      "owner": "本人",
+      "status": "本人维护"
+    }
+  ],
+  "handover": [
+    {
+      "id": "repo",
+      "item": "班级共享库与成员文件夹",
+      "loc": "WPS 共享库与成员索引",
+      "owner": "学委",
+      "note": "交接管理员权限，核对 45 格目录齐全"
+    },
+    {
+      "id": "site",
+      "item": "门户页面与代码仓库",
+      "loc": "GitHub Pages 仓库 class-cloud-2502",
+      "owner": "技术维护（学委）",
+      "note": "交接仓库权限与部署方式，步骤看部署维护页"
+    },
+    {
+      "id": "records",
+      "item": "通知与台账记录",
+      "loc": "台账导出 JSON + 共享库归档",
+      "owner": "对应班委",
+      "note": "换届前导出台账与历史通知归入档案目录"
+    },
+    {
+      "id": "account",
+      "item": "账号与凭证",
+      "loc": "线下 / 官方渠道交接",
+      "owner": "对应班委",
+      "note": "门户网页不存密码；账号归属逐项写明持有人"
+    },
+    {
+      "id": "leftover",
+      "item": "遗留待办",
+      "loc": "按交接清单逐条列出",
+      "owner": "下一任班委",
+      "note": "未完成事项、在途材料、待补的人员分工"
+    }
+  ],
+  "aiServices": [
+    {
+      "n": "Google Gemini",
+      "d": "免费额度，对话与图片生成，官方有 OpenAI 兼容层",
+      "u": "https://aistudio.google.com/apikey",
+      "b": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "m": "gemini-2.0-flash"
+    },
+    {
+      "n": "Groq",
+      "d": "免费额度，响应速度最快，主打对话",
+      "u": "https://console.groq.com/keys",
+      "b": "https://api.groq.com/openai/v1",
+      "m": "llama-3.1-8b-instant"
+    },
+    {
+      "n": "OpenRouter",
+      "d": "聚合多家模型，含免费模型，适合试手",
+      "u": "https://openrouter.ai/keys",
+      "b": "https://openrouter.ai/api/v1",
+      "m": "openai/gpt-4o-mini"
+    },
+    {
+      "n": "硅基流动 SiliconFlow",
+      "d": "国内可直连，注册送额度，对话与生图都有",
+      "u": "https://cloud.siliconflow.cn/account/ak",
+      "b": "https://api.siliconflow.cn/v1",
+      "m": "Qwen/Qwen2.5-7B-Instruct"
+    },
+    {
+      "n": "智谱 GLM",
+      "d": "国内，有免费模型，含图片生成",
+      "u": "https://open.bigmodel.cn/usercenter/apikeys",
+      "b": "https://open.bigmodel.cn/api/paas/v4",
+      "m": "glm-4-flash"
+    },
+    {
+      "n": "ModelScope 魔搭",
+      "d": "国内免费额度，图与视频模型较多",
+      "u": "https://modelscope.cn/my/myaccesstoken",
+      "b": ""
+    },
+    {
+      "n": "Hugging Face",
+      "d": "Inference API，免费额度较小",
+      "u": "https://huggingface.co/settings/tokens",
+      "b": ""
+    },
+    {
+      "n": "Cloudflare Workers AI",
+      "d": "每天免费额度，需开通 Workers",
+      "u": "https://dash.cloudflare.com/",
+      "b": ""
+    }
+  ],
+  "aiGroups": [
+    "对话",
+    "图像生成",
+    "视频 / 数字人",
+    "音频 / 音乐",
+    "编程开发",
+    "办公 / 智能体",
+    "对比 / 开源"
+  ],
+  "aiSites": [
+    {
+      "g": "对话",
+      "n": "豆包",
+      "t": "免登录",
+      "u": "https://www.doubao.com/chat/",
+      "d": "对话、写作、看图；不登录也有基础额度"
+    },
+    {
+      "g": "对话",
+      "n": "DeepSeek",
+      "t": "要登录",
+      "u": "https://chat.deepseek.com/",
+      "d": "对话、代码、推理；免费"
+    },
+    {
+      "g": "对话",
+      "n": "Kimi",
+      "t": "要登录",
+      "u": "https://kimi.moonshot.cn/",
+      "d": "长文档、PDF 直接丢进去问"
+    },
+    {
+      "g": "对话",
+      "n": "通义千问",
+      "t": "要登录",
+      "u": "https://tongyi.aliyun.com/qianwen/",
+      "d": "对话、翻译；更多里藏着免费视频生成"
+    },
+    {
+      "g": "对话",
+      "n": "腾讯元宝",
+      "t": "要登录",
+      "u": "https://yuanbao.tencent.com/chat/",
+      "d": "对话；可接微信文件"
+    },
+    {
+      "g": "对话",
+      "n": "智谱清言",
+      "t": "要登录",
+      "u": "https://chatglm.cn/main/alltoolsdetail",
+      "d": "对话、翻译、画图"
+    },
+    {
+      "g": "图像生成",
+      "n": "即梦 AI",
+      "t": "要登录",
+      "u": "https://jimeng.jianying.com/ai-tool/home",
+      "d": "生图、生视频；每天送 66 积分"
+    },
+    {
+      "g": "图像生成",
+      "n": "通义万相",
+      "t": "要登录",
+      "u": "https://tongyi.aliyun.com/wanxiang/",
+      "d": "生图、生视频；免费"
+    },
+    {
+      "g": "图像生成",
+      "n": "LiblibAI",
+      "t": "要登录",
+      "u": "https://www.liblib.art/",
+      "d": "生图，模型多；有免费额度"
+    },
+    {
+      "g": "图像生成",
+      "n": "ZSky AI",
+      "t": "免登录",
+      "u": "https://zsky.ai/",
+      "d": "图 + 视频带配音；免费版有水印"
+    },
+    {
+      "g": "图像生成",
+      "n": "Perchance",
+      "t": "免登录",
+      "u": "https://perchance.org/",
+      "d": "免注册即用；分辨率约 1024"
+    },
+    {
+      "g": "图像生成",
+      "n": "Free.ai",
+      "t": "免登录",
+      "u": "https://free.ai/",
+      "d": "400+ 工具合集：对话、图、视频、TTS"
+    },
+    {
+      "g": "视频 / 数字人",
+      "n": "可灵 AI",
+      "t": "要登录",
+      "u": "https://app.klingai.com/cn/",
+      "d": "生视频，可到 2 分钟；每日免费积分"
+    },
+    {
+      "g": "视频 / 数字人",
+      "n": "海螺 AI",
+      "t": "要登录",
+      "u": "https://hailuoai.video/",
+      "d": "生视频；免费额度"
+    },
+    {
+      "g": "视频 / 数字人",
+      "n": "Pavo（Agnes）",
+      "t": "免登录",
+      "u": "https://app.pavo-ai.work/",
+      "d": "一句话成片；Flash 模型不耗积分，免登录可试"
+    },
+    {
+      "g": "视频 / 数字人",
+      "n": "MakeFun AI",
+      "t": "免登录",
+      "u": "https://makefun.ai/app/zh",
+      "d": "图生视频、数字人、换脸、语音克隆；免费版 720p 带水印"
+    },
+    {
+      "g": "视频 / 数字人",
+      "n": "腾讯混元",
+      "t": "要登录",
+      "u": "https://hunyuan.tencent.com/",
+      "d": "文生图、图生视频、数字人、3D；全部免费"
+    },
+    {
+      "g": "视频 / 数字人",
+      "n": "飞影数字人",
+      "t": "要登录",
+      "u": "https://hifly.cc/home",
+      "d": "数字人口播，照片一句话生成；可免费用"
+    },
+    {
+      "g": "视频 / 数字人",
+      "n": "剪映",
+      "t": "要登录",
+      "u": "https://www.jianying.com/",
+      "d": "内置数字人、字幕、剪辑；个人用免费"
+    },
+    {
+      "g": "音频 / 音乐",
+      "n": "Fish Audio",
+      "t": "要登录",
+      "u": "https://fish.audio/",
+      "d": "TTS、声音克隆、音色定制；有免费额度"
+    },
+    {
+      "g": "音频 / 音乐",
+      "n": "CosyVoice",
+      "t": "免登录",
+      "u": "https://github.com/FunAudioLLM/CosyVoice",
+      "d": "阿里开源语音合成；多语言多方言、跨语言克隆、流式；可本地跑，永久免费"
+    },
+    {
+      "g": "音频 / 音乐",
+      "n": "Kokoro Web",
+      "t": "免登录",
+      "u": "https://huggingface.co/spaces/Xenova/kokoro-web",
+      "d": "浏览器本地朗读（WASM/WebGPU）；无克隆，英文为主，免装后端"
+    },
+    {
+      "g": "音频 / 音乐",
+      "n": "Piper",
+      "t": "免登录",
+      "u": "https://github.com/rhasspy/piper",
+      "d": "开源离线朗读，WASM 可在浏览器跑；24 语言，无克隆"
+    },
+    {
+      "g": "编程开发",
+      "n": "Trae",
+      "t": "要登录",
+      "u": "https://www.trae.ai/",
+      "d": "免费 AI IDE，内置模型不用自己配"
+    },
+    {
+      "g": "编程开发",
+      "n": "Gemini CLI",
+      "t": "免登录",
+      "u": "https://github.com/google-gemini/gemini-cli",
+      "d": "终端里的 AI 编程 Agent，免费额度"
+    },
+    {
+      "g": "编程开发",
+      "n": "Codex CLI",
+      "t": "免登录",
+      "u": "https://github.com/openai/codex",
+      "d": "OpenAI 的终端 Agent，免费计划有限量"
+    },
+    {
+      "g": "编程开发",
+      "n": "Cline",
+      "t": "免登录",
+      "u": "https://cline.bot/",
+      "d": "VS Code 插件，可接免费模型"
+    },
+    {
+      "g": "编程开发",
+      "n": "Kilo Code",
+      "t": "免登录",
+      "u": "https://kilocode.ai/",
+      "d": "IDE 里的 Agent，提供多种免费模型"
+    },
+    {
+      "g": "编程开发",
+      "n": "Replit",
+      "t": "要登录",
+      "u": "https://replit.com/",
+      "d": "浏览器里直接写和跑，免费模式够用"
+    },
+    {
+      "g": "编程开发",
+      "n": "Crush",
+      "t": "免登录",
+      "u": "https://github.com/charmbracelet/crush",
+      "d": "终端体验好的开源 Coding Agent"
+    },
+    {
+      "g": "办公 / 智能体",
+      "n": "QwenWork",
+      "t": "要登录",
+      "u": "https://qwenwork.cn/",
+      "d": "千问办公：文档、表格、PPT；注册送 2000 积分"
+    },
+    {
+      "g": "办公 / 智能体",
+      "n": "Genspark",
+      "t": "要登录",
+      "u": "https://www.genspark.ai/",
+      "d": "智能体式办公，能直接出报告和页面"
+    },
+    {
+      "g": "办公 / 智能体",
+      "n": "阶跃 AI",
+      "t": "要登录",
+      "u": "https://stepfun.com/",
+      "d": "桌面伙伴，可调 Excel、飞书等工具"
+    },
+    {
+      "g": "对比 / 开源",
+      "n": "LMArena",
+      "t": "免登录",
+      "u": "https://lmarena.ai/",
+      "d": "40+ 模型同题对比，每天有限次"
+    },
+    {
+      "g": "对比 / 开源",
+      "n": "Hugging Face",
+      "t": "免登录",
+      "u": "https://huggingface.co/spaces",
+      "d": "各家开源模型的在线试用，不用部署"
+    },
+    {
+      "g": "对比 / 开源",
+      "n": "Wan2GP",
+      "t": "免登录",
+      "u": "https://github.com/deepbeepmeep/Wan2GP",
+      "d": "开源本地跑视频/图/音频，免费但吃显卡"
+    },
+    {
+      "g": "对比 / 开源",
+      "n": "GPT-SoVITS",
+      "t": "免登录",
+      "u": "https://github.com/RVC-Boss/GPT-SoVITS",
+      "d": "零样本克隆 + 少样本微调；中英日韩粤语；另带分离/切分/ASR；需本地后端 GPU"
+    },
+    {
+      "g": "对比 / 开源",
+      "n": "ChatTTS",
+      "t": "免登录",
+      "u": "https://github.com/2noise/ChatTTS",
+      "d": "对话式合成，多说话人、笑声停顿控制；采样音色非克隆；需本地后端"
+    },
+    {
+      "g": "对比 / 开源",
+      "n": "Qwen3-TTS",
+      "t": "免登录",
+      "u": "https://github.com/QwenLM/Qwen3-TTS",
+      "d": "3 秒克隆、自然语言设计音色、流式；开源需本地后端，也有云端 API"
+    },
+    {
+      "g": "对比 / 开源",
+      "n": "Voice-Pro",
+      "t": "免登录",
+      "u": "https://github.com/abus-aikorea/voice-pro",
+      "d": "音视频全链路：下载→分离→识别→翻译→克隆配音→合成；本地 GPU 自托管"
+    },
+    {
+      "g": "对比 / 开源",
+      "n": "Soundbox",
+      "t": "免登录",
+      "u": "https://github.com/HamSanders/soundbox",
+      "d": "音效/带歌词音乐/TTS/克隆；本地 GPU，桌面应用 + API + MCP"
+    },
+    {
+      "g": "对比 / 开源",
+      "n": "Voicebox",
+      "t": "免登录",
+      "u": "https://github.com/jamiepine/voicebox",
+      "d": "克隆 + 23 语言多引擎 TTS + 全局听写；本地桌面应用"
+    }
+  ]
+}
 </script>
 </head>
 <body>
@@ -1973,123 +3131,47 @@ git push</div>
 <script src="jszip.min.js" defer></script>
 <script>
 /* ==================== 配置区：日常只需改这一段 ==================== */
-const GATE_CODE = "2502";        // 班级口令
-const LAST_SYNC = "2026-11-10";  // 名册最后核对日期
-const KDOC = "https://www.kdocs.cn/folder/";
+/* 内容区：名册 / 资料 / 模板 / 通知 / 分工 / 归档目录 / AI 站点，都收在页头末尾的
+   site-data 数据块里（type=application/json）。这里只解析并取别名——
+   内容再怎么涨也不动页面结构；要改内容，只改那一块 JSON。 */
+const DATA = (function(){
+  var el = document.getElementById("site-data");
+  if (!el) { console.error("[site-data] 缺失，页面数据为空"); return {}; }
+  try { return JSON.parse(el.textContent); }
+  catch (e) { console.error("[site-data] JSON 解析失败", e); return {}; }
+})();
+window.__DATA = DATA;
+const GATE_CODE = DATA.gateCode || "";
+const LAST_SYNC = DATA.lastSync || "";
+const KDOC = DATA.kdoc || "";
+const MEMBERS = DATA.members || [];
+const SHARED = DATA.shared || {};
+const ROOT = DATA.root || {};
+const OFFICERS = DATA.officers || [];
+const PORTALS = DATA.portals || [];
+const RESOURCES = DATA.resources || [];
+const VPN_ENTRY = DATA.vpnEntry || "";
+const RES_ST = DATA.resSt || {};
+const REPOS = DATA.repos || [];
+const TEMPLATES = DATA.templates || [];
+const NOTICES = DATA.notices || [];
+const NOTICE_STATE = DATA.noticeState || {};
+const LEDGER_TPLS = DATA.ledgerTpls || [];
+const ARCHIVE_DIRS = DATA.archiveDirs || [];
+const HANDOVER = DATA.handover || [];
+const AI_SERVICES = DATA.aiServices || [];
+const AI_GROUPS = DATA.aiGroups || {};
+const AI_SITES = DATA.aiSites || [];
 
 /* 成员名册：no = 学号后三位 / slug = WPS 文件夹链接末段。姓名不入库，页面只显示序号与尾号。 */
-const MEMBERS = [
-  { no:"312", slug:"coPIh8Gpsej1" },
-  { no:"201", slug:"ctWvsvDFbsPW" },
-  { no:"202", slug:"cnz1JZHoHLro" },
-  { no:"203", slug:"caPs8g8EntZf" },
-  { no:"204", slug:"ckngLXqMCDWT" },
-  { no:"205", slug:"csS511YwbGwB" },
-  { no:"206", slug:"clDRxERyyNSp" },
-  { no:"207", slug:"ci5Bc9RuR3ju" },
-  { no:"208", slug:"caRisTWLrJUs" },
-  { no:"209", slug:"cuoQIVlYn1ML" },
-  { no:"210", slug:"cqlaWryabkWl" },
-  { no:"211", slug:"cimfiV3s6ujY" },
-  { no:"212", slug:"csb3w0NPH4tE" },
-  { no:"213", slug:"chLoXcHp8CRt" },
-  { no:"214", slug:"ceeqTnq6PCYI" },
-  { no:"215", slug:"cuzgdcQfUXfJ" },
-  { no:"216", slug:"cdtfWXAEaT42" },
-  { no:"217", slug:"csphjmHCUD0y" },
-  { no:"218", slug:"cf6pbKoI8gc2" },
-  { no:"219", slug:"cezEo2BPznco" },
-  { no:"220", slug:"ckmzQdQnLYiW" },
-  { no:"221", slug:"celyolXSHzxN" },
-  { no:"223", slug:"ct4edqOHe6WU" },
-  { no:"224", slug:"caR9ZMnn0bIe" },
-  { no:"225", slug:"cgssOMlobSZu" },
-  { no:"226", slug:"cqriafeaFoa4" },
-  { no:"227", slug:"crDSdWfN3h4u" },
-  { no:"228", slug:"cutSzuWv28Yh" },
-  { no:"229", slug:"cklDmbods1qn" },
-  { no:"230", slug:"ccwldHqBQJxt" },
-  { no:"231", slug:"cuqwnGBNSRal" },
-  { no:"232", slug:"cixUZF8G4Bfq" },
-  { no:"233", slug:"chvv6EbZgWEu" },
-  { no:"234", slug:"caTSZAAV1BCP" },
-  { no:"235", slug:"cepwUGQkHqVQ" },
-  { no:"236", slug:"clwi4hb6kd5W" },
-  { no:"237", slug:"ckzKCB7EHMIL" },
-  { no:"238", slug:"cqsFDJATdIeT" },
-  { no:"239", slug:"ctkSEyS6oty5" },
-  { no:"240", slug:"cbMLm40ktQqy" },
-  { no:"241", slug:"chNCXDw52DZ2" },
-  { no:"242", slug:"cpaBJlArFcrc" },
-  { no:"243", slug:"cg3ObUBOo2mJ" },
-  { no:"244", slug:"crWiHIzHNRXx" },
-  { no:"245", slug:"cuy6qjnhLmJ0" }
-];
 
-const SHARED = { name:"【班级云库】广西农职大网络工程技术（本）2502班", slug:"ceMSyJ9Ww4NJ" };
-const ROOT   = { name:"【独立私人别墅】班级同学的独立权限文件夹", slug:"cdXOHoG80mkJ" };
 
 /* 班委分工：只写职务与职责，不存姓名与联系方式；负责人由班委在数组里补，对接先走班群 @职务。 */
-const OFFICERS = [
-  { role:"班长",     duty:"统筹班级日常事务，通知上传下达，对接辅导员与各班委", channel:"班群 @班长" },
-  { role:"副班长",   duty:"协助班长，分管专项事务，班长不在时代为联络",           channel:"班群 @副班长" },
-  { role:"学习委员", duty:"课程资料归集、作业收缴提醒、学习相关通知与答疑对接",     channel:"班群 @学委" },
-  { role:"生活委员", duty:"班费、物资采购与日常福利、同学生活事务对接",           channel:"班群 @生活委员" },
-  { role:"文体委员", duty:"文艺体育活动组织、赛事与班级活动协调",                 channel:"班群 @文体委员" },
-  { role:"宣传委员", duty:"通知公告排版、活动记录与稿件、对外宣传口径",           channel:"班群 @宣传委员" },
-  { role:"团支书",   duty:"团务事务、思想汇报、评优推优与团组织对接",             channel:"班群 @团支书" }
-];
 
-const PORTALS = [
-  { g:"校内业务系统", note:"需校园网或 VPN", items:[
-    { t:"智慧学工 · 学生端", u:"https://xgxtsudent.gxnzd.com.cn/Student/Page/StudentHome.html",
-      d:"学籍信息、资助申请、请假、评奖评优等学工业务", b:"需校内网", warn:true, n:"地址取自班级资料原文，若打不开请先核对域名拼写" },
-    { t:"资源访问控制系统", u:"https://vpn.gxnzd.com.cn/login",
-      d:"校外访问校内系统的统一认证入口，登录后按提示接入内网", b:"校外必走" },
-    { t:"SSL VPN 门户", u:"https://ssl.gxnzd.edu.cn/portal/#!/login",
-      d:"备用 SSL VPN 入口，主入口异常时改走这里", b:"校外备线" }
-  ]},
-  { g:"站点与文件仓库", note:"FTP 仅校园网可达", items:[
-    { t:"广西农业职业技术大学官网", u:"https://www.gxnzd.edu.cn/",
-      d:"校内新闻、通知公告、机构设置与联系方式", b:"公网可达" },
-    { t:"bgty 业务站点", u:"https://bgty.gxnzd.edu.cn/",
-      d:"资料中列出的校内子域名，原文未注明具体用途", b:"需校内网", warn:true },
-    { t:"FTP 仓库 · 主节点", u:"ftp://10.0.91.2",
-      d:"校内文件仓库，须用资源管理器或 FileZilla 访问", b:"FTP" },
-    { t:"FTP 仓库 · 备用节点", u:"ftp://10.0.91.200",
-      d:"主节点不通时的备用地址，同样限校园网", b:"FTP" }
-  ]}
-];
 
 /* 校内资源目录：抄自学校资源访问控制系统的「资源站点」页，共 23 项。
    带 … 的名称是原页面显示不全的截断，未做补全。 */
-const RESOURCES = [
-  { t:"统一身份认证",              h:"sso.gxnzd.com.cn",   c:"业务" },
-  { t:"教务系统",                  h:"jwxt.gxnzd.com.cn",  c:"业务" },
-  { t:"心理健康教育大数据…",        h:"xlzx.gxnzd.com.cn",  c:"业务" },
-  { t:"财务管理平台",              h:"cwc.gxnzd.com.cn",   c:"财务" },
-  { t:"中国共产党思想理论资源…",    h:"data.lilun.cn",      c:"图书" },
-  { t:"中国知网",                  h:"www.cnki.net",       c:"图书" },
-  { t:"百度文库",                  h:"eduai.baidu.com",    c:"图书" },
-  { t:"泛研科研项目数据库",        h:"www.funresearch.cn", c:"图书" },
-  { t:"高校图书馆考研阅览…",        h:"www.51yantu.cn",     c:"图书" },
-  { t:"中华数字书苑",              h:"www.apabi.com",      c:"图书" },
-  { t:"图书馆集群管理系统",        h:"172.16.4.8",         c:"图书" },
-  { t:"可知电子书",                h:"www.kededge.com",    c:"图书" },
-  { t:"行知电子书",                h:"172.16.4.15",        c:"图书" },
-  { t:"方正阿帕比数字资源…",        h:"172.16.4.28",        c:"图书" },
-  { t:"中文在线",                  h:"172.16.4.56",        c:"图书" },
-  { t:"新道财务数字化训赛…",        h:"10.0.6.39",          c:"实训" },
-  { t:"数字营销实训",              h:"172.16.5.70",        c:"实训" },
-  { t:"IMC 理实一体化课程",        h:"10.0.100.24",        c:"实训" },
-  { t:"跨境电商 B2C 沙盘",          h:"10.0.100.33",        c:"实训" },
-  { t:"互联网+国际贸易竞赛…",      h:"10.0.100.33",        c:"实训" },
-  { t:"理实一体化课程平台",        h:"172.16.5.70",        c:"实训" },
-  { t:"ICMT 市场营销综合实训",      h:"10.0.116.98",        c:"实训" },
-  { t:"数智沙盘世界",              h:"10.0.116.115",       c:"实训" }
-];
 
-const VPN_ENTRY = "https://vpn.gxnzd.com.cn/login";
 
 /* ==================== 状态 ==================== */
 const state = { q:"", sort:"no", cur:null, previewUrl:null };
@@ -2101,6 +3183,77 @@ const store = {
   set(k, v){ try { localStorage.setItem(k, v); } catch(e){} },
   del(k){ try { localStorage.removeItem(k); } catch(e){} }
 };
+
+/* ---- 本机存储键登记表 ----
+   状态边界写在这里：look = 外观，id = 身份与偏好，data = 数据与完成态。
+   新增键先在这里登记，别处不要再写字面量；导出/恢复只认这张表。
+   never 里的键永不导出：cl_ledger_token 是云端写回令牌，泄露等于把写权限交出去。 */
+const KEYS = {
+  look: {
+    accent: "cl_accent", bg: "cl_bg", font: "cl_font_scale", density: "cl_density", radius: "cl_radius"
+  },
+  id: {
+    access: "cl_access_v1", seat: "cl-seat-no", msgName: "cl_msg_name", ledgerToken: "cl_ledger_token",
+    aiBackend: "cl_ai_backend", aiCfg: "cl_ai_cfg_v1", aiChips: "cl_ai_chips_v1", aiEffort: "cl_ai_effort",
+    aiHistMax: "cl_ai_hist_max", aiOn: "cl_ai_on", aiPitch: "cl_ai_pitch", aiPref: "cl_ai_pref",
+    aiRate: "cl_ai_rate", aiSpeak: "cl_ai_speak", aiSys: "cl_ai_sys", aiTemp: "cl_ai_temp",
+    petEngine: "cl_pet_engine", petLines: "cl_pet_lines", petShape: "cl_pet_shape_v2",
+    voice: "dafeiyu:voice", voiceName: "dafeiyu:voice-name"
+  },
+  data: {
+    aiHist: "cl_ai_hist_v1", envBar: "cl_envbar_v1", handover: "cl_handover_v1", ledger: "cl_ledger_v1",
+    noticeDone: "cl_notice_done_v1", notify: "cl_notify", notifyFired: "cl_notify_fired_v1"
+  },
+  never: ["cl_ledger_token"]
+};
+function keyList(){
+  var out = [];
+  ["look", "id", "data"].forEach(function(g){
+    Object.keys(KEYS[g]).forEach(function(k){ out.push(KEYS[g][k]); });
+  });
+  return out;
+}
+/* 备份内容：只取登记表里的键，只取本机真有的值 */
+function backupDump(){
+  var d = { app: "班级云库", v: 1, at: new Date().toISOString(), keys: {} };
+  keyList().forEach(function(k){
+    if (KEYS.never.indexOf(k) >= 0) return;
+    var v = store.get(k);
+    if (v !== null) d.keys[k] = v;
+  });
+  return d;
+}
+function backupSave(){
+  var d = backupDump();
+  var name = "班级云库-本机备份-" + new Date().toISOString().slice(0, 10) + ".json";
+  var blob = new Blob([JSON.stringify(d, null, 2)], { type: "application/json" });
+  var url = URL.createObjectURL(blob), a = document.createElement("a");
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
+  return Object.keys(d.keys).length;
+}
+function backupApply(obj){
+  if (!obj || !obj.keys) throw new Error("不是本站的备份文件（缺少 keys）");
+  var allow = keyList(), n = 0, skipped = 0;
+  Object.keys(obj.keys).forEach(function(k){
+    if (KEYS.never.indexOf(k) >= 0) { skipped++; return; }   /* 用旧备份也倒不出令牌 */
+    if (allow.indexOf(k) < 0) { skipped++; return; }         /* 不认识的键不往存储里塞 */
+    store.set(k, obj.keys[k]); n++;
+  });
+  return { n: n, skipped: skipped };
+}
+/* 自检：脚本里出现的 cl_* / dafeiyu:* 存储键有没有漏登记（开发期用，控制台看）。
+   只认下划线式的键名；cl-xxx 这种连字符写法多半是自定义事件名或 CSS 类，不算存储键。 */
+function keysUnregistered(){
+  var known = keyList().concat(KEYS.never), txt = "";
+  Array.prototype.forEach.call(document.scripts, function(s){ txt += (s.textContent || "") + "\n"; });
+  var seen = {}, missing = [];
+  (txt.match(/(?:cl_[a-z0-9_-]+|dafeiyu:[a-z0-9_-]+)/gi) || []).forEach(function(k){ seen[k] = 1; });
+  Object.keys(seen).forEach(function(k){ if (known.indexOf(k) < 0) missing.push(k); });
+  return missing;
+}
+window.__BACKUP = { dump: backupDump, save: backupSave, apply: backupApply, keys: keyList, unregistered: keysUnregistered };
 const grid = document.getElementById("memberGrid");
 const patchbar = document.getElementById("patchbar");
 const drawer = document.getElementById("drawer");
@@ -2514,21 +3667,8 @@ function loadPreview(url){
 /* ==================== 资料库：三个 WPS 源库 ==================== */
 /* 条目状态字段（可省略，缺省有效）：st:"ok" 有效 / "verify" 待核实 / "dead" 已过期；
    alt 写失效或待核实时的去向、替代入口或核对渠道。口径由班委维护，不臆造失效。 */
-const RES_ST = {
-  ok:     { label:"",       cls:"" },
-  verify: { label:"待核实", cls:"verify" },
-  dead:   { label:"已过期", cls:"dead" }
-};
 function resSt(r){ return RES_ST[r.st] || RES_ST.ok; }
 
-const REPOS = [
-  { key:"study",  name:"专业学习资料",   slug:"cc8KmiqlrcMV", meta:"3 个文件夹 · 5 份文档",
-    note:"课程配套材料、专业软件与常用网络资源。" },
-  { key:"school", name:"学校相关的事宜", slug:"cpQ7FYtCJpAE", meta:"3 个文件夹 · 8 张图片",
-    note:"校内项目、作业收发与现场留痕。" },
-  { key:"share",  name:"共享社区",       slug:"ctjLDPYcTofa", meta:"2 个专栏 · 11 份作业 · 1 个教学动图",
-    note:"同学提交的作业与上传操作演示，由学委维护。" }
-];
 
 function renderRes(){
   const host = document.getElementById("resWrap");
@@ -2578,192 +3718,6 @@ function renderRes(){
 }
 
 /* ==================== 材料模板（骨架与要点，不写成稿） ==================== */
-const TEMPLATES = [
-  { id:"notice", title:"班级通知", use:"布置事项、时间地点与截止",
-    body:[
-      "【通知】〔事项标题〕",
-      "各位同学：",
-      "〔一句话说明是什么事、为什么要做〕。",
-      "一、〔事项一：时间 / 地点 / 对象〕",
-      "二、〔事项二：要做什么、交给谁、交到哪〕",
-      "三、〔截止时间与联系方式〕",
-      "请大家〔配合动作〕，有问题在班群里问。",
-      "",
-      "〔发布人 / 班委职务〕　〔日期〕"
-    ],
-    tips:[
-      "时间、地点、对象写全，截止时间单独成行；",
-      "口径与班群、学校通知保持一致，不另造说法；",
-      "正式通知以班委和学校官方发布为准。"
-    ],
-    sample:[
-      "【通知】关于收交本周实训报告的通知",
-      "各位同学：",
-      "本周课程实训报告需统一收齐后提交，请按下面要求完成。",
-      "一、提交内容：本周实训报告（纸质稿一份，电子稿交个人文件夹对应目录）。",
-      "二、提交方式：纸质稿于周三〔日期〕18:00 前交给学习委员；电子稿按共享库「专业学习资料」目录命名上传。",
-      "三、注意事项：报告写清姓名尾号与班级，未按时提交的请在班群说明原因。",
-      "如有疑问，在班群里联系学习委员。",
-      "",
-      "学习委员　〔日期〕"
-    ] },
-  { id:"news", title:"活动新闻稿", use:"活动结束后发班群、公众号或上报材料",
-    body:[
-      "〔活动名称〕顺利开展",
-      "",
-      "〔时间〕，〔主办 / 承办班级〕在〔地点〕开展了〔活动名称〕。〔一句话背景或目的〕。",
-      "活动现场，〔过程：环节一、环节二、参与情况〕。",
-      "〔亮点 / 成效：同学们的反应、收获或可核实的数据〕。",
-      "本次活动〔意义小结〕。后续〔下一步安排〕。",
-      "",
-      "（撰稿：〔姓名〕　审核：〔班委〕）"
-    ],
-    tips:[
-      "时间、地点、人物、事件齐全，先结论后过程；",
-      "成效写可核实的结果，不堆形容词；照片另附；",
-      "对外发布前由班委审核。"
-    ],
-    sample:[
-      "网络安全主题班会顺利开展",
-      "",
-      "11 月〔X〕日，网络工程技术（本）2502 班在〔教室〕开展了网络安全主题班会。本次班会围绕日常上网中的账号保护、信息识别与规范用网展开。",
-      "班会先由班委结合案例讲解常见的钓鱼链接、弱口令与个人信息泄露风险，随后同学们就自己遇到的可疑情况进行了交流。",
-      "本次班会帮助同学们理清了日常用网中需要注意的环节，也为后续班级信息安全提醒打下基础。后续将根据情况把相关资料补充到共享库。",
-      "",
-      "（撰稿：〔姓名〕　审核：〔班委〕）"
-    ] },
-  { id:"summary", title:"学期 / 活动总结", use:"学期末或活动后梳理情况、成效、不足与下一步",
-    body:[
-      "〔时段 / 活动〕总结",
-      "",
-      "一、基本情况：〔时段、范围、主要工作〕",
-      "二、完成情况：",
-      "1. 〔事项与结果〕",
-      "2. 〔事项与结果〕",
-      "三、成效与亮点：〔可量化的成果、反馈〕",
-      "四、存在的不足：〔如实写，不回避〕",
-      "五、下一步安排：〔后续打算〕",
-      "",
-      "〔撰写人 / 职务〕　〔日期〕"
-    ],
-    tips:[
-      "先列事实再评价，不足写具体、不空泛；",
-      "数据与事例能对应到共享库里的记录；",
-      "定稿后归档到共享库对应目录。"
-    ],
-    sample:[
-      "本学期学习委员工作总结",
-      "",
-      "一、基本情况：本学期负责班级课程作业与实训材料的收发、学习相关通知转达，并配合班委做好共享库资料归集。",
-      "二、完成情况：",
-      "1. 按课程节点收发作业与实训报告，登记提交情况并在班群提醒未交同学。",
-      "2. 维护共享库专业学习资料目录，整理课程配套材料与操作演示。",
-      "三、成效与亮点：作业提交提醒形成固定节点，共享库目录按课程分类，找材料更直接。",
-      "四、存在的不足：个别材料收集不够及时，部分资料归档口径还不统一；与同学的沟通有时只在群内留言，跟进不够细。",
-      "五、下一步安排：继续按节点提醒收交，补齐缺失资料的目录说明，配合班委完善共享库分类。",
-      "",
-      "学习委员　〔日期〕"
-    ] },
-  { id:"apply", title:"申请书 / 自荐材料", use:"评奖评优、竞选、项目申报等个人申请",
-    body:[
-      "申请书",
-      "",
-      "尊敬的〔评选组织 / 老师〕：",
-      "我是网络工程技术（本）2502 班〔姓名〕，学号后三位〔___〕。现申请〔奖项 / 职务 / 项目〕。",
-      "一、个人基本情况：〔学习、职务、主要经历〕",
-      "二、主要成绩与事迹：",
-      "1. 〔事迹 + 可核实的结果〕",
-      "2. 〔事迹 + 结果〕",
-      "三、申报理由：〔对照评选条件逐条说明〕",
-      "四、承诺与配合：〔材料真实、按要求补充〕",
-      "恳请审核。",
-      "",
-      "申请人：〔姓名〕　日期：〔___〕"
-    ],
-    tips:[
-      "对照评选条件逐条写，一条事迹对应一条结果；",
-      "事迹要可核实，不夸大、不虚构；",
-      "证书扫描件存进个人文件夹，按要求随材料附上。"
-    ],
-    sample:[
-      "申请书",
-      "",
-      "尊敬的评审老师：",
-      "我是网络工程技术（本）2502 班〔姓名〕，学号后三位〔___〕。现申请〔奖项名称〕。",
-      "一、个人基本情况：在校期间完成各门课程学习，担任〔班委职务 / 无〕，参与班级与专业相关活动。",
-      "二、主要成绩与事迹：",
-      "1. 学习方面：按要求完成课程作业与实训，相关材料存于个人文件夹。",
-      "2. 集体方面：参与〔活动 / 分工〕，承担〔具体事项〕。",
-      "三、申报理由：对照评选条件，在〔学习 / 纪律 / 服务集体〕方面符合申报要求，具体情况以可核实的材料为准。",
-      "四、承诺与配合：本人所填材料均真实，如有需要将按要求补充证明材料。",
-      "恳请审核。",
-      "",
-      "申请人：〔姓名〕　日期：〔___〕"
-    ] },
-  { id:"plan", title:"活动方案", use:"办班会、比赛、团建、志愿服务前的安排",
-    body:[
-      "〔活动名称〕方案",
-      "",
-      "一、活动目的：〔为什么办、想达到什么〕",
-      "二、时间地点：〔时间、地点 / 线上形式〕",
-      "三、参与对象：〔哪些人、预计人数〕",
-      "四、流程安排：",
-      "1. 〔环节、时长、负责人〕",
-      "2. 〔环节、时长、负责人〕",
-      "五、分工与物资：〔人员分工、物资清单、经费来源〕",
-      "六、注意事项：〔安全、签到、应急〕",
-      "七、收尾与归档：〔照片记录、总结、材料存放位置〕"
-    ],
-    tips:[
-      "分工落到具体的人，流程写清时长；",
-      "物资与经费单列，先确认来源再办；",
-      "活动后留照片和总结，按归档位置存回共享库。"
-    ],
-    sample:[
-      "班级网络技术分享小会方案",
-      "",
-      "一、活动目的：结合专业学习，让同学们交流常用工具与操作经验，互相补充学习资料。",
-      "二、时间地点：〔日期〕〔时段〕，〔教室 / 线上会议号〕。",
-      "三、参与对象：网络工程技术（本）2502 班全体同学，预计〔__〕人。",
-      "四、流程安排：",
-      "1. 开场与介绍（10 分钟，负责人：〔班委〕）。",
-      "2. 同学依次分享一个常用工具或操作要点（每人 5—8 分钟，负责人：〔主持人〕）。",
-      "3. 现场交流与答疑（15 分钟）。",
-      "五、分工与物资：主持与签到由〔__〕负责，记录拍照由〔__〕负责；物资仅需教室投影与纸笔，无额外经费支出。",
-      "六、注意事项：提前确认教室使用，签到留痕；分享内容不涉及敏感信息。",
-      "七、收尾与归档：照片与分享要点整理后存入共享库「学校相关的事宜」目录，活动后写简短总结。"
-    ] },
-  { id:"event-kit", title:"活动配套表", use:"方案之外的分工、物资、签到与收尾核对", outline:false,
-    body:[
-      "〔活动名称〕配套表",
-      "",
-      "一、人员分工",
-      "事项                负责人（职务 / 尾号）    对接事项",
-      "主持 / 开场",
-      "现场组织 / 签到",
-      "物资 / 场地",
-      "拍照 / 记录",
-      "收尾 / 归档",
-      "",
-      "二、物资清单",
-      "物资    数量    来源 / 借还    备注",
-      "",
-      "三、签到表表头（纸质或线下收集，姓名不上公开网页）",
-      "序号    学号后三位    姓名    到场时间    签名",
-      "",
-      "四、收尾核对",
-      "[ ] 物资清点归还，场地复原",
-      "[ ] 照片 / 记录归档到共享库对应目录",
-      "[ ] 费用 / 班费收支登记",
-      "[ ] 活动总结 / 新闻稿跟进",
-      "[ ] 未完成事项转交下一任或班委"
-    ],
-    tips:[
-      "分工落到具体人；签到姓名只在线下或纸质表填写，不进公开网页；",
-      "物资先确认来源与借还时间，费用单列；",
-      "收尾逐项打勾，材料按归档位置存回共享库。"
-    ] }
-];
 
 function tplOutlinePrompt(t){
   return "我要写一篇「" + t.title + "」。请按这类班级文书给我列一份提纲：分条写出结构顺序、每一部分要写什么和需要注意的要点；只列提纲和提示，先不要写成完整成稿，需要填的具体信息用〔〕占位留给我自己补。";
@@ -2795,10 +3749,6 @@ function renderTemplates(){
 
 /* ==================== 通知待办（静态条目，完成态存本机） ==================== */
 const NOTICE_KEY = "cl_notice_done_v1";
-const NOTICES = [
-  { id:"demo-1", title:"〔示例〕按时提交本周作业 / 实训报告", due:"", src:"班群通知", link:"#/res",
-    note:"占位条目，班委按实际通知替换；截止时间按 YYYY-MM-DD 填，留空表示时间待定。" }
-];
 
 function noticeDoneMap(){
   try { return JSON.parse(store.get(NOTICE_KEY) || "{}") || {}; } catch(e){ return {}; }
@@ -2814,7 +3764,6 @@ function noticeState(n, done){
   if (diff <= 3) return "near";
   return "todo";
 }
-const NOTICE_STATE = { todo:"待办", near:"临近", overdue:"已过期", done:"已办" };
 
 function renderNotice(){
   var host = document.getElementById("noticeList");
@@ -2914,38 +3863,6 @@ function escHtml(s){
   });
 }
 const LEDGER_KEY = "cl_ledger_v1";
-const LEDGER_TPLS = [
-  { id:"roster", title:"名单收集表", use:"统计人数、分组与必要联系方式；姓名只在线下表单填",
-    body:[
-      "序号  学号后三位  姓名  联系方式  分组 / 备注",
-      "",
-      "（姓名、联系方式不录入公开网页；本表线下填写后归入共享库）"
-    ],
-    tips:[
-      "进网页台账的只留学号后三位；",
-      "联系方式按最小必要收集，不在公开页留存。"
-    ] },
-  { id:"receipt", title:"回执登记表", use:"通知签收、材料回收、确认到会",
-    body:[
-      "序号  学号后三位  事项  回执状态  时间  备注",
-      "",
-      "回执状态：已交 / 未交 / 补交"
-    ],
-    tips:[
-      "按事项逐人登记，未交的在台账单独标记；",
-      "正式回执以纸质表或官方收集表为准。"
-    ] },
-  { id:"info", title:"信息汇总表", use:"统计特长、住宿、籍贯等办这件事必需的信息",
-    body:[
-      "序号  学号后三位  字段一  字段二  备注",
-      "",
-      "字段按实际收集项确定，不填与事项无关的隐私"
-    ],
-    tips:[
-      "只收办这件事必需的字段；",
-      "敏感信息不进公开网页。"
-    ] }
-];
 const LEDGER_STATE = { todo:"待办", doing:"进行", done:"完成" };
 const LEDGER_NEXT = { todo:"doing", doing:"done", done:"todo" };
 
@@ -3143,19 +4060,6 @@ cloudLedgerPull();
 
 /* ==================== 档案目录与换届交接清单 ==================== */
 const HANDOVER_KEY = "cl_handover_v1";
-const ARCHIVE_DIRS = [
-  { cat:"学期材料", name:"每学期通知、总结、评优推优材料", loc:"共享库 · 学期文件夹", owner:"学委 / 团支书", status:"持续归档" },
-  { cat:"活动记录", name:"活动方案、新闻稿、照片与配套表", loc:"共享库 · 活动文件夹", owner:"宣传 / 文体委员", status:"持续归档" },
-  { cat:"学习资料", name:"课程资料、题库、实训成果", loc:"共享库 · 专业学习库", owner:"学委", status:"持续补全" },
-  { cat:"个人材料", name:"证书扫描件、个人申报材料", loc:"个人 WPS 文件夹", owner:"本人", status:"本人维护" }
-];
-const HANDOVER = [
-  { id:"repo",    item:"班级共享库与成员文件夹", loc:"WPS 共享库与成员索引", owner:"学委", note:"交接管理员权限，核对 45 格目录齐全" },
-  { id:"site",    item:"门户页面与代码仓库", loc:"GitHub Pages 仓库 class-cloud-2502", owner:"技术维护（学委）", note:"交接仓库权限与部署方式，步骤看部署维护页" },
-  { id:"records", item:"通知与台账记录", loc:"台账导出 JSON + 共享库归档", owner:"对应班委", note:"换届前导出台账与历史通知归入档案目录" },
-  { id:"account", item:"账号与凭证", loc:"线下 / 官方渠道交接", owner:"对应班委", note:"门户网页不存密码；账号归属逐项写明持有人" },
-  { id:"leftover",item:"遗留待办", loc:"按交接清单逐条列出", owner:"下一任班委", note:"未完成事项、在途材料、待补的人员分工" }
-];
 
 function readLocalHandover(){
   try { return JSON.parse(store.get(HANDOVER_KEY) || "{}") || {}; } catch(e){ return {}; }
@@ -3263,7 +4167,7 @@ cloudHandoverPull();
   const ALIGN_EVERY = 5; // 每 5 轮增量后全量对齐一次，剔除已删消息
   let timer = null;
 
-  try { nameEl.value = localStorage.getItem(NAME_KEY) || ""; } catch(e){}
+  try { nameEl.value = store.get(NAME_KEY) || ""; } catch(e){}
 
   function msgTime(at){
     const d = new Date(Number(at));
@@ -3341,7 +4245,7 @@ cloudHandoverPull();
     if (!content) { textEl.focus(); return; }
     const name = nameEl.value.trim();
     sending = true; sendBtn.disabled = true;
-    try { localStorage.setItem(NAME_KEY, name); } catch(e){}
+    try { store.set(NAME_KEY, name); } catch(e){}
     textEl.value = "";
     try {
       const r = await fetch(LEDGER_API + "/messages", {
@@ -3563,13 +4467,13 @@ function route(){
   var note = document.getElementById("homeNoNote");
   if (!q) return;
 
-  function recall(){ try { return localStorage.getItem(KEY) || ""; } catch(e){ return ""; } }
-  function save(no){ try { localStorage.setItem(KEY, no); } catch(e){} }
+  function recall(){ try { return store.get(KEY) || ""; } catch(e){ return ""; } }
+  function save(no){ try { store.set(KEY, no); } catch(e){} }
   function fit(no){
     for (var i = 0; i < MEMBERS.length; i++) if (MEMBERS[i].no === no) return i;
     return -1;
   }
-  function paint(){
+  function paintSeatCard(){
     if (!inp || !btn || !note) return;
     var no = recall();
     if (no) {
@@ -3591,7 +4495,7 @@ function route(){
       if (note) note.textContent = "名册里没有 " + no + " 这一格。学号带字母的去「成员索引」按序号找。";
       return;
     }
-    save(no); paint();
+    save(no); paintSeatCard();
     openUrl(urlOf(MEMBERS[i].slug));
   }
 
@@ -3604,7 +4508,7 @@ function route(){
   });
   if (btn) btn.addEventListener("click", act);
   if (inp) inp.addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); act(); } });
-  paint();
+  paintSeatCard();
 })();
 
 /* ==================== 事件绑定 ==================== */
@@ -3769,69 +4673,8 @@ document.getElementById("lockBtn").onclick = () => {
 };
 
 /* ==================== 高级功能 ==================== */
-const AI_SERVICES = [
-  { n:"Google Gemini", d:"免费额度，对话与图片生成，官方有 OpenAI 兼容层", u:"https://aistudio.google.com/apikey", b:"https://generativelanguage.googleapis.com/v1beta/openai", m:"gemini-2.0-flash" },
-  { n:"Groq", d:"免费额度，响应速度最快，主打对话", u:"https://console.groq.com/keys", b:"https://api.groq.com/openai/v1", m:"llama-3.1-8b-instant" },
-  { n:"OpenRouter", d:"聚合多家模型，含免费模型，适合试手", u:"https://openrouter.ai/keys", b:"https://openrouter.ai/api/v1", m:"openai/gpt-4o-mini" },
-  { n:"硅基流动 SiliconFlow", d:"国内可直连，注册送额度，对话与生图都有", u:"https://cloud.siliconflow.cn/account/ak", b:"https://api.siliconflow.cn/v1", m:"Qwen/Qwen2.5-7B-Instruct" },
-  { n:"智谱 GLM", d:"国内，有免费模型，含图片生成", u:"https://open.bigmodel.cn/usercenter/apikeys", b:"https://open.bigmodel.cn/api/paas/v4", m:"glm-4-flash" },
-  { n:"ModelScope 魔搭", d:"国内免费额度，图与视频模型较多", u:"https://modelscope.cn/my/myaccesstoken", b:"" },
-  { n:"Hugging Face", d:"Inference API，免费额度较小", u:"https://huggingface.co/settings/tokens", b:"" },
-  { n:"Cloudflare Workers AI", d:"每天免费额度，需开通 Workers", u:"https://dash.cloudflare.com/", b:"" }
-];
 
-const AI_GROUPS = ["对话", "图像生成", "视频 / 数字人", "音频 / 音乐", "编程开发", "办公 / 智能体", "对比 / 开源"];
 
-const AI_SITES = [
-  { g:"对话", n:"豆包",        t:"免登录", u:"https://www.doubao.com/chat/",             d:"对话、写作、看图；不登录也有基础额度" },
-  { g:"对话", n:"DeepSeek",    t:"要登录", u:"https://chat.deepseek.com/",               d:"对话、代码、推理；免费" },
-  { g:"对话", n:"Kimi",        t:"要登录", u:"https://kimi.moonshot.cn/",                d:"长文档、PDF 直接丢进去问" },
-  { g:"对话", n:"通义千问",    t:"要登录", u:"https://tongyi.aliyun.com/qianwen/",       d:"对话、翻译；更多里藏着免费视频生成" },
-  { g:"对话", n:"腾讯元宝",    t:"要登录", u:"https://yuanbao.tencent.com/chat/",        d:"对话；可接微信文件" },
-  { g:"对话", n:"智谱清言",    t:"要登录", u:"https://chatglm.cn/main/alltoolsdetail",   d:"对话、翻译、画图" },
-
-  { g:"图像生成", n:"即梦 AI",   t:"要登录", u:"https://jimeng.jianying.com/ai-tool/home", d:"生图、生视频；每天送 66 积分" },
-  { g:"图像生成", n:"通义万相",  t:"要登录", u:"https://tongyi.aliyun.com/wanxiang/",     d:"生图、生视频；免费" },
-  { g:"图像生成", n:"LiblibAI",  t:"要登录", u:"https://www.liblib.art/",                 d:"生图，模型多；有免费额度" },
-  { g:"图像生成", n:"ZSky AI",   t:"免登录", u:"https://zsky.ai/",                        d:"图 + 视频带配音；免费版有水印" },
-  { g:"图像生成", n:"Perchance", t:"免登录", u:"https://perchance.org/",                  d:"免注册即用；分辨率约 1024" },
-  { g:"图像生成", n:"Free.ai",   t:"免登录", u:"https://free.ai/",                        d:"400+ 工具合集：对话、图、视频、TTS" },
-
-  { g:"视频 / 数字人", n:"可灵 AI",     t:"要登录", u:"https://app.klingai.com/cn/",       d:"生视频，可到 2 分钟；每日免费积分" },
-  { g:"视频 / 数字人", n:"海螺 AI",     t:"要登录", u:"https://hailuoai.video/",            d:"生视频；免费额度" },
-  { g:"视频 / 数字人", n:"Pavo（Agnes）", t:"免登录", u:"https://app.pavo-ai.work/",        d:"一句话成片；Flash 模型不耗积分，免登录可试" },
-  { g:"视频 / 数字人", n:"MakeFun AI",  t:"免登录", u:"https://makefun.ai/app/zh",          d:"图生视频、数字人、换脸、语音克隆；免费版 720p 带水印" },
-  { g:"视频 / 数字人", n:"腾讯混元",    t:"要登录", u:"https://hunyuan.tencent.com/",       d:"文生图、图生视频、数字人、3D；全部免费" },
-  { g:"视频 / 数字人", n:"飞影数字人",  t:"要登录", u:"https://hifly.cc/home",              d:"数字人口播，照片一句话生成；可免费用" },
-  { g:"视频 / 数字人", n:"剪映",        t:"要登录", u:"https://www.jianying.com/",          d:"内置数字人、字幕、剪辑；个人用免费" },
-
-  { g:"音频 / 音乐", n:"Fish Audio",  t:"要登录", u:"https://fish.audio/",                  d:"TTS、声音克隆、音色定制；有免费额度" },
-  { g:"音频 / 音乐", n:"CosyVoice",   t:"免登录", u:"https://github.com/FunAudioLLM/CosyVoice", d:"阿里开源语音合成；多语言多方言、跨语言克隆、流式；可本地跑，永久免费" },
-  { g:"音频 / 音乐", n:"Kokoro Web",  t:"免登录", u:"https://huggingface.co/spaces/Xenova/kokoro-web", d:"浏览器本地朗读（WASM/WebGPU）；无克隆，英文为主，免装后端" },
-  { g:"音频 / 音乐", n:"Piper",       t:"免登录", u:"https://github.com/rhasspy/piper",       d:"开源离线朗读，WASM 可在浏览器跑；24 语言，无克隆" },
-
-  { g:"编程开发", n:"Trae",        t:"要登录", u:"https://www.trae.ai/",                     d:"免费 AI IDE，内置模型不用自己配" },
-  { g:"编程开发", n:"Gemini CLI",  t:"免登录", u:"https://github.com/google-gemini/gemini-cli", d:"终端里的 AI 编程 Agent，免费额度" },
-  { g:"编程开发", n:"Codex CLI",   t:"免登录", u:"https://github.com/openai/codex",          d:"OpenAI 的终端 Agent，免费计划有限量" },
-  { g:"编程开发", n:"Cline",       t:"免登录", u:"https://cline.bot/",                       d:"VS Code 插件，可接免费模型" },
-  { g:"编程开发", n:"Kilo Code",   t:"免登录", u:"https://kilocode.ai/",                      d:"IDE 里的 Agent，提供多种免费模型" },
-  { g:"编程开发", n:"Replit",      t:"要登录", u:"https://replit.com/",                      d:"浏览器里直接写和跑，免费模式够用" },
-  { g:"编程开发", n:"Crush",       t:"免登录", u:"https://github.com/charmbracelet/crush",    d:"终端体验好的开源 Coding Agent" },
-
-  { g:"办公 / 智能体", n:"QwenWork",  t:"要登录", u:"https://qwenwork.cn/",                   d:"千问办公：文档、表格、PPT；注册送 2000 积分" },
-  { g:"办公 / 智能体", n:"Genspark",  t:"要登录", u:"https://www.genspark.ai/",               d:"智能体式办公，能直接出报告和页面" },
-  { g:"办公 / 智能体", n:"阶跃 AI",   t:"要登录", u:"https://stepfun.com/",                  d:"桌面伙伴，可调 Excel、飞书等工具" },
-
-  { g:"对比 / 开源", n:"LMArena",       t:"免登录", u:"https://lmarena.ai/",                  d:"40+ 模型同题对比，每天有限次" },
-  { g:"对比 / 开源", n:"Hugging Face",  t:"免登录", u:"https://huggingface.co/spaces",        d:"各家开源模型的在线试用，不用部署" },
-  { g:"对比 / 开源", n:"Wan2GP",        t:"免登录", u:"https://github.com/deepbeepmeep/Wan2GP", d:"开源本地跑视频/图/音频，免费但吃显卡" },
-  { g:"对比 / 开源", n:"GPT-SoVITS",    t:"免登录", u:"https://github.com/RVC-Boss/GPT-SoVITS",  d:"零样本克隆 + 少样本微调；中英日韩粤语；另带分离/切分/ASR；需本地后端 GPU" },
-  { g:"对比 / 开源", n:"ChatTTS",       t:"免登录", u:"https://github.com/2noise/ChatTTS",        d:"对话式合成，多说话人、笑声停顿控制；采样音色非克隆；需本地后端" },
-  { g:"对比 / 开源", n:"Qwen3-TTS",     t:"免登录", u:"https://github.com/QwenLM/Qwen3-TTS",      d:"3 秒克隆、自然语言设计音色、流式；开源需本地后端，也有云端 API" },
-  { g:"对比 / 开源", n:"Voice-Pro",     t:"免登录", u:"https://github.com/abus-aikorea/voice-pro", d:"音视频全链路：下载→分离→识别→翻译→克隆配音→合成；本地 GPU 自托管" },
-  { g:"对比 / 开源", n:"Soundbox",      t:"免登录", u:"https://github.com/HamSanders/soundbox",   d:"音效/带歌词音乐/TTS/克隆；本地 GPU，桌面应用 + API + MCP" },
-  { g:"对比 / 开源", n:"Voicebox",      t:"免登录", u:"https://github.com/jamiepine/voicebox",     d:"克隆 + 23 语言多引擎 TTS + 全局听写；本地桌面应用" }
-];
 
 
 const AI_KEY = "cl_ai_cfg_v1";
@@ -4722,6 +5565,39 @@ renderPatch();
 initPlus();
 initGate();
 route();
+
+(function(){
+  function init(){
+    var bs = document.getElementById("setBackupSave");
+    var bl = document.getElementById("setBackupLoad");
+    var bf = document.getElementById("setBackupFile");
+    var bo = document.getElementById("setBackupOut");
+    if (!bs || !bl || !bf) return;
+    bs.addEventListener("click", function(){
+      try { var n = backupSave(); if (bo) bo.textContent = "已导出 " + n + " 项，见浏览器下载。"; }
+      catch (e) { if (bo) bo.textContent = "导出失败：" + e.message; }
+    });
+    bl.addEventListener("click", function(){ bf.click(); });
+    bf.addEventListener("change", function(){
+      var f = bf.files && bf.files[0]; if (!f) return;
+      var fr = new FileReader();
+      fr.onload = function(){
+        try {
+          var r = backupApply(JSON.parse(fr.result));
+          if (bo) bo.textContent = "已恢复 " + r.n + " 项" + (r.skipped ? "，跳过 " + r.skipped + " 项（令牌或未知键）" : "") + "；刷新页面后生效。";
+          if (typeof toast === "function") toast("已恢复 " + r.n + " 项，刷新后生效");
+        } catch (e) {
+          if (bo) bo.textContent = "恢复失败：" + e.message;
+          if (typeof toast === "function") toast("恢复失败：" + e.message);
+        }
+        bf.value = "";
+      };
+      fr.readAsText(f);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
 </script>
 
 <!-- ===== 浏览器窗口（模拟）：资料库 / 班级云库的预览都用它 ===== -->
@@ -4815,8 +5691,8 @@ route();
   const FORCE_ENV = /[?&]env=(1|demo)/.test(location.search);   /* 电脑上想看效果：地址后加 ?env=1 */
   let promptEvt = null;
 
-  function remember(v){ try { localStorage.setItem(KEY, v); } catch (e) {} }
-  function recalled(){ try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function remember(v){ try { store.set(KEY, v); } catch (e) {} }
+  function recalled(){ try { return store.get(KEY); } catch (e) { return null; } }
 
   function show(t, btnText, fn){
     txt.textContent = t;
@@ -4831,7 +5707,7 @@ route();
   window.addEventListener("beforeinstallprompt", function(e){
     e.preventDefault();
     promptEvt = e;
-    paint();
+    paintEnvBar();
   });
   window.addEventListener("appinstalled", function(){
     promptEvt = null;
@@ -4839,7 +5715,7 @@ route();
     setTimeout(hide, 2600);
   });
 
-  function paint(){
+  function paintEnvBar(){
     if (!bar) return;
     if (document.documentElement.classList.contains("is-embed")) { hide(); return; }
 
@@ -4870,9 +5746,9 @@ route();
     show("电脑上装成应用：浏览器右上角菜单 ⋮（Edge 为 ⋯）→ 「安装此网站 / 应用」或「创建快捷方式」，勾选「作为窗口打开」。", null, null);
   }
 
-  window.__paintEnv = paint;   /* 自测入口，不影响正常流程 */
-  paint();
-  setTimeout(paint, 1200);
+  window.__paintEnv = paintEnvBar;   /* 自测入口，不影响正常流程 */
+  paintEnvBar();
+  setTimeout(paintEnvBar, 1200);
 
   /* 离线壳：只在 https（或本机调试）下、且不是被嵌进 iframe 时注册 */
   const host = location.hostname;
@@ -5026,6 +5902,19 @@ route();
         <span class="set-note">改坏了清空对应框就回到默认。</span>
       </details>
     </section>
+    <section class="set-sec">
+      <h4>本机数据与备份</h4>
+      <div class="set-row">
+        <span class="set-label">换电脑、换浏览器，或改坏了想退回上一版：导出一份，再在新设备上恢复即可。只含这台设备上的设置与数据；云端写回令牌永不导出。</span>
+      </div>
+      <div class="set-row" style="flex-wrap:wrap;gap:8px;margin-top:8px">
+        <button class="btn btn-sm" id="setBackupSave" type="button">导出全部本机数据</button>
+        <button class="btn btn-sm ghost" id="setBackupLoad" type="button">从备份恢复</button>
+        <input id="setBackupFile" type="file" accept="application/json,.json" hidden>
+      </div>
+      <span class="set-note" id="setBackupOut">备份是一份 JSON：外观、身份与偏好、台账与完成态都在里面。</span>
+    </section>
+
     <section class="set-sec">
       <h4>台账与归档云端</h4>
       <div class="set-api on">
@@ -5329,7 +6218,7 @@ route();
     if (what === "back") {
       if (typeof window.__PET_SWITCH !== "function") { bubble("这页的宠物模块没加载，叫不出来。", false); return; }
       var last = null;
-      try { last = localStorage.getItem("cl_pet_shape_v2"); } catch (e) {}
+      try { last = store.get("cl_pet_shape_v2"); } catch (e) {}
       bubble("叫出来了：" + window.__PET_SWITCH(arg || last || "dafeiyu") + "。", false);
       return;
     }
@@ -5676,8 +6565,8 @@ route();
   /* 新 HTTP（Web）函数的 SSE 流式地址；函数部署并挂好路径后填这里。留空则沿用旧事件函数整段返回，行为不变 */
   var AI_BACKEND_STREAM = "https://class-cloud-d0gpmd6vg58eab7aa.service.tcloudbase.com/proxy2/chat";
   var aiOn = false;
-  try { aiOn = localStorage.getItem("cl_ai_on") === "1"; } catch (e) {}
-  function saveOn(v){ try { localStorage.setItem("cl_ai_on", v ? "1" : "0"); } catch (e) {} }
+  try { aiOn = store.get("cl_ai_on") === "1"; } catch (e) {}
+  function saveOn(v){ try { store.set("cl_ai_on", v ? "1" : "0"); } catch (e) {} }
   var netBtn = document.getElementById("botNet");
   var botSub = document.getElementById("botSub");
   /* 对外暴露助手状态：桌宠角标据此显示在线 / 忙碌 / 离线；只读数，不在这里接定时调用 */
@@ -5749,7 +6638,7 @@ route();
   function askCloud(q, wait){
     /* 偏好厂商与回答强度存在本机；云端旧代码不认这两个字段时会忽略，不影响兜底 */
     var pref = "", effort = "medium";
-    try { pref = localStorage.getItem("cl_ai_pref") || ""; effort = localStorage.getItem("cl_ai_effort") || "medium"; } catch (e) {}
+    try { pref = store.get("cl_ai_pref") || ""; effort = store.get("cl_ai_effort") || "medium"; } catch (e) {}
     var payload = {
       messages: [
         { role: "system", content: sysPrompt() }
@@ -5904,16 +6793,17 @@ route();
   var scrim = $("setScrim"), modal = $("setModal"), closeBtn = $("setClose");
   if (!modal) return;
 
-  function open(){ modal.classList.add("on"); scrim.classList.add("on"); paintAll(); }
-  function close(){ modal.classList.remove("on"); scrim.classList.remove("on"); }
-  window.__SETTINGS_OPEN = open;
-  closeBtn.addEventListener("click", close);
-  scrim.addEventListener("click", close);
-  document.addEventListener("keydown", function(e){ if (e.key === "Escape") close(); });
+  function openSettings(){ modal.classList.add("on"); scrim.classList.add("on"); paintAll(); }
+  function closeSettings(){ modal.classList.remove("on"); scrim.classList.remove("on"); }
+  window.__SETTINGS_OPEN = openSettings;
+  closeBtn.addEventListener("click", closeSettings);
+  scrim.addEventListener("click", closeSettings);
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeSettings(); });
 
   /* ---- 外观：强调色预设 + 自定义取色，写本机，开机即套 ---- */
   var accentBox = $("setAccent"), accentCustom = $("setAccentCustom");
   function applyAccent(v){
+    if (window.__APPLY_LOOK) return window.__APPLY_LOOK("cl_accent", v);
     var ac = window.__ACCENT_RESOLVE ? window.__ACCENT_RESOLVE(v) : null;
     if (!ac) return;
     var r = document.documentElement.style;
@@ -5946,7 +6836,8 @@ route();
 
   /* ---- 外观：字号档位，三档缩放，写本机 ---- */
   var fsBox = $("setFontScale");
-  var FS = { small:"0.92", normal:"1", large:"1.09" };
+  function applyLook(k, v){ if (window.__APPLY_LOOK) window.__APPLY_LOOK(k, v); }
+  var FS = window.__LOOK_FS || { small:"0.92", normal:"1", large:"1.09" };
   function paintFont(){
     var cur = store.get("cl_font_scale") || "normal";
     if (!fsBox) return;
@@ -5959,7 +6850,7 @@ route();
   if (fsBox) fsBox.addEventListener("click", function(e){
     var b = e.target.closest("[data-fs]"); if (!b) return;
     store.set("cl_font_scale", b.dataset.fs);
-    document.documentElement.style.zoom = FS[b.dataset.fs] || "1";
+    applyLook("cl_font_scale", b.dataset.fs);
     paintFont();
   });
   paintFont();
@@ -5967,6 +6858,7 @@ route();
   /* ---- 外观：卡片密度两档（舒适 / 紧凑），写本机，开机即套 ---- */
   var denBox = $("setDensity");
   function applyDensity(v){
+    if (window.__APPLY_LOOK) return window.__APPLY_LOOK("cl_density", v);
     document.documentElement.dataset.density = v === "compact" ? "compact" : "comfort";
   }
   function paintDensity(){
@@ -5989,6 +6881,7 @@ route();
   /* ---- 外观：圆角档位三档（紧凑 / 标准 / 圆润），写本机，开机即套 ---- */
   var radBox = $("setRadius");
   function applyRadius(v){
+    if (window.__APPLY_LOOK) return window.__APPLY_LOOK("cl_radius", v);
     document.documentElement.dataset.radius = (v === "sharp" || v === "round") ? v : "standard";
   }
   function paintRadius(){
@@ -6011,6 +6904,7 @@ route();
   /* ---- 外观：整站底色三档，写本机，开机即套 ---- */
   var bgBox = $("setBgTone");
   function applyBg(v){
+    if (window.__APPLY_LOOK) return window.__APPLY_LOOK("cl_bg", v);
     var bg = window.__BG_RESOLVE ? window.__BG_RESOLVE(v) : null;
     if (!bg) return;
     var r = document.documentElement.style;
@@ -6469,6 +7363,7 @@ route();
 
   /* ---- 桌宠语音开关：同一个 localStorage 键，再点原生菜单按钮同步正在跑的实例 ---- */
   function petHosts(){
+    if (window.__PET_HOSTS) return window.__PET_HOSTS();
     return Array.prototype.slice.call(document.querySelectorAll("div")).filter(function(d){
       return d.shadowRoot && (d.shadowRoot.querySelector(".dfy-menu") || d.shadowRoot.querySelector("img.pet"));
     });
@@ -6555,7 +7450,7 @@ route();
     ];
   }
   function parsePetLines(){
-    var raw = ""; try { raw = localStorage.getItem("cl_pet_lines") || ""; } catch (e) {}
+    var raw = ""; try { raw = store.get("cl_pet_lines") || ""; } catch (e) {}
     var arr = raw.split(/\n+/).map(function(s){ return s.trim(); }).filter(Boolean);
     return arr.length ? arr : defaultLines();
   }
@@ -6782,7 +7677,7 @@ route();
       if (dyHost) dyHost.style.display = "";
       if (dy && dy.setVoice) { try { dy.setVoice(store.get("dafeiyu:voice") !== "0"); } catch (e) {} }
       window.__PET = dy;
-      try { localStorage.setItem(SHAPE_KEY, "dafeiyu"); } catch (e) {}
+      try { store.set(SHAPE_KEY, "dafeiyu"); } catch (e) {}
       return "大肥鱼";
     }
     name = shapeName(id);
@@ -6795,7 +7690,7 @@ route();
     if (img) { try { img.destroy(); } catch (e) {} img = null; }
     img = mountImage(id);
     window.__PET = img;
-    try { localStorage.setItem(SHAPE_KEY, id); } catch (e) {}
+    try { store.set(SHAPE_KEY, id); } catch (e) {}
     return name;
   };
 
@@ -6970,6 +7865,7 @@ route();
     }
     return out;
   }
+  window.__PET_HOSTS = petHosts;   /* 唯一实现：设置框与对话面板都调这里 */
 
   new MutationObserver(function(){
     var open = !panel.classList.contains("off");
@@ -7076,10 +7972,10 @@ route();
       txt  = document.getElementById("botText");
   if (!plus || !menu || !txt) return;
 
-  function close(){ menu.classList.remove("on"); plus.classList.remove("on"); }
-  function open(){ menu.classList.add("on"); plus.classList.add("on"); }
+  function closePlusMenu(){ menu.classList.remove("on"); plus.classList.remove("on"); }
+  function openPlusMenu(){ menu.classList.add("on"); plus.classList.add("on"); }
   function put(s){
-    txt.value = s; close(); txt.focus();
+    txt.value = s; closePlusMenu(); txt.focus();
     try { txt.setSelectionRange(s.length, s.length); } catch (e) {}
   }
   function row(icon, label, note, fn){
@@ -7100,14 +7996,14 @@ route();
   function pageMain(){
     menu.innerHTML = "";
     menu.appendChild(row("⬆", "上传文件或图片", "", function(){ file.click(); }));
-    menu.appendChild(row("☁", "选择云盘文件", "资料库", function(){ close(); location.hash = "#/res"; }));
+    menu.appendChild(row("☁", "选择云盘文件", "资料库", function(){ closePlusMenu(); location.hash = "#/res"; }));
     menu.appendChild(row("✦", "技能", "", pageSkills));
     menu.appendChild(row("◈", "插件", "", pagePlugins));
     menu.appendChild(sep());
     menu.appendChild(row("◎", "目标", "一句话说清要点", function(){ put("这次我想做："); }));
     menu.appendChild(row("☰", "计划", "先拆步骤再动手", function(){ put("先列步骤，再一步步做。"); }));
     menu.appendChild(sep());
-    menu.appendChild(row("⚙", "设置", "后端 / 音色 / 桌宠", function(){ close(); if (window.__SETTINGS_OPEN) window.__SETTINGS_OPEN(); }));
+    menu.appendChild(row("⚙", "设置", "后端 / 音色 / 桌宠", function(){ closePlusMenu(); if (window.__SETTINGS_OPEN) window.__SETTINGS_OPEN(); }));
   }
 
   function pageSkills(){
@@ -7125,26 +8021,26 @@ route();
   function pagePlugins(){
     menu.innerHTML = "";
     menu.appendChild(head("插件：都是这页本来就会做的事"));
-    menu.appendChild(row("▤", "打开预览窗口", "WPS 文档直接看", function(){ close(); clickBtn("预览"); }));
+    menu.appendChild(row("▤", "打开预览窗口", "WPS 文档直接看", function(){ closePlusMenu(); clickBtn("预览"); }));
     menu.appendChild(row("🐟", "大肥鱼的功能条", "喂食 / 下棋 / 睡觉", function(){
-      close();
+      closePlusMenu();
       if (window.__PET_BAR) window.__PET_BAR(true);
       else if (window.toast) toast("桌宠还没挂上，等两秒再点");
     }));
-    menu.appendChild(row("🐟", "把桌宠收起来", "", function(){ close(); if (window.__PET_HIDE) window.__PET_HIDE(); }));
+    menu.appendChild(row("🐟", "把桌宠收起来", "", function(){ closePlusMenu(); if (window.__PET_HIDE) window.__PET_HIDE(); }));
     menu.appendChild(row("↺", "叫桌宠出来", "", function(){
-      close();
-      var id = null; try { id = localStorage.getItem("cl_pet_shape_v2"); } catch (e) {}
+      closePlusMenu();
+      var id = null; try { id = store.get("cl_pet_shape_v2"); } catch (e) {}
       if (window.__PET_SWITCH) window.__PET_SWITCH(id || "dafeiyu");
     }));
     menu.appendChild(row("⇄", "换端怎么看", "电脑版 / 手机版", function(){
-      close(); location.hash = "#/main";
+      closePlusMenu(); location.hash = "#/main";
       if (clickBtn("预览")) setTimeout(function(){ var d = document.getElementById("brwDevSwap"); if (d) d.click(); }, 900);
     }));
-    menu.appendChild(row("▦", "整页索引", "一页看全", function(){ close(); location.href = "ref-index.html"; }));
-    menu.appendChild(row("⇩", "导出对话记录", "本机 JSON", function(){ close(); if (window.__EXPORT_HIST) window.__EXPORT_HIST(); }));
+    menu.appendChild(row("▦", "整页索引", "一页看全", function(){ closePlusMenu(); location.href = "ref-index.html"; }));
+    menu.appendChild(row("⇩", "导出对话记录", "本机 JSON", function(){ closePlusMenu(); if (window.__EXPORT_HIST) window.__EXPORT_HIST(); }));
     menu.appendChild(row("⌫", "清空这段对话", "", function(){
-      if (window.__CLEAR_HIST) window.__CLEAR_HIST(); else { var b = document.getElementById("botBody"); if (b) b.innerHTML = ""; } close();
+      if (window.__CLEAR_HIST) window.__CLEAR_HIST(); else { var b = document.getElementById("botBody"); if (b) b.innerHTML = ""; } closePlusMenu();
     }));
     menu.appendChild(sep());
     menu.appendChild(row("←", "返回", "", function(){ pageMain(); }));
@@ -7152,17 +8048,17 @@ route();
 
   plus.addEventListener("click", function(e){
     e.stopPropagation();
-    if (menu.classList.contains("on")) close(); else { pageMain(); open(); }
+    if (menu.classList.contains("on")) closePlusMenu(); else { pageMain(); openPlusMenu(); }
   });
   menu.addEventListener("click", function(e){ e.stopPropagation(); });
-  document.addEventListener("click", function(){ if (menu.classList.contains("on")) close(); });
+  document.addEventListener("click", function(){ if (menu.classList.contains("on")) closePlusMenu(); });
 
   file.addEventListener("change", function(){
     var names = [], i;
     for (i = 0; i < file.files.length; i++) names.push(file.files[i].name);
     if (!names.length) return;
     txt.value = "【附件：" + names.join("、") + "】" + txt.value;
-    close(); txt.focus();
+    closePlusMenu(); txt.focus();
     if (window.toast) toast("记下 " + names.length + " 个文件名，文件本身不上传");
   });
 })();

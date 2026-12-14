@@ -1,0 +1,5 @@
+{
+  ok:     { label:"",       cls:"" },
+  verify: { label:"待核实", cls:"verify" },
+  dead:   { label:"已过期", cls:"dead" }
+}

@@ -1,0 +1,1 @@
+const fs=require("fs");const t=fs.readFileSync(process.argv[2],"utf8");try{const v=new Function("return ("+t+"\n)")();process.stdout.write(JSON.stringify(v===undefined?"__UNDEF__":v));}catch(e){process.stdout.write("__ERR__"+e.message);}

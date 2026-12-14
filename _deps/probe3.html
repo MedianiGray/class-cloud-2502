@@ -1,0 +1,72 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>backup</title></head>
+<body>
+<div id="out">PENDING</div>
+<iframe id="f" style="width:390px;height:844px;border:0"></iframe>
+<script>
+var R = [], ERR = [];
+window.addEventListener('error', function(e){ ERR.push('top: ' + e.message); });
+var f = document.getElementById('f');
+f.src = '../index.html';
+f.onload = function(){
+  var w = f.contentWindow, d = w.document;
+  w.addEventListener('error', function(e){ ERR.push('inner: ' + e.message + ' @' + (e.filename||'').split('/').pop() + ':' + e.lineno); });
+  setTimeout(function(){
+    function t(name, fn){
+      try { var v = fn(); R.push((v === false || v === null ? 'FAIL ' : 'PASS ') + name + ' => ' + v); }
+      catch(e){ R.push('THROW ' + name + ' => ' + e.message); }
+    }
+    t('__BACKUP 存在', function(){ return typeof w.__BACKUP; });
+    t('登记键数（期望 33）', function(){ return w.__BACKUP.keys().length; });
+    t('登记表含写令牌', function(){ return w.__BACKUP.keys().indexOf('cl_ledger_token') >= 0; });
+    t('三个按钮都在', function(){
+      return ['setBackupSave','setBackupLoad','setBackupFile'].map(function(i){ return !!d.getElementById(i) ? 1 : 0; }).join('');
+    });
+    t('导出不含写令牌', function(){
+      w.localStorage.setItem('cl_ledger_token', 'SECRET-TOKEN-XYZ');
+      w.localStorage.setItem('cl_accent', 'blue');
+      w.localStorage.setItem('cl_notify', '1');
+      var dmp = w.__BACKUP.dump();
+      var keys = Object.keys(dmp.keys);
+      return (keys.indexOf('cl_ledger_token') < 0) + '/' + (keys.length >= 2) + ' keys=' + keys.join(',');
+    });
+    t('导出内容正确', function(){
+      var dmp = w.__BACKUP.dump();
+      return dmp.keys['cl_accent'] + ',' + dmp.keys['cl_notify'] + ',v' + dmp.v + ',' + dmp.app;
+    });
+    t('恢复覆盖改乱的值', function(){
+      var dmp = w.__BACKUP.dump();
+      w.localStorage.setItem('cl_accent', 'rose');
+      var r = w.__BACKUP.apply(dmp);
+      return 'n=' + r.n + ' skipped=' + r.skipped + ' accent=' + w.localStorage.getItem('cl_accent');
+    });
+    t('旧备份里的令牌被拒收', function(){
+      var r = w.__BACKUP.apply({ keys: { 'cl_ledger_token': 'HACK', 'cl_accent': 'teal' } });
+      return 'n=' + r.n + ' skipped=' + r.skipped + ' token=' + w.localStorage.getItem('cl_ledger_token');
+    });
+    t('未知键被拒收', function(){
+      var r = w.__BACKUP.apply({ keys: { 'evil_key': '1' } });
+      return 'n=' + r.n + ' skipped=' + r.skipped + ' evil=' + w.localStorage.getItem('evil_key');
+    });
+    t('坏文件报错', function(){
+      try { w.__BACKUP.apply({}); return 'no-throw'; } catch(e){ return 'throw:' + e.message; }
+    });
+    t('未登记键自检', function(){
+      var m = w.__BACKUP.unregistered();
+      return m.length === 0 ? 'clean' : (m.length + ' 个: ' + m.slice(0, 12).join(','));
+    });
+    t('每键都在登记表内', function(){
+      var ks = w.__BACKUP.keys();
+      var extra = [];
+      for (var i = 0; i < w.localStorage.length; i++) {
+        var k = w.localStorage.key(i);
+        if (/^(cl_|dafeiyu:)/.test(k) && ks.indexOf(k) < 0) extra.push(k);
+      }
+      return extra.length ? ('多出 ' + extra.join(',')) : 'all-registered';
+    });
+    document.getElementById('out').textContent = 'BK\n' + R.join('\n')
+      + '\nERRORS\n' + (ERR.length ? ERR.join('\n') : '(none)');
+  }, 2600);
+};
+</script>
+</body></html>

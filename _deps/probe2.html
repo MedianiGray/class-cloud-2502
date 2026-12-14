@@ -1,0 +1,73 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>eq</title></head>
+<body>
+<div id="out">PENDING</div>
+<iframe id="a" style="width:390px;height:844px;border:0"></iframe>
+<iframe id="b" style="width:390px;height:844px;border:0"></iframe>
+<script>
+var R = [], ERR = [];
+var q = new URLSearchParams(location.search);
+var A = document.getElementById('a'), B = document.getElementById('b');
+var rec = q.get('same') === '1';   /* same=1 时两边都载新页，做自比较基线 */
+A.src = '../index.html';
+B.src = rec ? '../index.html' : 'orig.html';
+
+var NAMES = ['GATE_CODE','LAST_SYNC','KDOC','MEMBERS','SHARED','ROOT','OFFICERS','PORTALS',
+ 'RESOURCES','VPN_ENTRY','RES_ST','REPOS','TEMPLATES','NOTICES','NOTICE_STATE',
+ 'LEDGER_TPLS','ARCHIVE_DIRS','HANDOVER','AI_SERVICES','AI_GROUPS','AI_SITES'];
+
+function sig(w, name){
+  try {
+    var s = w.eval('(function(){try{var v=' + name + ';if(typeof v==="undefined")return "__UNDEF__";return JSON.stringify(v);}catch(e){return "__ERR__"+e.message}})()');
+    return (typeof s === 'string') ? s : JSON.stringify(s);
+  } catch(e){ return '__OUTER__' + e.message; }
+}
+
+var ready = 0;
+function go(){
+  if (++ready < 2) return;
+  setTimeout(function(){
+    var wa = A.contentWindow, wb = B.contentWindow;
+    wa.addEventListener('error', function(e){ ERR.push('new: ' + e.message + ' @' + (e.filename||'').split('/').pop() + ':' + e.lineno); });
+    wb.addEventListener('error', function(e){ ERR.push('old: ' + e.message + ' @' + (e.filename||'').split('/').pop() + ':' + e.lineno); });
+
+    var same = 0, diff = 0;
+    NAMES.forEach(function(n){
+      var sa = sig(wa, n), sb = sig(wb, n);
+      if (sa === sb) { same++; R.push('SAME ' + n + ' (' + sa.length + ' chars)'); }
+      else {
+        diff++;
+        var at = 0; while (at < sa.length && at < sb.length && sa[at] === sb[at]) at++;
+        R.push('DIFF ' + n + ' len ' + sb.length + '->' + sa.length + ' @' + at
+          + '\n   old: ' + sb.slice(Math.max(0, at - 40), at + 60)
+          + '\n   new: ' + sa.slice(Math.max(0, at - 40), at + 60));
+      }
+    });
+
+    function probe(nm, expr){
+      var ra, rb;
+      try { ra = wa.eval(expr); } catch(e){ ra = 'THROW ' + e.message; }
+      try { rb = wb.eval(expr); } catch(e){ rb = 'THROW ' + e.message; }
+      R.push((String(ra) === String(rb) ? 'SAME ' : 'DIFF ') + nm + ' new=' + ra + ' old=' + rb);
+    }
+    probe('视图数', 'document.querySelectorAll(".view").length');
+    probe('路由组数', 'Object.keys(GROUPS).length');
+    probe('成员列表条数', 'currentList().length');
+    probe('检索 main 命中', 'searchGlobal("资料").length');
+    probe('成员文件清单', 'MEMBERS.map(function(m){return m.no}).join(",").length');
+    probe('模板条数', 'TEMPLATES.length');
+    probe('资料条数', 'RESOURCES.length');
+    probe('公告条数', 'NOTICES.length');
+    probe('AI 站点条数', 'AI_SITES.length');
+    probe('__APPLY_LOOK', 'typeof __APPLY_LOOK');
+    probe('__PET_HOSTS', 'typeof __PET_HOSTS');
+    probe('__paintEnv', 'typeof __paintEnv');
+    probe('DATA 键数', 'typeof DATA === "object" && DATA ? Object.keys(DATA).length : 0');
+
+    document.getElementById('out').textContent = 'EQ\nsame=' + same + ' diff=' + diff
+      + '\n' + R.join('\n') + '\nERRORS\n' + (ERR.length ? ERR.join('\n') : '(none)');
+  }, 2600);
+}
+A.onload = go; B.onload = go;
+</script>
+</body></html>

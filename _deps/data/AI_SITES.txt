@@ -1,0 +1,50 @@
+[
+  { g:"对话", n:"豆包",        t:"免登录", u:"https://www.doubao.com/chat/",             d:"对话、写作、看图；不登录也有基础额度" },
+  { g:"对话", n:"DeepSeek",    t:"要登录", u:"https://chat.deepseek.com/",               d:"对话、代码、推理；免费" },
+  { g:"对话", n:"Kimi",        t:"要登录", u:"https://kimi.moonshot.cn/",                d:"长文档、PDF 直接丢进去问" },
+  { g:"对话", n:"通义千问",    t:"要登录", u:"https://tongyi.aliyun.com/qianwen/",       d:"对话、翻译；更多里藏着免费视频生成" },
+  { g:"对话", n:"腾讯元宝",    t:"要登录", u:"https://yuanbao.tencent.com/chat/",        d:"对话；可接微信文件" },
+  { g:"对话", n:"智谱清言",    t:"要登录", u:"https://chatglm.cn/main/alltoolsdetail",   d:"对话、翻译、画图" },
+
+  { g:"图像生成", n:"即梦 AI",   t:"要登录", u:"https://jimeng.jianying.com/ai-tool/home", d:"生图、生视频；每天送 66 积分" },
+  { g:"图像生成", n:"通义万相",  t:"要登录", u:"https://tongyi.aliyun.com/wanxiang/",     d:"生图、生视频；免费" },
+  { g:"图像生成", n:"LiblibAI",  t:"要登录", u:"https://www.liblib.art/",                 d:"生图，模型多；有免费额度" },
+  { g:"图像生成", n:"ZSky AI",   t:"免登录", u:"https://zsky.ai/",                        d:"图 + 视频带配音；免费版有水印" },
+  { g:"图像生成", n:"Perchance", t:"免登录", u:"https://perchance.org/",                  d:"免注册即用；分辨率约 1024" },
+  { g:"图像生成", n:"Free.ai",   t:"免登录", u:"https://free.ai/",                        d:"400+ 工具合集：对话、图、视频、TTS" },
+
+  { g:"视频 / 数字人", n:"可灵 AI",     t:"要登录", u:"https://app.klingai.com/cn/",       d:"生视频，可到 2 分钟；每日免费积分" },
+  { g:"视频 / 数字人", n:"海螺 AI",     t:"要登录", u:"https://hailuoai.video/",            d:"生视频；免费额度" },
+  { g:"视频 / 数字人", n:"Pavo（Agnes）", t:"免登录", u:"https://app.pavo-ai.work/",        d:"一句话成片；Flash 模型不耗积分，免登录可试" },
+  { g:"视频 / 数字人", n:"MakeFun AI",  t:"免登录", u:"https://makefun.ai/app/zh",          d:"图生视频、数字人、换脸、语音克隆；免费版 720p 带水印" },
+  { g:"视频 / 数字人", n:"腾讯混元",    t:"要登录", u:"https://hunyuan.tencent.com/",       d:"文生图、图生视频、数字人、3D；全部免费" },
+  { g:"视频 / 数字人", n:"飞影数字人",  t:"要登录", u:"https://hifly.cc/home",              d:"数字人口播，照片一句话生成；可免费用" },
+  { g:"视频 / 数字人", n:"剪映",        t:"要登录", u:"https://www.jianying.com/",          d:"内置数字人、字幕、剪辑；个人用免费" },
+
+  { g:"音频 / 音乐", n:"Fish Audio",  t:"要登录", u:"https://fish.audio/",                  d:"TTS、声音克隆、音色定制；有免费额度" },
+  { g:"音频 / 音乐", n:"CosyVoice",   t:"免登录", u:"https://github.com/FunAudioLLM/CosyVoice", d:"阿里开源语音合成；多语言多方言、跨语言克隆、流式；可本地跑，永久免费" },
+  { g:"音频 / 音乐", n:"Kokoro Web",  t:"免登录", u:"https://huggingface.co/spaces/Xenova/kokoro-web", d:"浏览器本地朗读（WASM/WebGPU）；无克隆，英文为主，免装后端" },
+  { g:"音频 / 音乐", n:"Piper",       t:"免登录", u:"https://github.com/rhasspy/piper",       d:"开源离线朗读，WASM 可在浏览器跑；24 语言，无克隆" },
+
+  { g:"编程开发", n:"Trae",        t:"要登录", u:"https://www.trae.ai/",                     d:"免费 AI IDE，内置模型不用自己配" },
+  { g:"编程开发", n:"Gemini CLI",  t:"免登录", u:"https://github.com/google-gemini/gemini-cli", d:"终端里的 AI 编程 Agent，免费额度" },
+  { g:"编程开发", n:"Codex CLI",   t:"免登录", u:"https://github.com/openai/codex",          d:"OpenAI 的终端 Agent，免费计划有限量" },
+  { g:"编程开发", n:"Cline",       t:"免登录", u:"https://cline.bot/",                       d:"VS Code 插件，可接免费模型" },
+  { g:"编程开发", n:"Kilo Code",   t:"免登录", u:"https://kilocode.ai/",                      d:"IDE 里的 Agent，提供多种免费模型" },
+  { g:"编程开发", n:"Replit",      t:"要登录", u:"https://replit.com/",                      d:"浏览器里直接写和跑，免费模式够用" },
+  { g:"编程开发", n:"Crush",       t:"免登录", u:"https://github.com/charmbracelet/crush",    d:"终端体验好的开源 Coding Agent" },
+
+  { g:"办公 / 智能体", n:"QwenWork",  t:"要登录", u:"https://qwenwork.cn/",                   d:"千问办公：文档、表格、PPT；注册送 2000 积分" },
+  { g:"办公 / 智能体", n:"Genspark",  t:"要登录", u:"https://www.genspark.ai/",               d:"智能体式办公，能直接出报告和页面" },
+  { g:"办公 / 智能体", n:"阶跃 AI",   t:"要登录", u:"https://stepfun.com/",                  d:"桌面伙伴，可调 Excel、飞书等工具" },
+
+  { g:"对比 / 开源", n:"LMArena",       t:"免登录", u:"https://lmarena.ai/",                  d:"40+ 模型同题对比，每天有限次" },
+  { g:"对比 / 开源", n:"Hugging Face",  t:"免登录", u:"https://huggingface.co/spaces",        d:"各家开源模型的在线试用，不用部署" },
+  { g:"对比 / 开源", n:"Wan2GP",        t:"免登录", u:"https://github.com/deepbeepmeep/Wan2GP", d:"开源本地跑视频/图/音频，免费但吃显卡" },
+  { g:"对比 / 开源", n:"GPT-SoVITS",    t:"免登录", u:"https://github.com/RVC-Boss/GPT-SoVITS",  d:"零样本克隆 + 少样本微调；中英日韩粤语；另带分离/切分/ASR；需本地后端 GPU" },
+  { g:"对比 / 开源", n:"ChatTTS",       t:"免登录", u:"https://github.com/2noise/ChatTTS",        d:"对话式合成，多说话人、笑声停顿控制；采样音色非克隆；需本地后端" },
+  { g:"对比 / 开源", n:"Qwen3-TTS",     t:"免登录", u:"https://github.com/QwenLM/Qwen3-TTS",      d:"3 秒克隆、自然语言设计音色、流式；开源需本地后端，也有云端 API" },
+  { g:"对比 / 开源", n:"Voice-Pro",     t:"免登录", u:"https://github.com/abus-aikorea/voice-pro", d:"音视频全链路：下载→分离→识别→翻译→克隆配音→合成；本地 GPU 自托管" },
+  { g:"对比 / 开源", n:"Soundbox",      t:"免登录", u:"https://github.com/HamSanders/soundbox",   d:"音效/带歌词音乐/TTS/克隆；本地 GPU，桌面应用 + API + MCP" },
+  { g:"对比 / 开源", n:"Voicebox",      t:"免登录", u:"https://github.com/jamiepine/voicebox",     d:"克隆 + 23 语言多引擎 TTS + 全局听写；本地桌面应用" }
+]

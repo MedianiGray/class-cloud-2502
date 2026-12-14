@@ -1,0 +1,41 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>route</title></head>
+<body>
+<div id="out">PENDING</div>
+<iframe id="f" style="width:390px;height:844px;border:0"></iframe>
+<script>
+var R = [], ERR = [];
+var f = document.getElementById('f');
+f.src = new URLSearchParams(location.search).get('src') || '../index.html';
+f.onload = function(){
+  var w = f.contentWindow, d = w.document;
+  w.addEventListener('error', function(e){ ERR.push(e.message + ' @' + (e.filename||'').split('/').pop() + ':' + e.lineno); });
+  var pages = ['#/library', '#/res', '#/templates', '#/notice', '#/ledger', '#/archive', '#/chat', '#/more'];
+  var i = 0;
+  function next(){
+    if (i >= pages.length) { finish(); return; }
+    var h = pages[i++];
+    w.location.hash = h;
+    setTimeout(function(){
+      var key = h.replace('#/', '');
+      var sec = d.getElementById('view-' + key);
+      var nEls = sec ? sec.querySelectorAll('*').length : -1;
+      var grid = d.getElementById('memberGrid');
+      R.push(h + ' view=' + (sec ? 'ok' : 'MISSING') + ' els=' + nEls
+        + ' grid=' + (grid ? grid.children.length : '-')
+        + ' title=' + (sec ? (sec.querySelector('h2,h3,h4') || {}).textContent : '-'));
+      next();
+    }, 700);
+  }
+  setTimeout(next, 2000);
+  function finish(){
+    /* 回到首页再量一次 */
+    w.location.hash = '#/home';
+    setTimeout(function(){
+      document.getElementById('out').textContent = 'RT\n' + R.join('\n')
+        + '\nERRORS\n' + (ERR.length ? ERR.join('\n') : '(none)');
+    }, 600);
+  }
+};
+</script>
+</body></html>

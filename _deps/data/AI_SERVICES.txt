@@ -1,0 +1,10 @@
+[
+  { n:"Google Gemini", d:"免费额度，对话与图片生成，官方有 OpenAI 兼容层", u:"https://aistudio.google.com/apikey", b:"https://generativelanguage.googleapis.com/v1beta/openai", m:"gemini-2.0-flash" },
+  { n:"Groq", d:"免费额度，响应速度最快，主打对话", u:"https://console.groq.com/keys", b:"https://api.groq.com/openai/v1", m:"llama-3.1-8b-instant" },
+  { n:"OpenRouter", d:"聚合多家模型，含免费模型，适合试手", u:"https://openrouter.ai/keys", b:"https://openrouter.ai/api/v1", m:"openai/gpt-4o-mini" },
+  { n:"硅基流动 SiliconFlow", d:"国内可直连，注册送额度，对话与生图都有", u:"https://cloud.siliconflow.cn/account/ak", b:"https://api.siliconflow.cn/v1", m:"Qwen/Qwen2.5-7B-Instruct" },
+  { n:"智谱 GLM", d:"国内，有免费模型，含图片生成", u:"https://open.bigmodel.cn/usercenter/apikeys", b:"https://open.bigmodel.cn/api/paas/v4", m:"glm-4-flash" },
+  { n:"ModelScope 魔搭", d:"国内免费额度，图与视频模型较多", u:"https://modelscope.cn/my/myaccesstoken", b:"" },
+  { n:"Hugging Face", d:"Inference API，免费额度较小", u:"https://huggingface.co/settings/tokens", b:"" },
+  { n:"Cloudflare Workers AI", d:"每天免费额度，需开通 Workers", u:"https://dash.cloudflare.com/", b:"" }
+]

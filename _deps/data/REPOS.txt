@@ -1,0 +1,8 @@
+[
+  { key:"study",  name:"专业学习资料",   slug:"cc8KmiqlrcMV", meta:"3 个文件夹 · 5 份文档",
+    note:"课程配套材料、专业软件与常用网络资源。" },
+  { key:"school", name:"学校相关的事宜", slug:"cpQ7FYtCJpAE", meta:"3 个文件夹 · 8 张图片",
+    note:"校内项目、作业收发与现场留痕。" },
+  { key:"share",  name:"共享社区",       slug:"ctjLDPYcTofa", meta:"2 个专栏 · 11 份作业 · 1 个教学动图",
+    note:"同学提交的作业与上传操作演示，由学委维护。" }
+]

@@ -1,0 +1,77 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>probe</title></head>
+<body>
+<div id="out">PENDING</div>
+<iframe id="f" src="../index.html" style="width:390px;height:844px;border:0"></iframe>
+<script>
+document.getElementById('f').src = new URLSearchParams(location.search).get('src') || '../index.html';
+</script>
+<script>
+var R = [], ERR = [];
+window.addEventListener('error', function(e){ ERR.push('top:' + e.message); });
+var f = document.getElementById('f');
+f.onload = function(){
+  var w = f.contentWindow, d;
+  try {
+    d = w.document;
+    w.addEventListener('error', function(e){ ERR.push('inner:' + e.message + '@' + (e.filename||'').split('/').pop() + ':' + e.lineno); });
+  } catch(e){ R.push('X 取不到 iframe 文档 ' + e.message); }
+
+  setTimeout(function(){
+    function t(name, fn){
+      try { var v = fn(); R.push((v ? 'PASS ' : 'FAIL ') + name + ' => ' + v); }
+      catch(e){ R.push('THROW ' + name + ' => ' + e.message); }
+    }
+    t('__APPLY_LOOK 存在', function(){ return typeof w.__APPLY_LOOK === 'function'; });
+    t('__LOOK_FS 存在', function(){ return JSON.stringify(w.__LOOK_FS); });
+    t('__APPLY_LOOK accent=blue', function(){
+      w.__APPLY_LOOK('cl_accent', 'blue');
+      return w.document.documentElement.style.getPropertyValue('--green') === '#2F4A6E';
+    });
+    t('__APPLY_LOOK bg=dark', function(){
+      w.__APPLY_LOOK('cl_bg', 'dark');
+      var r = w.document.documentElement;
+      return r.style.getPropertyValue('--paper') === '#1A201D' && r.dataset.theme === 'dark';
+    });
+    t('__APPLY_LOOK bg=cream 回退', function(){
+      w.__APPLY_LOOK('cl_bg', 'cream');
+      return w.document.documentElement.style.getPropertyValue('--paper') === '#F2F1EC';
+    });
+    t('__APPLY_LOOK 字号 large', function(){
+      w.__APPLY_LOOK('cl_font_scale', 'large');
+      return w.document.documentElement.style.zoom === '1.09';
+    });
+    t('__APPLY_LOOK 密度 compact', function(){
+      w.__APPLY_LOOK('cl_density', 'compact');
+      return w.document.documentElement.dataset.density === 'compact';
+    });
+    t('__APPLY_LOOK 圆角 round', function(){
+      w.__APPLY_LOOK('cl_radius', 'round');
+      return w.document.documentElement.dataset.radius === 'round';
+    });
+    t('__APPLY_LOOK 非法值兜底', function(){
+      w.__APPLY_LOOK('cl_radius', 'zzz');
+      return w.document.documentElement.dataset.radius === 'standard';
+    });
+    t('__SETTINGS_OPEN 可用且不抛', function(){ w.__SETTINGS_OPEN(); return true; });
+    t('__SETTINGS_OPEN 后设置面板可见', function(){
+      var p = d.getElementById('settingsPop') || d.querySelector('.settings-pop, .set-pop');
+      return p ? !/off|hidden/.test(p.className) : 'no-el';
+    });
+    t('__PET_HOSTS 存在', function(){ return typeof w.__PET_HOSTS === 'function'; });
+    t('__PET_HOSTS 返回数组', function(){ return Array.isArray(w.__PET_HOSTS()); });
+    t('__paintEnv 可调', function(){ w.__paintEnv(); return true; });
+    t('memberGrid 已渲染', function(){
+      var g = d.getElementById('memberGrid');
+      return g ? g.children.length : 'no-el';
+    });
+    t('视图数', function(){ return d.querySelectorAll('.view').length; });
+    t('外观 5 键都能读', function(){
+      var ks = ['cl_accent','cl_bg','cl_font_scale','cl_density','cl_radius'];
+      return ks.filter(function(k){ return w.localStorage.getItem(k) !== null; }).length + '/5';
+    });
+    document.getElementById('out').textContent = 'RESULT\n' + R.join('\n') + '\nERRORS\n' + (ERR.length ? ERR.join('\n') : '(none)');
+  }, 2500);
+};
+</script>
+</body></html>
